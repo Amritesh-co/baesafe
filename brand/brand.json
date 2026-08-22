@@ -1,0 +1,65 @@
+{
+  "_source": "Baesafe Brand Book — Brand Identity System · 2026. Source of truth for identity, voice and positioning.",
+  "palette": {
+    "cobalt": "#3B52C4",
+    "blush": "#F9C0C8",
+    "butter": "#FFE566",
+    "cream": "#FFF5DC",
+    "midnight": "#1A2A7A",
+    "coral": "#FF8FAB"
+  },
+  "fonts": {
+    "display": { "family": "Obviously Variable", "style": "Wide SemiBold", "licence": "COMMERCIAL — OH no Type Co. Must be purchased + webfont licence." },
+    "subhead": { "family": "Obviously Variable", "style": "Regular" },
+    "body": { "family": "Montserrat", "style": "Regular", "licence": "Free — Google Fonts / SIL OFL" },
+    "freeSubstituteIfUnlicensed": "Archivo Variable (wdth axis) — closest free wide-grotesque; set wdth ~125, wght 600"
+  },
+  "taglines": [
+    "Keep it real. Keep it safe.",
+    "Because good sex starts with great conversation.",
+    "No shame, no awkward silences. Just you, your bae and a plan. Baesafe makes the safe choice feel like a natural one; because it is!"
+  ],
+  "personality": {
+    "summary": "Warm. Unapologetic. Couple-first. Always.",
+    "is": [
+      "Cheeky, never crude",
+      "Zero shame energy",
+      "Educational & fun",
+      "Both partners, always",
+      "That friend who gets it",
+      "Gen Z Hindi-English"
+    ],
+    "isNot": [
+      "Health PSA vibes",
+      "Raunchy or explicit",
+      "Fear-based messaging",
+      "Corporate & stiff",
+      "Bro-coded",
+      "Trying too hard",
+      "Male gaze only"
+    ]
+  },
+  "femalePositioning": {
+    "name": "Queens Carry",
+    "headline": "Queens don't wait. Queens carry.",
+    "signature": "It's queen behavior.",
+    "body": "Baesafe is as much hers as it is his. Self-protection is not a backup plan — it's a power move. We speak directly to women who own their choices, their pleasure, and their safety without apology. Carrying a condom isn't awkward.",
+    "pillars": ["Her safety, her choice", "No waiting, no depending", "Pleasure + protection = both", "Normalize it, babe"]
+  },
+  "contentPillars": [
+    { "n": 1, "name": "The Talk", "desc": "Destigmatizing conversations around sex, consent, safety. Normalize it." },
+    { "n": 2, "name": "Queens Carry", "desc": "Female-forward content. Her choice, her protection, her power." },
+    { "n": 3, "name": "Know Better", "desc": "Myths, facts, tips. Fun education, never clinical, never boring." },
+    { "n": 4, "name": "Couple Goals", "desc": "Safe sex as intimacy, not interruption. Both of you in this together." },
+    { "n": 5, "name": "Bae Vibes", "desc": "Memes, trends, pop culture moments. The shareable side of Baesafe." }
+  ],
+  "competitiveFrame": {
+    "durex": ["Premium & global", "Clinical-adjacent", "Speaks to individuals", "Aspirational, distant"],
+    "skore": ["Feature-led", "Youth-targeted", "Product-heavy", "Bro energy, male-first"],
+    "baesafe": ["Couple + female-first", "Edu + playful together", "Queens carry energy", "Gen Z culture-first"]
+  },
+  "conflicts": [
+    "Palette mismatch: packaging/catalogue uses cobalt #004AAD + pink #FFB0C6; Brand Book specifies cobalt #3B52C4 + blush #F9C0C8. Close but not identical. Site follows the Brand Book; flag to brand.",
+    "Display font 'Obviously' is commercial and unlicensed as far as we know. Blocks pixel-accurate brand match on a zero-budget build."
+  ]
+}

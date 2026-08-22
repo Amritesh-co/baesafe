@@ -1,0 +1,125 @@
+/* Baesafe — app/globals.css
+ * Written to match the furniture_store convention: Tailwind v4 @theme tokens,
+ * Google Fonts via @import, utility classes at the bottom.
+ *
+ * Colours: Baesafe Brand Book (Brand Identity System · 2026) — see brand/brand.json.
+ * Contrast ratios are computed WCAG 2.1 values. Read the usage rules at the bottom
+ * BEFORE using blush / butter / coral — three of the six brand colours fail as text.
+ */
+
+/* ⚠️ DO NOT SHIP THE @import BELOW — replace it with next/font/google.
+ * It is render-blocking and adds a third-party DNS + TLS hop before any text
+ * paints, which is a measurable LCP/CLS cost on the ~90% mobile, often-slow
+ * Indian traffic base. `next/font/google` self-hosts the files, removes the
+ * third-party hop, and applies fallback font metrics that prevent layout shift.
+ * Kept here only so this file previews standalone. See research/seo/06-nextjs-implementation.md.
+ *
+ *   // app/layout.js
+ *   import { Archivo, Montserrat } from 'next/font/google'
+ *   const display = Archivo({ subsets:['latin'], weight:['600','700'], variable:'--font-display' })
+ *   const body    = Montserrat({ subsets:['latin'], weight:['400','500','600'], variable:'--font-sans' })
+ */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand palette (official) ── */
+  --color-cobalt:    #3B52C4;  /*  6.58:1 on white — text/links/buttons OK */
+  --color-midnight:  #1A2A7A;  /* 12.68:1 on white — default text colour   */
+  --color-blush:     #F9C0C8;  /*  1.57:1 — FILL ONLY                      */
+  --color-butter:    #FFE566;  /*  1.26:1 — FILL ONLY                      */
+  --color-cream:     #FFF5DC;  /*  1.09:1 — warm surface                   */
+  --color-coral:     #FF8FAB;  /*  2.15:1 — FILL ONLY                      */
+
+  /* ── Cobalt ramp ── */
+  --color-cobalt-50:  #F2F4FD;
+  --color-cobalt-100: #E4E8FA;
+  --color-cobalt-200: #C8D0F5;
+  --color-cobalt-400: #8F9CE6;
+  --color-cobalt-600: #5468D4;
+  --color-cobalt-700: #3B52C4;
+  --color-cobalt-800: #2B3E9E;
+  --color-cobalt-900: #1A2A7A;
+
+  /* ── Accessible partners for the fill-only colours ── */
+  --color-coral-800:  #B84A68;  /* 5.40:1 — use for coral-coloured TEXT  */
+  --color-butter-700: #8A7100;  /* 5.60:1 — use for butter-coloured TEXT */
+  --color-blush-100:  #FDE8EB;
+
+  /* ── Semantic ── */
+  --color-background:  #FFFFFF;
+  --color-surface:     #FFFFFF;
+  --color-surface-alt: #FFF5DC;
+  --color-subtle:      #F2F4FD;
+  --color-text-primary:   #1A2A7A;
+  --color-text-secondary: #5A6488;
+  --color-border:      #DDE2F0;
+  --color-accent:      #3B52C4;
+
+  /* ── Per-line product accents (from packaging artwork) ── */
+  --color-line-ultrathin:  #73AFFF;
+  --color-line-darkdesire: #8A6E56;
+  --color-line-bubblebae:  #FF8FAB;
+
+  /* ── Type ──
+   * Brand Book specifies "Obviously Variable" (COMMERCIAL, unlicensed).
+   * Archivo is the free stand-in: real wdth axis, set wide + semibold. */
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-sans:    'Montserrat', system-ui, sans-serif;
+
+  --shadow-card:       0 2px 8px rgba(26,42,122,0.06), 0 8px 24px rgba(26,42,122,0.04);
+  --shadow-card-hover: 0 8px 24px rgba(26,42,122,0.12), 0 24px 48px rgba(26,42,122,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display type — wide + semibold approximates Obviously Wide SemiBold */
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-subtle); }
+::-webkit-scrollbar-thumb { background: var(--color-cobalt); border-radius: 3px; }
+
+/* ── Per-line theming: put data-line on a PDP/collection wrapper ── */
+[data-line="ultrathin"]  { --line: var(--color-line-ultrathin);  --line-ink: #1F5FA8;              --line-wash: #EAF2FF; }
+[data-line="darkdesire"] { --line: var(--color-line-darkdesire); --line-ink: #6B5442;              --line-wash: #F5EFE8; }
+[data-line="bubblebae"]  { --line: var(--color-line-bubblebae);  --line-ink: var(--color-coral-800); --line-wash: var(--color-blush-100); }
+[data-line="kit"]        { --line: var(--color-cobalt);          --line-ink: var(--color-midnight);  --line-wash: var(--color-cobalt-50); }
+
+.product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+
+@keyframes fadeIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in, .product-card { animation: none; transition: none; }
+}
+
+/* ============================================================
+   USAGE RULES — accessibility constraints, not taste
+   ============================================================
+   1. blush / butter / coral FAIL as text on white (1.57 / 1.26 / 2.15).
+      They are FILLS. For coloured text use coral-800 or butter-700.
+   2. A coral or blush button takes MIDNIGHT text, never white.
+      (midnight on coral = 5.9:1, on blush = 8.09:1, white on coral = 2.15 ✗)
+   3. Default text is --color-midnight, not black. Warmer and 12.68:1.
+   4. The Brand Book sets small blush labels on cobalt — that is 4.2:1 and FAILS
+      for body text. Fine for the wordmark and large display only. For small text
+      on cobalt use cream (6.06:1) or white (6.58:1).
+   5. Butter is the loudest colour here. Give it ONE job (primary CTA on dark,
+      or a "new" flag) — never both.
+*/

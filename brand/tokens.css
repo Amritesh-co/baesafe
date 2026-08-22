@@ -1,0 +1,133 @@
+/* Baesafe design tokens
+ * SOURCE OF TRUTH: "Baesafe Brand Book" — Brand Identity System · 2026.
+ * Supersedes the colours sampled from the Product Catalogue PDF (see NOTE at bottom).
+ * Contrast ratios below are computed WCAG 2.1 values and constrain usage.
+ */
+
+:root {
+  /* ================= Official palette (6 named colours) ================= */
+  --cobalt:   #3B52C4;  /*  6.58:1 on white — safe for all text          */
+  --blush:    #F9C0C8;  /*  1.57:1 on white — FILL ONLY                  */
+  --butter:   #FFE566;  /*  1.26:1 on white — FILL ONLY                  */
+  --cream:    #FFF5DC;  /*  1.09:1 on white — surface only               */
+  --midnight: #1A2A7A;  /* 12.68:1 on white — the workhorse text colour  */
+  --coral:    #FF8FAB;  /*  2.15:1 on white — FILL ONLY                  */
+
+  /* ================= Ramps (derived, for states & surfaces) ============= */
+  --cobalt-900: #1A2A7A;   /* = midnight */
+  --cobalt-800: #2B3E9E;
+  --cobalt-700: #3B52C4;   /* brand */
+  --cobalt-600: #5468D4;
+  --cobalt-400: #8F9CE6;
+  --cobalt-200: #C8D0F5;
+  --cobalt-100: #E4E8FA;
+  --cobalt-50:  #F2F4FD;
+
+  --coral-800:  #B84A68;   /* 5.4:1 on white — accessible coral for text */
+  --coral-600:  #E56A8A;
+  --coral-400:  #FF8FAB;   /* brand */
+  --coral-200:  #FFC4D3;
+
+  --blush-300:  #F9C0C8;   /* brand */
+  --blush-100:  #FDE8EB;
+
+  --butter-700: #8A7100;   /* 5.6:1 on white — accessible butter for text */
+  --butter-400: #FFE566;   /* brand */
+  --butter-100: #FFF7CC;
+
+  /* ================= Semantic — light ================= */
+  --bg:           #FFFFFF;
+  --bg-alt:       var(--cream);      /* the brand's warm surface */
+  --bg-subtle:    var(--cobalt-50);
+  --surface:      #FFFFFF;
+  --text:         var(--midnight);   /* 12.68:1 — not pure black, warmer */
+  --text-muted:   #5A6488;
+  --text-on-dark: var(--cream);
+  --border:       #DDE2F0;
+  --accent:       var(--cobalt);
+  --accent-text:  #FFFFFF;           /* white on cobalt = 6.58:1 */
+  --focus-ring:   var(--cobalt);
+  --highlight:    var(--butter);     /* takes midnight text at 10.05:1 */
+}
+
+/* ================= Semantic — dark =================
+   Midnight becomes the ground, butter/coral carry accent duty.
+   This is the brand book's own "Brand Personality" slide, essentially. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:          #0E1852;
+    --bg-alt:      var(--midnight);
+    --bg-subtle:   #16256B;
+    --surface:     var(--midnight);
+    --text:        var(--cream);      /* 11.68:1 on midnight */
+    --text-muted:  #A8B4DC;
+    --border:      #2B3E9E;
+    --accent:      var(--butter);     /* 10.05:1 on midnight */
+    --accent-text: var(--midnight);
+    --focus-ring:  var(--butter);
+    --highlight:   var(--coral);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:          #0E1852;
+  --bg-alt:      var(--midnight);
+  --bg-subtle:   #16256B;
+  --surface:     var(--midnight);
+  --text:        var(--cream);
+  --text-muted:  #A8B4DC;
+  --border:      #2B3E9E;
+  --accent:      var(--butter);
+  --accent-text: var(--midnight);
+  --focus-ring:  var(--butter);
+  --highlight:   var(--coral);
+}
+
+/* ================= Per-line product theming ================= */
+/* Product packaging uses its own colours; these bridge pack → site. */
+[data-line="ultrathin"]  { --line: #73AFFF; --line-ink: #1F5FA8; --line-wash: #EAF2FF; }
+[data-line="darkdesire"] { --line: #8A6E56; --line-ink: #6B5442; --line-wash: #F5EFE8; }
+[data-line="bubblebae"]  { --line: var(--coral); --line-ink: var(--coral-800); --line-wash: var(--blush-100); }
+[data-line="kit"]        { --line: var(--cobalt); --line-ink: var(--midnight); --line-wash: var(--cobalt-50); }
+
+/* ================= Typography ================= */
+:root {
+  /* Brand book specifies: Display+Subheads = "Obviously Variable", Body = Montserrat.
+     Obviously (OH no Type Co) is COMMERCIAL and must be licensed — see notes.
+     --font-display falls back through free wide-grotesque substitutes. */
+  --font-display: "Obviously", "Archivo Expanded", "Archivo", system-ui, sans-serif;
+  --font-body:    "Montserrat", system-ui, sans-serif;
+
+  --display-weight: 600;   /* Wide SemiBold */
+  --display-width:  125;   /* wdth axis, when using a variable substitute */
+}
+
+.display { font-family: var(--font-display); font-weight: var(--display-weight);
+           font-variation-settings: "wdth" var(--display-width); letter-spacing: -0.01em; }
+body     { font-family: var(--font-body); font-weight: 400; }
+
+/* ============================================================
+   USAGE RULES — accessibility constraints, not taste
+   ============================================================
+   1. THREE OF SIX BRAND COLOURS FAIL AS TEXT ON WHITE:
+      blush (1.57), butter (1.26), coral (2.15). They are FILLS.
+      For coloured text use --coral-800 (5.4) or --butter-700 (5.6).
+   2. --midnight is the default text colour, not black. 12.68:1, and warmer.
+   3. Blush on cobalt — the logo lockup — is 4.2:1. Fine for the wordmark and
+      large display type (AA large needs 3:1) but it FAILS for body text (needs
+      4.5). The brand book itself sets small blush labels on cobalt; do not copy
+      that on the site. Use cream (6.06 on cobalt) for small text on cobalt.
+   4. Reliable pairings, all AA or better:
+      cream/butter on midnight (11.7 / 10.1) · midnight on blush/butter/coral
+      (8.1 / 10.1 / 5.9) · cobalt on cream/butter (6.1 / 5.2) · white on cobalt (6.6)
+   5. Butter is the highest-energy colour in the set and the only warm one that
+      reads instantly on dark. Reserve it for one job — the primary CTA in dark
+      mode, or the "sale/new" flag — never both.
+
+   NOTE ON THE TWO PALETTES
+   The Product Catalogue / packaging artwork uses cobalt #004AAD and pink #FFB0C6.
+   The Brand Book (2026) specifies cobalt #3B52C4 and blush #F9C0C8. These are
+   close but NOT the same. This file follows the Brand Book because it is the
+   stated identity system of record and carries the fuller palette. Flag to the
+   brand: packaging and identity are currently out of sync.
+*/

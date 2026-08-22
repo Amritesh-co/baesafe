@@ -1,0 +1,95 @@
+{
+  "_source": "Official 'Baesafe Product Catalogue.pdf' (8pp) supplied by the brand. Supersedes Amazon scrapes.",
+  "brand": {
+    "legalName": "Baesafe Pvt Ltd",
+    "trademark": "Baesafe™",
+    "lockup": "Be Safe With Baesafe",
+    "address": "18/1232, Sai Nagar, Devendra Nagar, Fafadih, Raipur, Chhattisgarh 492009",
+    "contact": { "phone": ["7470699103", "9131814127"], "email": "baesafeindia@gmail.com" },
+    "manufacturer": "Tarun Biotech Pvt Ltd (Maharashtra)",
+    "palette": {
+      "_note": "SUPERSEDED — see brand/brand.json for the official Brand Book palette. Values below are sampled from the PACKAGING artwork, which is out of sync with the identity system.",
+      "packagingCobalt": "#004AAD",
+      "packagingPink": "#FFB0C6",
+      "lineAccents": { "ultrathin": "#73AFFF", "darkDesire": "#8A6E56", "bubblebae": "#FFB0C6" }
+    },
+    "manifesto": "At Baesafe, we believe protection shouldn't come at the cost of pleasure and pleasure shouldn't compromise safety. We created Baesafe to bridge this gap. A brand where safety and pleasure coexist seamlessly, giving you confidence in every moment without holding anything back. In a world where conversations around intimacy are often awkward or avoided, Baesafe stands for a modern, stigma-free approach. We're here to normalize safe intimacy making it comfortable, confident, and completely judgment-free. At the same time, we believe premium experiences shouldn't be exclusive. That's why Baesafe delivers high-quality, thoughtfully designed products that feel premium yet remain accessible. Because being safe should feel natural, effortless and even exciting.",
+    "claims": [
+      "India's 1st Candy Box Condoms",
+      "0.05mm ultra-thin",
+      "Easy Peel packaging — no hassle, no damage",
+      "Hygienic disposable bag included with every pack",
+      "No vulgar designs — clean, classy and 100% discreet",
+      "5X Stringent Quality Check"
+    ],
+    "qualityTests": [
+      "Air Burst (Strength) Test",
+      "Water Leak Test",
+      "Electrical Conductivity Test",
+      "Lubricant Testing",
+      "Elongation Test"
+    ],
+    "inclusivityPosition": "Confidence is for Everyone — protection is a shared responsibility. Baesafe explicitly encourages both men and women to carry condoms, and designs packaging to remove the taboo, making it elegant, discreet and effortless to carry, especially for women."
+  },
+  "lines": [
+    {
+      "name": "Ultrathin – Extratime",
+      "subtitle": "Ultra-Thin Delay Condoms",
+      "accent": "powder blue",
+      "features": ["0.05mm ultra-thin", "4.5% benzocaine delay", "Premium latex, smooth lubrication", "Easy peel", "Disposable bag"],
+      "specs": { "thickness_mm": 0.05, "length_min_mm": 180, "lateralWidth_mm": "52 ± 2" },
+      "copy": { "hero": "Skin Feel", "pillars": ["Ultra-Thin 0.05mm — for a natural skin-to-skin feel", "Delay Effect — helps extend pleasure and improve control", "Premium Comfort — superior latex with smooth lubrication"] },
+      "variants": [ { "count": 3, "mrp": 135 }, { "count": 10, "mrp": 420 } ]
+    },
+    {
+      "name": "Dark Desire",
+      "subtitle": "Chocolate Flavoured Multi-Textured (Dotted + Ribbed)",
+      "accent": "chocolate / cream",
+      "tagline": "Taste the Temptation",
+      "features": ["Rich chocolate flavour", "Dotted & ribbed multi-texture", "Silicone-based premium lubrication", "Easy peel", "Disposable bag"],
+      "specs": { "length_min_mm": 190, "lateralWidth_mm": "53 ± 2" },
+      "copy": { "hero": "Multiple Textures. Maximum Pleasure.", "support": "Silky Smooth. Effortless Feel." },
+      "variants": [ { "count": 3, "mrp": 99 }, { "count": 10, "mrp": 299 } ]
+    },
+    {
+      "name": "Bubblebae",
+      "subtitle": "Bubblegum Flavoured Ultra-Thin",
+      "accent": "pink",
+      "features": ["0.05mm ultra-thin", "Bubblegum scent & flavour", "Silicone-based lubrication", "Candy-box packaging", "Easy peel", "Disposable bag"],
+      "specs": { "thickness_mm": 0.05, "length_min_mm": 180, "lateralWidth_mm": "53 ± 2" },
+      "copy": { "hero": "Feel Everything. Nothing in Between.", "support": "Smart Packaging. Sweet Discretion. Our candy-inspired packaging is playful on the outside, completely discreet on the inside." },
+      "variants": [ { "count": 3, "mrp": 99 }, { "count": 10, "mrp": 299 } ]
+    }
+  ],
+  "kits": [
+    {
+      "name": "Honeymoon Kit",
+      "asin": "B0GYLMHN2H",
+      "sku": "BS-COMBOBOX",
+      "mrp": 319,
+      "tagline": "Your all-in-one protection box for every mood.",
+      "contents": [
+        "Ultrathin – Extratime (3)",
+        "Dark Desire (3)",
+        "Bubblebae (3)",
+        "Baesafe scented candle",
+        "Satin blindfold (purple)",
+        "Wet wipes",
+        "Disposable bags",
+        "'The After-Hours Box' position cards"
+      ],
+      "positionCards": ["Reverse Cowgirl", "Bae On Top", "The Side Ride", "Standing", "The Lotus", "The OG 69"],
+      "pillars": ["Trusted Protection", "Condoms for Every Mood", "Made For You"],
+      "copy": { "blindfold": "One ribbon, Endless Possibilities.", "intimacy": "Intimacy Made Effortless — discreet packaging, set the mood, perfect for any occasion, for deeper connection." }
+    }
+  ],
+  "comparisonVsRegular": {
+    "baesafe": ["Ultra-thin feel — barely there, almost natural", "Good quality & flavour", "Easy open packaging — no hassle, no damage", "Discreet & portable", "Hygienic disposal included", "Premium quality checked — 5X stringent tests"],
+    "regular": ["Thick & less sensitivity", "Hard to open — risk of tearing", "Bulky packaging, less discreet", "No disposal solution", "Standard quality, no stringent testing"]
+  },
+  "discrepancies": [
+    "Amazon ASIN B0H198VKJX ('Combo: Bubblegum 3 + Delay 3', 6ct, MRP ₹234) does NOT appear in this official catalogue. Confirm whether it is a live SKU, an Amazon-only bundle, or discontinued.",
+    "'The After-Hours Box' position cards appear in the catalogue's Honeymoon Kit imagery but are NOT listed in the Amazon PDP contents.",
+    "Mfg. licence number is printed on-pack and visible in catalogue artwork but too low-resolution to transcribe reliably — obtain from the brand."
+  ]
+}
