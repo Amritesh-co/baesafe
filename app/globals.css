@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Baesafe design system — single source of truth.
+   Consolidates the former brand/tokens.css + brand/theme.css,
+   which were unlinked duplicates that had already drifted.
+   Palette: Brand Book (decision #4). Contrast values verified.
+   ============================================================ */
+
+@theme {
+  /* --- Official palette (6) ------------------------------- */
+  --color-cobalt: #3b52c4;    /* 6.58:1 on white  — primary */
+  --color-midnight: #1a2a7a;  /* 12.68:1          — body text, not black */
+  --color-blush: #f9c0c8;     /* 1.57:1           — fill only */
+  --color-butter: #ffe566;    /* 1.26:1           — fill only, highest energy */
+  --color-cream: #fff5dc;     /* 1.09:1           — warm surface */
+  --color-coral: #ff8fab;     /* 2.15:1           — fill only */
+
+  /* --- Cobalt ramp ---------------------------------------- */
+  --color-cobalt-50: #f2f4fd;
+  --color-cobalt-100: #e4e8fa;
+  --color-cobalt-200: #c8d0f5;
+  --color-cobalt-400: #8f9ce6;
+  --color-cobalt-600: #5468d4;
+  --color-cobalt-700: #3b52c4;
+  --color-cobalt-800: #2b3e9e;
+  --color-cobalt-900: #1a2a7a;
+
+  /* --- Accessible partners for the fill-only colours ------- */
+  --color-coral-200: #ffc4d3;
+  --color-coral-400: #ff8fab;
+  --color-coral-600: #e56a8a;
+  --color-coral-800: #b84a68;  /* 4.98:1 on white — AA normal text */
+  --color-blush-100: #fde8eb;
+  --color-blush-300: #f9c0c8;
+  --color-butter-100: #fff7cc;
+  --color-butter-400: #ffe566;
+  --color-butter-700: #8a7100;  /* 4.73:1 on white — AA normal text */
+
+  /* --- Per-line accents ----------------------------------- */
+  --color-line-ultrathin: #73afff;
+  --color-line-darkdesire: #8a6e56;
+  --color-line-bubblebae: #ff8fab;
+  --color-line-kit: #3b52c4;
+
+  /* --- Type scale (authored — none existed) --------------- */
+  --text-2xs: 0.6875rem;   --text-2xs--line-height: 1.4;
+  --text-xs: 0.75rem;      --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;     --text-sm--line-height: 1.55;
+  --text-base: 1rem;       --text-base--line-height: 1.65;
+  --text-lg: 1.125rem;     --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;     --text-xl--line-height: 1.45;
+  --text-2xl: 1.75rem;     --text-2xl--line-height: 1.25;
+  --text-3xl: 2.25rem;     --text-3xl--line-height: 1.15;
+  --text-4xl: 3rem;        --text-4xl--line-height: 1.05;
+  --text-5xl: 4rem;        --text-5xl--line-height: 0.98;
+  --text-6xl: 5.5rem;      --text-6xl--line-height: 0.94;
+  --text-7xl: 7rem;        --text-7xl--line-height: 0.92;
+
+  /* --- Radii (authored — none existed) -------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-2xl: 44px;
+  --radius-pill: 999px;
+
+  /* --- Shadows -------------------------------------------- */
+  --shadow-card: 0 2px 8px rgb(26 42 122 / 0.06), 0 8px 24px rgb(26 42 122 / 0.04);
+  --shadow-card-hover: 0 8px 24px rgb(26 42 122 / 0.12), 0 24px 48px rgb(26 42 122 / 0.06);
+  --shadow-lift: 0 18px 48px rgb(26 42 122 / 0.14);
+  --shadow-inset-hair: inset 0 0 0 1px rgb(26 42 122 / 0.08);
+
+  /* --- Fonts (bound in layout.js via next/font) ----------- */
+  --font-display: var(--font-archivo), "Archivo Expanded", system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+
+  /* --- Easing --------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ============================================================
+   Semantic tokens — light
+   ============================================================ */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #fff5dc;
+  --bg-subtle: #f2f4fd;
+  --surface: #ffffff;
+  --text: #1a2a7a;
+  --text-muted: #5a6488;
+  --text-on-dark: #fff5dc;
+  --border: #dde2f0;
+  --border-strong: #c8d0f5;
+  --accent: #3b52c4;
+  --accent-text: #ffffff;
+  --focus-ring: #3b52c4;
+  --highlight: #ffe566;
+
+  /* line theming defaults to brand cobalt */
+  --line: #3b52c4;
+  --line-ink: #1a2a7a;
+  --line-wash: #f2f4fd;
+}
+
+/* --- Semantic tokens — dark ------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1852;
+    --bg-alt: #1a2a7a;
+    --bg-subtle: #16256b;
+    --surface: #1a2a7a;
+    --text: #fff5dc;
+    --text-muted: #a8b4dc;
+    --text-on-dark: #fff5dc;
+    --border: #2b3e9e;
+    --border-strong: #3b52c4;
+    --accent: #ffe566;
+    --accent-text: #1a2a7a;
+    --focus-ring: #ffe566;
+    --highlight: #ff8fab;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1852;
+  --bg-alt: #1a2a7a;
+  --bg-subtle: #16256b;
+  --surface: #1a2a7a;
+  --text: #fff5dc;
+  --text-muted: #a8b4dc;
+  --text-on-dark: #fff5dc;
+  --border: #2b3e9e;
+  --border-strong: #3b52c4;
+  --accent: #ffe566;
+  --accent-text: #1a2a7a;
+  --focus-ring: #ffe566;
+  --highlight: #ff8fab;
+}
+
+/* ============================================================
+   Per-line theming — set data-line on any subtree
+   ============================================================ */
+[data-line="ultrathin"]  { --line: #73afff; --line-ink: #1f5fa8; --line-wash: #eaf2ff; }
+[data-line="darkdesire"] { --line: #8a6e56; --line-ink: #6b5442; --line-wash: #f5efe8; }
+[data-line="bubblebae"]  { --line: #ff8fab; --line-ink: #b84a68; --line-wash: #fde8eb; }
+[data-line="kit"]        { --line: #3b52c4; --line-ink: #1a2a7a; --line-wash: #f2f4fd; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-line="ultrathin"]  { --line-wash: #16256b; --line-ink: #a9cdff; }
+  :root:not([data-theme="light"]) [data-line="darkdesire"] { --line-wash: #241d17; --line-ink: #d3bda8; }
+  :root:not([data-theme="light"]) [data-line="bubblebae"]  { --line-wash: #3a1626; --line-ink: #ffc4d3; }
+  :root:not([data-theme="light"]) [data-line="kit"]        { --line-wash: #16256b; --line-ink: #c8d0f5; }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+* { border-color: var(--border); }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display face — Archivo at wdth 125, the Brand Book "Wide SemiBold".
+   The width axis is loaded by next/font in layout.js; the old @import
+   served no wdth axis, so font-stretch silently no-opped. */
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+::selection { background: var(--highlight); color: #1a2a7a; }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* Hide focus ring for mouse users, keep for keyboard */
+:focus:not(:focus-visible) { outline: none; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-subtle); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+  @media (min-width: 1280px) { padding-inline: 2.5rem; }
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+}
+
+/* Hairline rule that reads as intentional, not a default border */
+@utility rule {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+}
+
+/* ============================================================
+   Motion — respect the user's preference globally
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Usage rules
+   ------------------------------------------------------------
+   TEXT      Midnight (12.68:1) is the default text colour. Never
+             pure black. Muted text uses --text-muted (#5A6488).
+   ON WHITE  Cobalt 6.58:1 and Midnight 12.68:1 pass for all text.
+             Blush, Butter, Cream and Coral are FILL ONLY — they
+             fail as text at every size. For text in those hues use
+             --color-coral-800 (4.98:1) or --color-butter-700 (4.73:1).
+   ON COBALT Use Cream (6.06:1). Do NOT use small Blush on Cobalt —
+             it is 4.2:1 and fails AA. This is a bug in the brand
+             book itself; cream is the accessible substitute.
+   ON MIDNIGHT  Cream 11.68:1, Butter 10.05:1, Coral 5.90:1 all pass.
+   DARK MODE Midnight ground, Butter accent (10.05:1). The category
+             is browsed at night — dark mode is not optional polish.
+   LINES     Never hard-code a line colour. Set data-line on the
+             subtree and use var(--line) / --line-ink / --line-wash.
+   ============================================================ */
