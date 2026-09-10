@@ -102,12 +102,12 @@ export default function Header() {
           className="group flex items-center gap-3 focus-visible:rounded-sm"
         >
           <Image
-            src="/logos/logo-blue.webp"
+            src="/logos/logo-dark-pink.webp"
             alt="Baesafe"
-            width={103}
-            height={28}
+            width={133}
+            height={36}
             priority
-            className="h-7 w-auto"
+            className="h-9 w-auto"
           />
           <span className="hidden md:inline-block text-2xs uppercase tracking-widest text-[var(--text)] font-medium">
             Be Safe With Baesafe
