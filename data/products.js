@@ -98,6 +98,24 @@ export const products = [
     },
     /** Known creative gap — 7 of 10 shot types missing for this line. */
     creativeGap: true,
+    /**
+     * PDP look, taken from the box: powder-blue sky, a floating bubble,
+     * and ✦ sparkles between claims. "Ultra" is set heavy and "thin"
+     * hairline, exactly as it is lettered on the pack front.
+     */
+    theme: 'sky',
+    wordmark: { heavy: 'Ultra', light: 'thin', suffix: 'Extratime' },
+    pillarIcons: ['Feather', 'Hourglass', 'Droplets'],
+    /** Transcribed from the box side panel (ultra-thin-3pack-box-foil-white). */
+    packClaims: [
+      '0.05mm Ultra Thin',
+      'Natural Latex',
+      'Extra Lubricated',
+      'With 4.5% Benzocaine',
+      'Smooth & Comfort Fit',
+      'Electronically Tested',
+      'Dermatologically Tested',
+    ],
     variants: [
       { sku: 'BS-UT-P03', count: 3, mrp: 135, price: 135, asin: 'B0GYJ8RP5V' },
       { sku: 'BS-UT-P10', count: 10, mrp: 420, price: 420, asin: 'B0GYRYS2Y6' },
@@ -158,6 +176,27 @@ export const products = [
       delivery: `${IMG}/dark-desire-discreet-delivery-kraft.webp`,
       backPanel: `${IMG}/dark-desire-box-back-panel.webp`,
     },
+    /**
+     * PDP look, taken from the box: kraft cream, a glossy chocolate drip,
+     * serif name, and a dark-chocolate side panel with cream ✦ claims.
+     */
+    theme: 'chocolate',
+    wordmark: { serif: 'Dark Desire' },
+    pillarIcons: ['Waves', 'Cookie', 'Droplets'],
+    /**
+     * Transcribed from the box side panel (dark-desire-3pack-box-foil-white).
+     * NOTE: the pack says "Contoured" as well as dotted + ribbed; the
+     * catalogue subtitle only says dotted + ribbed. Confirm with the brand.
+     */
+    packClaims: [
+      'Chocolate Flavour',
+      'Multi-textured: Dotted, Ribbed & Contoured',
+      'Natural Latex',
+      'Extra Lubricated',
+      'Smooth & Comfort Fit',
+      'Electronically Tested',
+      'Dermatologically Tested',
+    ],
     creativeGap: false,
     variants: [
       { sku: 'BS-DD-P03', count: 3, mrp: 99, price: 99, asin: 'B0H2C1DYV1' },
@@ -224,6 +263,24 @@ export const products = [
       delivery: `${IMG}/bubble-bae-discreet-delivery-pink.webp`,
       backPanel: `${IMG}/bubble-bae-box-back-panel.webp`,
     },
+    /**
+     * PDP look, taken from the box: hot candy pink, puffy rounded
+     * "Bubble bae" lettering and glossy bubblegum bubbles.
+     */
+    theme: 'bubblegum',
+    wordmark: { bubbly: ['Bubble', 'bae'] },
+    pillarIcons: ['Feather', 'Candy', 'Gift'],
+    /**
+     * Transcribed from the box side panel (bubble-bae-10pack-box-foil-white).
+     * The rest of the panel is hidden behind the foil in every shot.
+     */
+    packClaims: [
+      '0.05mm Ultra Thin',
+      'Natural Latex',
+      'Extra Lubricated',
+      'Smooth & Comfort Fit',
+      'Electronically Tested',
+    ],
     creativeGap: false,
     variants: [
       { sku: 'BS-BB-P03', count: 3, mrp: 99, price: 99, asin: 'B0GYQ97N5G' },

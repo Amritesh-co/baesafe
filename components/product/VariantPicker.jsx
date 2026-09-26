@@ -32,7 +32,7 @@ export default function VariantPicker({ item, selected, onSelect }) {
             <span
               className={clsx(
                 'mt-2 text-xs font-semibold uppercase tracking-wider',
-                isSelected ? 'text-[var(--line)]' : 'text-[var(--text-muted)]'
+                isSelected ? 'text-[var(--line-ink)]' : 'text-[var(--text-muted)]'
               )}
             >
               {isSelected ? 'Selected' : 'Select'}

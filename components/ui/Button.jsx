@@ -18,8 +18,13 @@ const variants = {
     'bg-butter text-midnight hover:bg-butter-400 active:scale-[0.98] shadow-card hover:shadow-card-hover',
   outline:
     'border-2 border-cobalt text-cobalt hover:bg-cobalt hover:text-cream active:scale-[0.98]',
-  ghost: 'text-cobalt hover:bg-cobalt-50 active:scale-[0.98]',
+  /** No text colour of its own — set it at the call site (e.g. the themed header). */
+  ghost: 'hover:bg-[var(--bg-subtle)] active:scale-[0.98]',
   line: 'bg-[var(--line)] text-white hover:brightness-95 active:scale-[0.98] shadow-card',
+  /** Line ink — AA with white text on every line (lowest is Bubblebae, 4.98:1). */
+  ink: 'bg-[var(--line-ink)] text-white hover:brightness-110 active:scale-[0.98] shadow-card hover:shadow-card-hover',
+  /** Themed-PDP side-panel colour (--deep / --on-deep, AA per line in globals.css). */
+  deep: 'bg-[var(--deep)] text-[var(--on-deep)] hover:brightness-110 active:scale-[0.98] shadow-card hover:shadow-card-hover',
 };
 
 const sizes = {

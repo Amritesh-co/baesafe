@@ -106,8 +106,12 @@
 }
 
 /* --- Semantic tokens — dark ------------------------------- */
+/* Themed PDPs are light-only. Before React boots, `:has([data-pdp-theme])`
+   reads that straight from the server HTML, so the first paint is already
+   light. Once RouteTheme sets html[data-js] it drives data-theme/data-pdp
+   itself (with a cross-fade). The same pairing is used for [data-pdp] below. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"], :not([data-js]):has([data-pdp-theme])) {
     --bg: #0e1852;
     --bg-alt: #1a2a7a;
     --bg-subtle: #16256b;
@@ -147,12 +151,28 @@
 [data-line="darkdesire"] { --line: #8a6e56; --line-ink: #6b5442; --line-wash: #f5efe8; }
 [data-line="bubblebae"]  { --line: #ff8fab; --line-ink: #b84a68; --line-wash: #fde8eb; }
 [data-line="kit"]        { --line: #3b52c4; --line-ink: #1a2a7a; --line-wash: #f2f4fd; }
+[data-line="ultrathin"]  { --sky-glow: rgb(255 255 255 / 0.6); }
+
+/* Themed PDP surfaces — see lib/pdpThemes.js. Themed pages are light-only.
+   --deep / --on-deep: the box's side-panel colours, used for the claims
+   ribbon and the pillars band. */
+[data-line="ultrathin"]  { --deep: var(--line-wash); --on-deep: var(--line-ink); --deep-accent: var(--line); }
+[data-line="darkdesire"] { --deep: #3b2519; --on-deep: #fff5dc; --deep-accent: #e8c9a0; }  /* cream on cocoa 13.2:1 */
+[data-line="bubblebae"]  { --deep: #d4247a; --on-deep: #ffffff; --deep-accent: #ffd6e4; }  /* white on hot pink 4.85:1 */
+
+/* Inside a themed PDP, neutral surfaces take the line's tint. */
+[data-pdp-theme] { --bg-subtle: var(--line-wash); }
+/* Body text takes the box's ink instead of midnight. Both pass AA on the
+   line wash and on white (see contrast notes). */
+[data-pdp-theme="chocolate"] { --border: #e6d9c8; --text: #3b2519; --text-muted: #6b5442; }  /* 12.6 / 6.2 on wash */
+[data-pdp-theme="bubblegum"] { --border: #f7d3de; --text: #4a1030; --text-muted: #8a3a5c; }  /* 12.7 / 6.3 on wash */
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) [data-line="ultrathin"]  { --line-wash: #16256b; --line-ink: #a9cdff; }
-  :root:not([data-theme="light"]) [data-line="darkdesire"] { --line-wash: #241d17; --line-ink: #d3bda8; }
-  :root:not([data-theme="light"]) [data-line="bubblebae"]  { --line-wash: #3a1626; --line-ink: #ffc4d3; }
-  :root:not([data-theme="light"]) [data-line="kit"]        { --line-wash: #16256b; --line-ink: #c8d0f5; }
+  :root:not([data-theme="light"], :not([data-js]):has([data-pdp-theme])) [data-line="ultrathin"]  { --line-wash: #16256b; --line-ink: #a9cdff; }
+  :root:not([data-theme="light"], :not([data-js]):has([data-pdp-theme])) [data-line="darkdesire"] { --line-wash: #241d17; --line-ink: #d3bda8; }
+  :root:not([data-theme="light"], :not([data-js]):has([data-pdp-theme])) [data-line="bubblebae"]  { --line-wash: #3a1626; --line-ink: #ffc4d3; }
+  :root:not([data-theme="light"], :not([data-js]):has([data-pdp-theme])) [data-line="kit"]        { --line-wash: #16256b; --line-ink: #c8d0f5; }
+  :root:not([data-theme="light"], :not([data-js]):has([data-pdp-theme])) [data-line="ultrathin"]  { --sky-glow: rgb(115 175 255 / 0.18); }
 }
 
 /* ============================================================
@@ -227,6 +247,99 @@ p { text-wrap: pretty; }
   border: 0;
   height: 1px;
   background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+}
+
+/* Infinite ticker — see components/home/ReviewsMarquee.jsx */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No auto-scroll: let people swipe through instead */
+  .marquee { overflow-x: auto; mask-image: none; }
+  .marquee-track { animation: none; }
+}
+
+/* Footer — midnight by default; on a themed PDP it takes that box's colour.
+   html[data-pdp] is set by lib/routeTheme.js + RouteTheme. All muted text
+   is >= 4.8:1 on its ground. */
+:root {
+  --footer-bg: #1a2a7a;  --footer-fg: #fff5dc;  --footer-muted: #d1ccc8;
+  --footer-accent: #ffe566;  --footer-rule: #48538e;
+}
+:root:is([data-pdp="sky"], :not([data-js]):has([data-pdp-theme="sky"])) {        /* deep sky blue, from the Ultrathin wordmark */
+  --footer-bg: #1b4f8f;  --footer-fg: #ffffff;  --footer-muted: #dde5ee;
+  --footer-accent: #cfe4ff;  --footer-rule: #4972a5;
+}
+:root:is([data-pdp="chocolate"], :not([data-js]):has([data-pdp-theme="chocolate"])) {  /* cocoa + cream, the Dark Desire side panel */
+  --footer-bg: #3b2519;  --footer-fg: #fff5dc;  --footer-muted: #e2d6bf;
+  --footer-accent: #e8c9a0;  --footer-rule: #624f40;
+}
+:root:is([data-pdp="bubblegum"], :not([data-js]):has([data-pdp-theme="bubblegum"])) {  /* raspberry — the pack pink, deepened for small text */
+  --footer-bg: #b81c66;  --footer-fg: #ffffff;  --footer-muted: #f4dde8;
+  --footer-accent: #ffd6e4;  --footer-rule: #c64985;
+}
+
+/* Nav bar — same per-box palette as the footer. Overrides the shared text
+   tokens inside the header only (links, tagline, cart, mobile menu, focus).
+   Every value is >= 4.5:1 on white AND on its line wash, since the header
+   is transparent over the hero until you scroll. */
+:root:is([data-pdp="sky"], :not([data-js]):has([data-pdp-theme="sky"])) header {
+  --text: #1b4f8f;  --text-muted: #4a6f99;  --accent: #2862c0;
+  --focus-ring: #2862c0;  --border: #d3e2f5;
+}
+:root:is([data-pdp="chocolate"], :not([data-js]):has([data-pdp-theme="chocolate"])) header {
+  --text: #3b2519;  --text-muted: #6b5442;  --accent: #8a5a3c;
+  --focus-ring: #8a5a3c;  --border: #e6d9c8;
+}
+:root:is([data-pdp="bubblegum"], :not([data-js]):has([data-pdp-theme="bubblegum"])) header {
+  --text: #9e1656;  --text-muted: #8a3a5c;  --accent: #bf1f6c;
+  --focus-ring: #bf1f6c;  --border: #f7d3de;
+}
+
+/* Bubblebae hero — bubbles rising bottom to top, forever
+   (components/product/PdpBackdrop.jsx). The lane is the hero's full height,
+   so -100% carries a bubble from just under the bottom edge to the top;
+   the extra --size takes it fully out of view before it loops. */
+@keyframes bubble-rise {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  8%   { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translate3d(0, calc(-100% - var(--size) - 2rem), 0); opacity: 0; }
+}
+@keyframes bubble-sway {
+  from { transform: translate3d(calc(var(--sway) * -1), 0, 0); }
+  to   { transform: translate3d(var(--sway), 0, 0); }
+}
+.bubble-rise { animation: bubble-rise linear infinite; will-change: transform, opacity; }
+.bubble-sway { animation: bubble-sway ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-rise, .bubble-sway { animation: none; }
+}
+
+/* Theme cross-fade on light-only routes (components/layout/RouteTheme.jsx).
+   Scoped to .theme-fade so no other view transition inherits it. */
+html.theme-fade::view-transition-old(root),
+html.theme-fade::view-transition-new(root) {
+  animation-duration: 550ms;
+  animation-timing-function: var(--ease-in-out-soft);
 }
 
 /* ============================================================

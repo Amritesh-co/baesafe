@@ -8,11 +8,11 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Menu, X, ShoppingBag } from 'lucide-react';
 import clsx from 'clsx';
 import Button from '@/components/ui/Button';
+import { routeLogo } from '@/lib/routeTheme';
 
 const NAV = [
   { label: 'Shop', href: '/shop' },
   { label: 'Kits', href: '/shop#kits' },
-  { label: 'Learn', href: '/learn' },
   { label: 'Discreet Delivery', href: '/discreet-shipping' },
   { label: 'About', href: '/about' },
 ];
@@ -102,7 +102,10 @@ export default function Header() {
           className="group flex items-center gap-3 focus-visible:rounded-sm"
         >
           <Image
-            src="/logos/logo-dark-pink.webp"
+            src={
+              // Themed PDPs swap in the logo colour printed on their box.
+              routeLogo(pathname) ?? '/logos/logo-dark-pink.webp'
+            }
             alt="Baesafe"
             width={133}
             height={36}

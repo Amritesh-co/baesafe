@@ -1,133 +1,90 @@
-'use client';
-
 import Image from 'next/image';
+import clsx from 'clsx';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import { price, TAX_LINE } from '@/lib/format';
-import { fromPrice } from '@/data/products';
+import CategoryIcon from '@/components/home/CategoryIcon';
+import { categories } from '@/data/categories';
 
-function ProductCard({ item }) {
-  const href = `/shop/${item.handle}`;
-  const startPrice = price(fromPrice(item));
+function CategoryCard({ category, featured }) {
+  const count = category.items.length;
 
   return (
-    <RevealItem>
+    <RevealItem className={clsx('h-full', featured && 'col-span-2')}>
       <Link
-        href={href}
-        data-line={item.line}
-        className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-[var(--line-wash)] shadow-card transition-shadow duration-200 hover:shadow-card-hover"
+        href={`/category/${category.slug}`}
+        className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-[var(--surface)] shadow-card transition-[transform,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
       >
-        <div className="relative aspect-square w-full overflow-hidden bg-[var(--bg)]">
-          <Image
-            src={item.images.hero}
-            alt={`${item.name} — ${item.subtitle}`}
-            fill
-            sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 30vw"
-            className="object-contain p-6 transition-transform duration-300 group-hover:scale-[1.03]"
-          />
+        <div
+          className={clsx(
+            'relative flex aspect-square items-center justify-center overflow-hidden',
+            // On lg the row height comes from the square siblings, so the
+            // featured image fills it rather than holding its own ratio.
+            featured && 'sm:aspect-[2/1] lg:aspect-auto lg:flex-1',
+            category.wash,
+          )}
+        >
+          {category.image ? (
+            <Image
+              src={category.image}
+              alt={category.alt}
+              fill
+              sizes={
+                featured
+                  ? '(max-width: 1024px) 100vw, 50vw'
+                  : '(max-width: 1024px) 50vw, 25vw'
+              }
+              className="object-contain transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
+            />
+          ) : (
+            <CategoryIcon
+              name={category.icon}
+              className="size-1/3 text-midnight/70 transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-110"
+            />
+          )}
+          {count === 0 && (
+            <span className="absolute top-3 left-3 rounded-[var(--radius-pill)] bg-white/85 px-3 py-1 text-2xs font-semibold uppercase tracking-wider text-midnight">
+              Coming soon
+            </span>
+          )}
         </div>
 
-        <div className="flex flex-1 flex-col p-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--line-ink)] opacity-80">
-            {item.subtitle}
-          </p>
-          <h3 className="mt-2 text-2xl text-[var(--line-ink)] md:text-3xl">
-            {item.hero}
+        <div className="flex items-center justify-between gap-3 p-4 md:p-5">
+          <h3 className="font-display text-lg leading-tight text-[var(--text)] md:text-xl">
+            {category.label}
           </h3>
-
-          <div className="mt-auto pt-6">
-            <p className="text-xl text-[var(--line-ink)]">
-              from {startPrice}
-            </p>
-            <p className="text-2xs text-[var(--text-muted)]">{TAX_LINE}</p>
-          </div>
-
-          <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--line-ink)]">
-            Shop {item.shortName ?? item.name}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </div>
+          <ArrowRight
+            className="size-5 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-1"
+            aria-hidden
+          />
         </div>
       </Link>
     </RevealItem>
   );
 }
 
-function FeatureBundleCard({ bundle }) {
-  const href = `/shop/${bundle.handle}`;
-  const startPrice = price(fromPrice(bundle));
-
-  return (
-    <Reveal>
-      <Link
-        href={href}
-        data-line={bundle.line}
-        className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-[var(--line-wash)] shadow-card transition-shadow duration-200 hover:shadow-card-hover lg:flex-row"
-      >
-        <div className="relative aspect-square w-full overflow-hidden bg-[var(--bg)] lg:aspect-auto lg:w-1/2">
-          <Image
-            src={bundle.images.hero}
-            alt={`${bundle.name} — ${bundle.subtitle}`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          />
-        </div>
-
-        <div className="flex flex-1 flex-col justify-center p-6 lg:p-10">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--line-ink)] opacity-80">
-            {bundle.subtitle}
-          </p>
-          <h3 className="mt-2 text-3xl text-[var(--line-ink)] md:text-4xl">
-            {bundle.hero}
-          </h3>
-          {bundle.support && (
-            <p className="mt-3 max-w-md text-[var(--text)]">{bundle.support}</p>
-          )}
-
-          <div className="mt-6">
-            <p className="text-xl text-[var(--line-ink)]">
-              from {startPrice}
-            </p>
-            <p className="text-2xs text-[var(--text-muted)]">{TAX_LINE}</p>
-          </div>
-
-          <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--line-ink)]">
-            Shop the {bundle.name}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </div>
-        </div>
-      </Link>
-    </Reveal>
-  );
-}
-
-export default function LineRail({ products, featureBundle }) {
+export default function LineRail() {
   return (
     <section className="bg-[var(--bg)] py-16 md:py-24">
       <div className="container-page">
         <Reveal>
-          <h2 className="text-3xl text-[var(--text)] md:text-4xl">The range</h2>
+          <h2 className="text-3xl text-[var(--text)] md:text-4xl">Shop by category</h2>
+          {/* Newly written supporting line — needs brand sign-off before launch. */}
           <p className="mt-3 max-w-2xl text-[var(--text-muted)]">
-            Three lines, one box. Pick the mood, or let the Honeymoon Kit cover all of them.
+            Pick what you're in the mood for. Everything ships in the same discreet box.
           </p>
         </Reveal>
 
+        {/* Condoms spans two columns so 7 cards fill a 4-col grid evenly (2+6). */}
         <RevealGroup
-          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          stagger={0.1}
-          amount={0.15}
+          className="mt-8 grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-4"
+          stagger={0.06}
+          amount={0.1}
         >
-          {products.map((product) => (
-            <ProductCard key={product.id} item={product} />
+          {categories.map((category, i) => (
+            <CategoryCard key={category.slug} category={category} featured={i === 0} />
           ))}
         </RevealGroup>
-
-        {featureBundle && (
-          <div className="mt-5">
-            <FeatureBundleCard bundle={featureBundle} />
-          </div>
-        )}
       </div>
     </section>
   );

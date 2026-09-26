@@ -9,6 +9,8 @@ import { ShoppingBag, Truck } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import PriceBlock from '@/components/product/PriceBlock';
 import VariantPicker from '@/components/product/VariantPicker';
+import { ThemedTitle } from '@/components/product/ThemedPdp';
+import { getPdpTheme } from '@/lib/pdpThemes';
 
 export function ProductBuySection({ item }) {
   const isBundle = item.type === 'bundle';
@@ -20,17 +22,17 @@ export function ProductBuySection({ item }) {
     <div className="flex flex-col">
       <div className="mb-6">
         <h1 className="font-display text-3xl text-[var(--text)] md:text-4xl lg:text-5xl">
-          {item.name}
+          <ThemedTitle item={item} />
         </h1>
 
         {item.subtitle && (
-          <p className="mt-2 text-lg font-medium text-[var(--line)] md:text-xl">
+          <p className="mt-2 text-lg font-medium text-[var(--line-ink)] md:text-xl">
             {item.subtitle}
           </p>
         )}
 
         {item.tagline && (
-          <p className="mt-3 font-display text-xl text-[var(--text)] md:text-2xl">
+          <p className="mt-3 font-display text-xl text-[var(--line-ink)] md:text-2xl">
             {item.tagline}
           </p>
         )}
@@ -65,7 +67,7 @@ export function ProductBuySection({ item }) {
       <div className="mt-6 flex flex-col gap-4">
         <Button
           type="button"
-          variant="primary"
+          variant={getPdpTheme(item)?.button ?? 'primary'}
           size="lg"
           className="w-full"
           aria-label="Add to cart"
@@ -171,7 +173,7 @@ export default function StickyBuyBar({ item, selectedVariant }) {
 
         <Button
           type="button"
-          variant="primary"
+          variant={getPdpTheme(item)?.button ?? 'primary'}
           size="sm"
           aria-label="Add to cart"
           className="shrink-0"

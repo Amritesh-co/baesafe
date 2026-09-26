@@ -10,6 +10,9 @@ import FeatureDiagram from '@/components/product/FeatureDiagram';
 import LegalBlock from '@/components/product/LegalBlock';
 import SafetyNote from '@/components/product/SafetyNote';
 import { ProductBuySection } from '@/components/product/StickyBuyBar';
+import PdpBackdrop from '@/components/product/PdpBackdrop';
+import { FeatureTiles, PackClaimsRibbon, PillarsSection } from '@/components/product/ThemedPdp';
+import { getPdpTheme } from '@/lib/pdpThemes';
 
 export async function generateStaticParams() {
   return allHandles().map((handle) => ({ handle }));
@@ -249,6 +252,7 @@ export default async function ProductPage({ params }) {
   const item = getSellable(handle);
   if (!item) notFound();
 
+  const themed = Boolean(getPdpTheme(item));
   const gallery = item.images.gallery || [];
   const backPanel = item.images.backPanel;
   const allGallery =
@@ -259,6 +263,7 @@ export default async function ProductPage({ params }) {
   return (
     <article
       data-line={item.line}
+      data-pdp-theme={themed ? item.theme : undefined}
       className="bg-[var(--bg)] pb-28 text-[var(--text)] md:pb-16"
     >
       <script
@@ -266,24 +271,49 @@ export default async function ProductPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(item)) }}
       />
 
-      <div className="container-page pt-4 md:pt-6">
-        <BreadcrumbNav item={item} />
+      {/*
+        No `isolate`/z-index here: a stacking context would trap the fixed
+        StickyBuyBar (rendered inside the buy box) under later sections.
+        The backdrop is positioned first, the content after it, so plain
+        DOM order keeps the sky behind.
+      */}
+      <div className={clsx(themed && 'relative')}>
+        {themed && <PdpBackdrop theme={item.theme} />}
+
+        {/* Chocolate's drip hangs from the top edge — start content below it */}
+        <div
+          className={clsx(
+            'container-page relative',
+            item.theme === 'chocolate' ? 'pt-32 md:pt-44' : 'pt-4 md:pt-6',
+          )}
+        >
+          <BreadcrumbNav item={item} />
+        </div>
+
+        <section id="buy-box" className="container-page relative py-8 md:py-14">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
+            <Gallery images={allGallery} altPrefix={item.name} />
+            <ProductBuySection item={item} />
+          </div>
+        </section>
       </div>
 
-      <section id="buy-box" className="container-page py-8 md:py-14">
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
-          <Gallery images={allGallery} altPrefix={item.name} />
-          <ProductBuySection item={item} />
-        </div>
-      </section>
+      {themed && <PackClaimsRibbon claims={item.packClaims} />}
 
       {item.safetyNote && (
-        <section className="container-page pb-12 md:pb-20">
+        <section className={clsx('container-page pb-12 md:pb-20', themed && 'pt-12 md:pt-16')}>
           <SafetyNote note={item.safetyNote} />
         </section>
       )}
 
-      <FeaturesSection item={item} />
+      {themed ? (
+        <>
+          <PillarsSection item={item} />
+          <FeatureTiles item={item} />
+        </>
+      ) : (
+        <FeaturesSection item={item} />
+      )}
 
       {(item.images.diagram || item.images.callouts) && (
         <section className="container-page py-12 md:py-20">

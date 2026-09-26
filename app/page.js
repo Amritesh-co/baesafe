@@ -1,12 +1,7 @@
-import {
-  products,
-  bundles,
-  BRAND_CLAIMS,
-  QUALITY_TESTS,
-  brandImages,
-} from '@/data/products';
+import { QUALITY_TESTS, brandImages } from '@/data/products';
 import Hero from '@/components/home/Hero';
-import ClaimStrip from '@/components/home/ClaimStrip';
+import ReviewsMarquee from '@/components/home/ReviewsMarquee';
+import { REVIEWS } from '@/data/reviews';
 import LineRail from '@/components/home/LineRail';
 import QueensCarry from '@/components/home/QueensCarry';
 import QualityCheck from '@/components/home/QualityCheck';
@@ -20,13 +15,11 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  const honeymoonKit = bundles.find((b) => b.handle === 'honeymoon-kit');
-
   return (
     <>
       <Hero />
-      <ClaimStrip claims={BRAND_CLAIMS} />
-      <LineRail products={products} featureBundle={honeymoonKit} />
+      <ReviewsMarquee reviews={REVIEWS} />
+      <LineRail />
       <QueensCarry />
       <QualityCheck tests={QUALITY_TESTS} image={brandImages.quality} />
       <DisposalBag image={brandImages.disposal} />

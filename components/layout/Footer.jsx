@@ -14,20 +14,20 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <Reveal as="footer" amount={0.1} className="bg-midnight text-cream">
+    <Reveal as="footer" amount={0.1} className="bg-[var(--footer-bg)] text-[var(--footer-fg)]">
       <div className="container-page py-16 md:py-20">
         <RevealGroup
           className="grid gap-10 sm:grid-cols-2 md:grid-cols-4"
           stagger={0.08}
         >
           <RevealItem>
-            <h3 className="font-display text-lg text-butter mb-4">Shop</h3>
+            <h3 className="font-display text-lg text-[var(--footer-accent)] mb-4">Shop</h3>
             <ul className="space-y-3">
               {allSellables.map((item) => (
                 <li key={item.handle}>
                   <Link
                     href={`/shop/${item.handle}`}
-                    className="text-sm text-cream/80 hover:text-butter transition-colors"
+                    className="text-sm text-[var(--footer-muted)] hover:text-[var(--footer-accent)] transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -37,12 +37,12 @@ export default function Footer() {
           </RevealItem>
 
           <RevealItem>
-            <h3 className="font-display text-lg text-butter mb-4">Learn</h3>
+            <h3 className="font-display text-lg text-[var(--footer-accent)] mb-4">Learn</h3>
             <ul className="space-y-3">
               <li>
                 <Link
                   href="/learn"
-                  className="text-sm text-cream/80 hover:text-butter transition-colors"
+                  className="text-sm text-[var(--footer-muted)] hover:text-[var(--footer-accent)] transition-colors"
                 >
                   Sexual wellness hub
                 </Link>
@@ -51,12 +51,12 @@ export default function Footer() {
           </RevealItem>
 
           <RevealItem>
-            <h3 className="font-display text-lg text-butter mb-4">Company</h3>
+            <h3 className="font-display text-lg text-[var(--footer-accent)] mb-4">Company</h3>
             <ul className="space-y-3">
               <li>
                 <Link
                   href="/about"
-                  className="text-sm text-cream/80 hover:text-butter transition-colors"
+                  className="text-sm text-[var(--footer-muted)] hover:text-[var(--footer-accent)] transition-colors"
                 >
                   About
                 </Link>
@@ -64,7 +64,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/discreet-shipping"
-                  className="text-sm text-cream/80 hover:text-butter transition-colors"
+                  className="text-sm text-[var(--footer-muted)] hover:text-[var(--footer-accent)] transition-colors"
                 >
                   Discreet Delivery
                 </Link>
@@ -72,7 +72,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/authenticity"
-                  className="text-sm text-cream/80 hover:text-butter transition-colors"
+                  className="text-sm text-[var(--footer-muted)] hover:text-[var(--footer-accent)] transition-colors"
                 >
                   Authenticity
                 </Link>
@@ -81,13 +81,13 @@ export default function Footer() {
           </RevealItem>
 
           <RevealItem>
-            <h3 className="font-display text-lg text-butter mb-4">Legal</h3>
+            <h3 className="font-display text-lg text-[var(--footer-accent)] mb-4">Legal</h3>
             <ul className="space-y-3">
               {LEGAL.map((item) => (
                 <li key={item.slug}>
                   <Link
                     href={`/legal/${item.slug}`}
-                    className="text-sm text-cream/80 hover:text-butter transition-colors"
+                    className="text-sm text-[var(--footer-muted)] hover:text-[var(--footer-accent)] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -103,8 +103,8 @@ export default function Footer() {
             {/* BLOCKED: gstin is null pending brand input */}
             {/* BLOCKED: cin is null pending brand input */}
             {/* BLOCKED: grievanceOfficer is null pending brand input */}
-            <address className="not-italic text-sm text-cream/80 leading-relaxed">
-              <strong className="block text-cream font-display text-base mb-2">
+            <address className="not-italic text-sm text-[var(--footer-muted)] leading-relaxed">
+              <strong className="block text-[var(--footer-fg)] font-display text-base mb-2">
                 {company.legalName}
               </strong>
               <span className="block mb-3">{company.address}</span>
@@ -113,14 +113,14 @@ export default function Footer() {
                   <a
                     key={phone}
                     href={`tel:+91${phone}`}
-                    className="block hover:text-butter transition-colors"
+                    className="block hover:text-[var(--footer-accent)] transition-colors"
                   >
                     +91 {phone}
                   </a>
                 ))}
                 <a
                   href={`mailto:${company.email}`}
-                  className="block hover:text-butter transition-colors"
+                  className="block hover:text-[var(--footer-accent)] transition-colors"
                 >
                   {company.email}
                 </a>
@@ -131,8 +131,8 @@ export default function Footer() {
           </Reveal>
 
           <Reveal>
-            <div className="space-y-3 text-sm text-cream/80">
-              <p className="text-butter font-medium">
+            <div className="space-y-3 text-sm text-[var(--footer-muted)]">
+              <p className="text-[var(--footer-accent)] font-medium">
                 Plain packaging, no brand name on the shipping label. Your
                 business stays your business.
               </p>
@@ -141,7 +141,7 @@ export default function Footer() {
           </Reveal>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-cream/20 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-cream/70">
+        <div className="mt-14 pt-6 border-t border-[var(--footer-rule)] flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[var(--footer-muted)]">
           <p>
             © {year} {company.legalName}. All rights reserved.{' '}
             {company.trademark}

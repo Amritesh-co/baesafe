@@ -4,6 +4,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AgeGate from '@/components/layout/AgeGate';
 import { company } from '@/data/products';
+import RouteTheme from '@/components/layout/RouteTheme';
 
 /**
  * Archivo is loaded WITH the wdth axis. The previous CSS @import served
@@ -99,6 +100,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-IN" className={`${archivo.variable} ${montserrat.variable}`}>
       <body>
+        <RouteTheme />
         <OrganizationSchema />
         <a
           href="#main"
