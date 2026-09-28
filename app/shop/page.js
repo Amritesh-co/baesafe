@@ -1,4 +1,4 @@
-import { products, bundles } from '@/data/products';
+import { getCatalogue } from '@/lib/shopify/catalogue';
 import ProductCard from '@/components/product/ProductCard';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import Link from 'next/link';
@@ -37,7 +37,9 @@ function BreadcrumbSchema() {
   );
 }
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const { products, bundles } = await getCatalogue();
+
   return (
     <>
       <BreadcrumbSchema />

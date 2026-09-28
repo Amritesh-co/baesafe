@@ -11,12 +11,14 @@ import PriceBlock from '@/components/product/PriceBlock';
 import VariantPicker from '@/components/product/VariantPicker';
 import { ThemedTitle } from '@/components/product/ThemedPdp';
 import { getPdpTheme } from '@/lib/pdpThemes';
+import { useAddToCart } from '@/lib/useCart';
 
 export function ProductBuySection({ item }) {
   const isBundle = item.type === 'bundle';
   const [variant, setVariant] = useState(() =>
     isBundle ? null : item.variants[0]
   );
+  const { add, pending } = useAddToCart();
 
   return (
     <div className="flex flex-col">
@@ -71,6 +73,8 @@ export function ProductBuySection({ item }) {
           size="lg"
           className="w-full"
           aria-label="Add to cart"
+          aria-busy={pending}
+          onClick={() => add(item, variant)}
         >
           <ShoppingBag className="h-5 w-5" aria-hidden="true" />
           Add to Cart
@@ -122,6 +126,7 @@ function BundleContents({ contents }) {
 export default function StickyBuyBar({ item, selectedVariant }) {
   const [visible, setVisible] = useState(false);
   const reduced = useReducedMotion();
+  const { add, pending } = useAddToCart();
 
   useEffect(() => {
     const buyBox = document.getElementById('buy-box');
@@ -176,6 +181,8 @@ export default function StickyBuyBar({ item, selectedVariant }) {
           variant={getPdpTheme(item)?.button ?? 'primary'}
           size="sm"
           aria-label="Add to cart"
+          aria-busy={pending}
+          onClick={() => add(item, selectedVariant)}
           className="shrink-0"
         >
           <ShoppingBag className="h-4 w-4" aria-hidden="true" />

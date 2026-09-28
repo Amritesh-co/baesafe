@@ -9,6 +9,7 @@ import { Menu, X, ShoppingBag } from 'lucide-react';
 import clsx from 'clsx';
 import Button from '@/components/ui/Button';
 import { routeLogo } from '@/lib/routeTheme';
+import { useCheckout } from '@/lib/useCart';
 
 const NAV = [
   { label: 'Shop', href: '/shop' },
@@ -21,6 +22,7 @@ export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { checkout, pending: checkoutPending } = useCheckout();
   const overlayRef = useRef(null);
   const reduced = useReducedMotion();
 
@@ -143,6 +145,8 @@ export default function Header() {
             variant="ghost"
             size="sm"
             aria-label="Cart"
+            aria-busy={checkoutPending}
+            onClick={checkout}
             className="text-[var(--text)] hover:text-[var(--accent)]"
           >
             <ShoppingBag className="h-5 w-5" aria-hidden="true" />

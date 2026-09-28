@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import clsx from 'clsx';
 import { getSellable, allHandles, QUALITY_TESTS } from '@/data/products';
+import { getLiveSellable } from '@/lib/shopify/catalogue';
 import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import Gallery from '@/components/product/Gallery';
 import SpecTable from '@/components/product/SpecTable';
@@ -36,6 +37,13 @@ export async function generateMetadata({ params }) {
   };
 }
 
+/** Local data carries no stock, so only Shopify can mark an item sold out. */
+function schemaAvailability(available) {
+  return available === false
+    ? 'https://schema.org/OutOfStock'
+    : 'https://schema.org/InStock';
+}
+
 function buildJsonLd(item) {
   const baseUrl = 'https://baesafe.in';
   const productUrl = `${baseUrl}/shop/${item.handle}`;
@@ -54,7 +62,7 @@ function buildJsonLd(item) {
           priceCurrency: 'INR',
           price: item.price,
           itemCondition: 'https://schema.org/NewCondition',
-          availability: 'https://schema.org/InStock',
+          availability: schemaAvailability(item.available),
           sku: item.sku,
         },
       ]
@@ -64,7 +72,7 @@ function buildJsonLd(item) {
         priceCurrency: 'INR',
         price: variant.price,
         itemCondition: 'https://schema.org/NewCondition',
-        availability: 'https://schema.org/InStock',
+        availability: schemaAvailability(variant.available),
         sku: variant.sku,
       }));
 
@@ -249,7 +257,7 @@ function QualitySection({ className = '' }) {
 
 export default async function ProductPage({ params }) {
   const { handle } = await params;
-  const item = getSellable(handle);
+  const item = await getLiveSellable(handle);
   if (!item) notFound();
 
   const themed = Boolean(getPdpTheme(item));
