@@ -231,10 +231,9 @@ p { text-wrap: pretty; }
 @utility container-page {
   width: 100%;
   margin-inline: auto;
-  max-width: 80rem;
-  padding-inline: 1.25rem;
-  @media (min-width: 768px) { padding-inline: 2rem; }
-  @media (min-width: 1280px) { padding-inline: 2.5rem; }
+  /* Fluid: spans the full viewport, gutter grows with screen width. */
+  max-width: none;
+  padding-inline: clamp(1.25rem, 4vw, 5rem);
 }
 
 @utility text-balance-tight {

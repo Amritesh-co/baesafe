@@ -9,7 +9,7 @@ export default function DisposalBag({ image }) {
     <section className="overflow-hidden bg-cream py-16 md:py-24">
       <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
         <div className="order-2 flex justify-center lg:order-1">
-          <Reveal className="relative aspect-square w-full max-w-lg overflow-hidden rounded-[var(--radius-xl)] bg-[var(--bg)] shadow-card">
+          <Reveal className="relative aspect-square w-full max-w-lg 2xl:max-w-2xl overflow-hidden rounded-[var(--radius-xl)] bg-[var(--bg)] shadow-card">
             <Image
               src={image}
               alt="Hygienic disposal bag included in every Baesafe pack"
@@ -30,7 +30,7 @@ export default function DisposalBag({ image }) {
           <Reveal
             as="p"
             delay={0.1}
-            className="mt-5 max-w-md text-midnight/80"
+            className="mt-5 max-w-md 2xl:max-w-lg text-midnight/80"
           >
             Clean, sealed, and ready when you are. Because the end should feel as easy as the beginning.
           </Reveal>

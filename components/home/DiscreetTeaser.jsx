@@ -19,7 +19,7 @@ export default function DiscreetTeaser({ image }) {
           <Reveal
             as="p"
             delay={0.1}
-            className="mt-5 max-w-md text-cream/80"
+            className="mt-5 max-w-md 2xl:max-w-lg text-cream/80"
           >
             Your business stays yours — from the moment it leaves our door to the moment it reaches yours.
           </Reveal>
@@ -35,7 +35,7 @@ export default function DiscreetTeaser({ image }) {
         </div>
 
         <div className="order-2 flex justify-center">
-          <Reveal className="relative aspect-square w-full max-w-lg overflow-hidden rounded-[var(--radius-xl)] bg-cobalt-900">
+          <Reveal className="relative aspect-square w-full max-w-lg 2xl:max-w-2xl overflow-hidden rounded-[var(--radius-xl)] bg-cobalt-900">
             <Image
               src={image}
               alt="Baesafe discreet delivery parcel"

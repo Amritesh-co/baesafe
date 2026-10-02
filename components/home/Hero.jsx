@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import clsx from 'clsx';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getProduct } from '@/data/products';
@@ -61,8 +60,6 @@ export default function Hero() {
     setSlide(([i]) => [(i + dir + SLIDES.length) % SLIDES.length, dir]);
   }, []);
 
-  const goTo = (i) => setSlide(([cur]) => [i, i > cur ? 1 : -1]);
-
   // Autoplay. Resets on every slide change, so manual navigation restarts
   // the timer. Off entirely for reduced motion (WCAG 2.2.2).
   useEffect(() => {
@@ -76,13 +73,11 @@ export default function Hero() {
     if (e.key === 'ArrowLeft') go(-1);
   };
 
-  const autoplaying = !paused && !reduceMotion;
-
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Featured"
-      className="relative overflow-hidden bg-cream"
+      className="relative overflow-hidden bg-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -169,39 +164,6 @@ export default function Hero() {
         </button>
       </div>
 
-      {/* Dots sit below the artwork so they never cover the baked-in copy.
-          The active one fills over the autoplay interval. */}
-      <div className="flex justify-center gap-2 py-4">
-        {SLIDES.map((s, i) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => goTo(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            aria-current={i === index}
-            className={clsx(
-              'relative h-2 overflow-hidden rounded-full bg-midnight/20 transition-all duration-300',
-              i === index ? 'w-10' : 'w-2 hover:bg-midnight/40',
-            )}
-          >
-            {i === index && (
-              <motion.span
-                key={`${index}-${autoplaying}`}
-                className={clsx(
-                  'absolute inset-0 origin-left',
-                  index % 2 === 0 ? 'bg-cobalt' : 'bg-coral-600',
-                )}
-                initial={{ scaleX: autoplaying ? 0 : 1 }}
-                animate={{ scaleX: 1 }}
-                transition={{
-                  duration: autoplaying ? AUTOPLAY_MS / 1000 : 0,
-                  ease: 'linear',
-                }}
-              />
-            )}
-          </button>
-        ))}
-      </div>
     </section>
   );
 }

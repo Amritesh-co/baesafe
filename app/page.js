@@ -1,5 +1,7 @@
 import { QUALITY_TESTS, brandImages } from '@/data/products';
 import Hero from '@/components/home/Hero';
+import CategoryCircles from '@/components/home/CategoryCircles';
+import TrustStrip from '@/components/home/TrustStrip';
 import ReviewsMarquee from '@/components/home/ReviewsMarquee';
 import { REVIEWS } from '@/data/reviews';
 import LineRail from '@/components/home/LineRail';
@@ -17,7 +19,9 @@ export const metadata = {
 export default function HomePage() {
   return (
     <>
+      <CategoryCircles />
       <Hero />
+      <TrustStrip />
       <ReviewsMarquee reviews={REVIEWS} />
       <LineRail />
       <QueensCarry />
