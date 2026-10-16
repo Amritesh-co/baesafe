@@ -38,7 +38,7 @@ function AutoplayVideo({ src, poster }) {
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       aria-hidden
       className="absolute inset-0 size-full object-cover"
     />
@@ -58,7 +58,7 @@ export function VideoCard({ video, vertical, onPlay, hidden, className, badge })
         type="button"
         disabled={!ready}
         onClick={() => onPlay(video)}
-        aria-label={ready ? `Play: ${video.title}${video.product ? ` — ${video.product}` : ''}` : undefined}
+        aria-label={ready ? (video.title ? `Play: ${video.title}${video.product ? ` — ${video.product}` : ''}` : 'Play video') : undefined}
         className={clsx(
           'group relative block w-full overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-subtle)] text-left shadow-card',
           'transition-[transform,box-shadow] duration-300 ease-[var(--ease-out-soft)]',
@@ -108,14 +108,16 @@ export function VideoCard({ video, vertical, onPlay, hidden, className, badge })
           </span>
         )}
 
-        <span className="absolute inset-x-0 bottom-0 p-4 text-white">
-          <span className="block font-display text-base leading-tight md:text-lg">{video.title}</span>
-          {video.product && (
-            <span className="mt-1 block text-2xs uppercase tracking-widest text-white/80">
-              {video.product}
-            </span>
-          )}
-        </span>
+        {video.title && (
+          <span className="absolute inset-x-0 bottom-0 p-4 text-white">
+            <span className="block font-display text-base leading-tight md:text-lg">{video.title}</span>
+            {video.product && (
+              <span className="mt-1 block text-2xs uppercase tracking-widest text-white/80">
+                {video.product}
+              </span>
+            )}
+          </span>
+        )}
       </button>
     </li>
   );
@@ -143,7 +145,7 @@ export function VideoModal({ video, onClose }) {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label={video.title}
+          aria-label={video.title || 'Video'}
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduced ? undefined : { opacity: 0 }}
@@ -211,7 +213,7 @@ function VideoMarquee({ videos, vertical, repeat, duration, reverse, onPlay }) {
 }
 
 /**
- * Customer video reviews (vertical reels) and brand films (16:9), playing
+ * Influencer reviews and brand reels (both vertical 9:16), playing
  * muted by default, each in its own infinite ticker. The rows run in
  * opposite directions.
  */
@@ -230,7 +232,7 @@ export default function VideoShowcase({ reviews, brandVideos }) {
         </Reveal>
       </div>
 
-      <VideoMarquee videos={reviews} vertical repeat={2} duration="50s" onPlay={setPlaying} />
+      <VideoMarquee videos={reviews} vertical repeat={1} duration="90s" onPlay={setPlaying} />
 
       <div className="container-page mt-16 md:mt-20">
         <Reveal>
@@ -243,8 +245,9 @@ export default function VideoShowcase({ reviews, brandVideos }) {
 
       <VideoMarquee
         videos={brandVideos}
-        repeat={3}
-        duration="60s"
+        vertical
+        repeat={1}
+        duration="70s"
         reverse
         onPlay={setPlaying}
       />

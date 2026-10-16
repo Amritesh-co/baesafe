@@ -1,76 +1,31 @@
 /**
  * Home page video section.
  *
- * No footage exists yet — every entry has `src: null` and renders as a
- * "coming soon" card over a product still. To publish a video, drop the
- * file in /public/videos (MP4, H.264) and set `src`, e.g.
- * `src: '/videos/review-bubblebae-1.mp4'`. A `poster` is the still shown
- * before playback; any image in /public works.
- *
- * Reviews are vertical (9:16, phone-shot reels). Brand films are 16:9.
- * Titles are placeholders — replace with the real reviewer / film names.
+ * Files live in /public/videos (H.264 MP4, max 720px wide, faststart) with
+ * a matching first-frame poster in /public/images/video-posters. Reviews
+ * are influencer reels; brand videos are Baesafe's own reels. Both are
+ * vertical (9:16). Cards show no title text; `title` is optional.
  */
 
+const clip = (name) => ({
+  id: name,
+  src: `/videos/${name}.mp4`,
+  poster: `/images/video-posters/${name}.jpg`,
+});
+
+const REVIEW_COUNT = 13;
+const BRAND_COUNT = 9;
+const pad = (n) => String(n).padStart(2, '0');
+
+export const VIDEO_REVIEWS = Array.from({ length: REVIEW_COUNT }, (_, i) =>
+  clip(`review-${pad(i + 1)}`)
+);
+
+export const BRAND_VIDEOS = Array.from({ length: BRAND_COUNT }, (_, i) =>
+  clip(`brand-${pad(i + 1)}`)
+);
+
 const IMG = '/images';
-
-export const VIDEO_REVIEWS = [
-  {
-    id: 'review-1',
-    title: 'Customer review',
-    product: 'Bubblebae',
-    poster: `${IMG}/bubble-bae-3pack-box-gum-flatlay.webp`,
-    src: null,
-  },
-  {
-    id: 'review-2',
-    title: 'Customer review',
-    product: 'Ultrathin – Extratime',
-    poster: `${IMG}/ultra-thin-3pack-box-foil-white.webp`,
-    src: null,
-  },
-  {
-    id: 'review-3',
-    title: 'Customer review',
-    product: 'Dark Desire',
-    poster: `${IMG}/dark-desire-3pack-box-chocolate-hero.webp`,
-    src: null,
-  },
-  {
-    id: 'review-4',
-    title: 'Customer review',
-    product: 'Honeymoon Kit',
-    poster: `${IMG}/honeymoon-kit-contents.webp`,
-    src: null,
-  },
-  {
-    id: 'review-5',
-    title: 'Customer review',
-    product: 'Bubblebae',
-    poster: `${IMG}/bubble-bae-easy-peel-hands-pink.webp`,
-    src: null,
-  },
-];
-
-export const BRAND_VIDEOS = [
-  {
-    id: 'brand-1',
-    title: 'Meet the Baesafe range',
-    poster: `${IMG}/range-three-variants-podium-hero.webp`,
-    src: null,
-  },
-  {
-    id: 'brand-2',
-    title: 'Easy-peel, explained',
-    poster: `${IMG}/feature-easy-peel-360-lilac.webp`,
-    src: null,
-  },
-  {
-    id: 'brand-3',
-    title: 'How discreet delivery works',
-    poster: `${IMG}/brand-discreet-delivery-promise.webp`,
-    src: null,
-  },
-];
 
 /**
  * One clip per test in the 5X quality check (QUALITY_TESTS in
