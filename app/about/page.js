@@ -1,5 +1,7 @@
 import Image from 'next/image';
+import { Quote } from 'lucide-react';
 import { brandImages, company } from '@/data/products';
+import { FOUNDERS } from '@/data/founders';
 import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import Button from '@/components/ui/Button';
 
@@ -42,6 +44,40 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/*---------------------------------------------------------------------*/}
+      {/* OUR STORY — placeholder founder copy, see data/founders.js          */}
+      {/*---------------------------------------------------------------------*/}
+      <section id="founders" className="scroll-mt-24 bg-[var(--bg-subtle)]">
+        <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+          <Reveal>
+            <span className="mb-3 inline-block rounded-full bg-coral/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-coral-800">
+              Our story
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl text-[var(--text)]">
+              {FOUNDERS.headline}
+            </h2>
+            <div className="mt-6 space-y-4 text-lg text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[var(--text)]">{FOUNDERS.intro}</p>
+              {FOUNDERS.story.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <figure className="flex flex-col gap-6 rounded-[var(--radius-xl)] bg-blush p-8 shadow-card md:p-10">
+              <Quote className="size-10 fill-coral text-coral md:size-12" aria-hidden />
+              <blockquote className="font-display text-2xl leading-snug text-midnight md:text-3xl">
+                {FOUNDERS.quote}
+              </blockquote>
+              <figcaption className="text-sm font-semibold uppercase tracking-wider text-coral-800">
+                — {FOUNDERS.signature}
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
       </section>

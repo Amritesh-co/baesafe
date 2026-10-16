@@ -1,69 +1,49 @@
-import Image from 'next/image';
-import clsx from 'clsx';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import CategoryIcon from '@/components/home/CategoryIcon';
+import CategoryPicker from '@/components/home/CategoryPicker';
+import ProductCard from '@/components/product/ProductCard';
 import { categories } from '@/data/categories';
+import { withLiveData } from '@/lib/shopify/catalogue';
 
-function CategoryCard({ category, featured }) {
-  const count = category.items.length;
+// Only the categories that have stock today.
+const SHOWN = ['best-sellers', 'condoms', 'kits', 'combos'];
 
-  return (
-    <RevealItem className={clsx('h-full', featured && 'col-span-2')}>
-      <Link
-        href={`/category/${category.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-[var(--surface)] shadow-card transition-[transform,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
-      >
-        <div
-          className={clsx(
-            'relative flex aspect-square items-center justify-center overflow-hidden',
-            // On lg the row height comes from the square siblings, so the
-            // featured image fills it rather than holding its own ratio.
-            featured && 'sm:aspect-[2/1] lg:aspect-auto lg:flex-1',
-            category.wash,
-          )}
-        >
-          {category.image ? (
-            <Image
-              src={category.image}
-              alt={category.alt}
-              fill
-              sizes={
-                featured
-                  ? '(max-width: 1024px) 100vw, 50vw'
-                  : '(max-width: 1024px) 50vw, 25vw'
-              }
-              className="object-contain transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
-            />
-          ) : (
-            <CategoryIcon
-              name={category.icon}
-              className="size-1/3 text-midnight/70 transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-110"
-            />
-          )}
-          {count === 0 && (
-            <span className="absolute top-3 left-3 rounded-[var(--radius-pill)] bg-white/85 px-3 py-1 text-2xs font-semibold uppercase tracking-wider text-midnight">
-              Coming soon
-            </span>
-          )}
-        </div>
+/**
+ * Category cards with the chosen category's products listed right below,
+ * so customers pick a product without leaving the home page.
+ *
+ * Product grids are rendered here on the server (with live Shopify prices)
+ * and handed to the client picker as ready-made panels.
+ */
+export default async function LineRail() {
+  const shown = categories.filter((c) => SHOWN.includes(c.slug));
 
-        <div className="flex items-center justify-between gap-3 p-4 md:p-5">
-          <h3 className="font-display text-lg leading-tight text-[var(--text)] md:text-xl">
-            {category.label}
-          </h3>
-          <ArrowRight
-            className="size-5 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-1"
-            aria-hidden
-          />
-        </div>
-      </Link>
-    </RevealItem>
+  const tabs = await Promise.all(
+    shown.map(async (category) => {
+      const items = await withLiveData(category.items);
+      return {
+        slug: category.slug,
+        label: category.label,
+        blurb: category.blurb,
+        image: category.image,
+        alt: category.alt,
+        wash: category.wash,
+        panel: (
+          <RevealGroup
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            stagger={0.08}
+            amount={0.1}
+          >
+            {items.map((item) => (
+              <RevealItem key={item.id}>
+                <ProductCard item={item} />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        ),
+      };
+    }),
   );
-}
 
-export default function LineRail() {
   return (
     <section className="bg-[var(--bg)] py-16 md:py-24">
       <div className="container-page">
@@ -75,16 +55,7 @@ export default function LineRail() {
           </p>
         </Reveal>
 
-        {/* Condoms spans two columns so 7 cards fill a 4-col grid evenly (2+6). */}
-        <RevealGroup
-          className="mt-8 grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-4"
-          stagger={0.06}
-          amount={0.1}
-        >
-          {categories.map((category, i) => (
-            <CategoryCard key={category.slug} category={category} featured={i === 0} />
-          ))}
-        </RevealGroup>
+        <CategoryPicker tabs={tabs} />
       </div>
     </section>
   );

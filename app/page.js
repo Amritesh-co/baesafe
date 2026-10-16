@@ -1,12 +1,15 @@
-import { QUALITY_TESTS, brandImages } from '@/data/products';
+import { brandImages } from '@/data/products';
 import Hero from '@/components/home/Hero';
 import CategoryCircles from '@/components/home/CategoryCircles';
 import TrustStrip from '@/components/home/TrustStrip';
 import ReviewsMarquee from '@/components/home/ReviewsMarquee';
 import { REVIEWS } from '@/data/reviews';
 import LineRail from '@/components/home/LineRail';
-import QueensCarry from '@/components/home/QueensCarry';
-import QualityCheck from '@/components/home/QualityCheck';
+import VideoShowcase from '@/components/home/VideoShowcase';
+import MatchQuiz from '@/components/home/MatchQuiz';
+import QualityVideos from '@/components/home/QualityVideos';
+import { VIDEO_REVIEWS, BRAND_VIDEOS, QUALITY_VIDEOS } from '@/data/videos';
+import FoundersNote from '@/components/home/FoundersNote';
 import DisposalBag from '@/components/home/DisposalBag';
 import DiscreetTeaser from '@/components/home/DiscreetTeaser';
 
@@ -24,8 +27,10 @@ export default function HomePage() {
       <TrustStrip />
       <ReviewsMarquee reviews={REVIEWS} />
       <LineRail />
-      <QueensCarry />
-      <QualityCheck tests={QUALITY_TESTS} image={brandImages.quality} />
+      <VideoShowcase reviews={VIDEO_REVIEWS} brandVideos={BRAND_VIDEOS} />
+      <MatchQuiz />
+      <QualityVideos videos={QUALITY_VIDEOS} />
+      <FoundersNote />
       <DisposalBag image={brandImages.disposal} />
       <DiscreetTeaser image={brandImages.discreetPromise} />
     </>

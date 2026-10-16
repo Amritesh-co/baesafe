@@ -261,12 +261,45 @@ p { text-wrap: pretty; }
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 45s linear infinite;
+  animation: marquee var(--marquee-duration, 45s) linear infinite;
+}
+
+.marquee-reverse .marquee-track {
+  animation-direction: reverse;
 }
 
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
+}
+
+/* Quiz page — bubbles, chocolate and feathers drifting up (components/quiz) */
+@keyframes quiz-float {
+  0% { transform: translate(0, 0) rotate(-20deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  50% { transform: translate(28px, -60vh) rotate(15deg); }
+  90% { opacity: 0.85; }
+  100% { transform: translate(-12px, calc(-100vh - 180px)) rotate(-10deg); opacity: 0; }
+}
+
+.quiz-float {
+  animation: quiz-float 24s linear infinite;
+  will-change: transform;
+}
+
+/* Ultrathin feather on product cards — slow sway in place */
+@keyframes feather-bob {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+
+.feather-bob {
+  animation: feather-bob 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-float { display: none; }
+  .feather-bob { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

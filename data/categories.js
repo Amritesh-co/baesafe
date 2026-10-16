@@ -2,7 +2,7 @@
  * Storefront categories. Each one gets a card on the home page and its
  * own page at /category/[slug].
  *
- * Only condoms, kits and combos have stock today. The rest render as
+ * Only best sellers, condoms, kits and combos have stock today. The rest render as
  * "coming soon" until products (and photography) exist for them — they
  * carry an icon instead of an image so no creative is invented.
  *
@@ -14,6 +14,15 @@
 import { products, bundles, brandImages } from '@/data/products';
 
 export const categories = [
+  {
+    slug: 'best-sellers',
+    label: 'Best Sellers',
+    blurb: 'The three lines couples reorder most.',
+    image: brandImages.featureCards,
+    alt: 'Baesafe Ultrathin and flavoured condom feature cards',
+    wash: 'bg-blush-100',
+    items: products,
+  },
   {
     slug: 'condoms',
     label: 'Condoms',
@@ -42,19 +51,11 @@ export const categories = [
     items: bundles.filter((b) => b.handle !== 'honeymoon-kit'),
   },
   {
-    slug: 'games',
-    label: 'Games',
-    blurb: 'Card and dice games for couples.',
-    icon: 'Dices',
-    wash: 'bg-butter-100',
-    items: [],
-  },
-  {
-    slug: 'toys',
-    label: 'Toys',
-    blurb: 'Body-safe toys, chosen with the same care as everything else.',
-    icon: 'Sparkles',
-    wash: 'bg-blush-100',
+    slug: 'custom',
+    label: 'Custom Gifts',
+    blurb: 'Build your own box — pick the lines and the mix.',
+    icon: 'Gift',
+    wash: 'bg-coral-200',
     items: [],
   },
   {
@@ -66,11 +67,11 @@ export const categories = [
     items: [],
   },
   {
-    slug: 'role-play',
-    label: 'Role Play',
-    blurb: 'Blindfolds, masks and a little imagination.',
-    icon: 'VenetianMask',
-    wash: 'bg-coral-200',
+    slug: 'toys',
+    label: 'Toys',
+    blurb: 'Body-safe toys, chosen with the same care as everything else.',
+    icon: 'Sparkles',
+    wash: 'bg-blush-100',
     items: [],
   },
 ];

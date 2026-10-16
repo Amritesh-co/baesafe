@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import PriceBlock from './PriceBlock';
+import Feather from '@/components/ui/Feather';
 
 /**
  * One reusable product card used in grids, rails and search.
@@ -31,6 +32,12 @@ export default function ProductCard({ item, className = '' }) {
           sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw"
           className="object-cover transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-105"
         />
+        {/* Ultrathin's feather drifts over its pack shot */}
+        {item.theme === 'sky' && (
+          <span className="feather-bob absolute top-3 right-3">
+            <Feather variant={1} size={88} className="transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-2 group-hover:rotate-12" />
+          </span>
+        )}
       </div>
 
       <div className="p-4 md:p-5">

@@ -1,4 +1,5 @@
 // PLACEHOLDER REVIEWS — not from real customers.
+// Names, ages and cities are invented too.
 // Replace with verified reviews before launch. Publishing made-up reviews as
 // genuine breaches India's Consumer Protection (fake reviews) guidelines.
 
@@ -6,6 +7,7 @@ export const REVIEWS = [
   {
     id: 'r1',
     name: 'Aarav & Meera',
+    age: '28 & 26',
     city: 'Bengaluru',
     product: 'Ultrathin – Extratime',
     rating: 5,
@@ -14,6 +16,7 @@ export const REVIEWS = [
   {
     id: 'r2',
     name: 'Priya S.',
+    age: '24',
     city: 'Mumbai',
     product: 'Bubblebae',
     rating: 5,
@@ -22,6 +25,7 @@ export const REVIEWS = [
   {
     id: 'r3',
     name: 'Rohan K.',
+    age: '31',
     city: 'Delhi',
     product: 'Discreet delivery',
     rating: 5,
@@ -30,6 +34,7 @@ export const REVIEWS = [
   {
     id: 'r4',
     name: 'Neha & Kabir',
+    age: '27 & 29',
     city: 'Pune',
     product: 'Honeymoon Kit',
     rating: 5,
@@ -38,6 +43,7 @@ export const REVIEWS = [
   {
     id: 'r5',
     name: 'Ishaan M.',
+    age: '26',
     city: 'Hyderabad',
     product: 'Dark Desire',
     rating: 4,
@@ -46,6 +52,7 @@ export const REVIEWS = [
   {
     id: 'r6',
     name: 'Ananya R.',
+    age: '30',
     city: 'Chennai',
     product: '3 + 3 Combo',
     rating: 5,

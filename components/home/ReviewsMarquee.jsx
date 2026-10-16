@@ -28,6 +28,7 @@ function ReviewCard({ review }) {
       </blockquote>
       <figcaption className="text-xs text-[var(--text-muted)]">
         <span className="font-semibold text-[var(--text)]">{review.name}</span>
+        {review.age && `, ${review.age}`}
         {' · '}
         {review.city}
         <span className="mt-0.5 block text-2xs uppercase tracking-widest">

@@ -3,6 +3,8 @@
 import clsx from 'clsx';
 import { motion, useReducedMotion } from 'motion/react';
 import Sparkle from '@/components/ui/Sparkle';
+import Feather from '@/components/ui/Feather';
+import { chocShard, gumBubble } from '@/lib/decor';
 
 /**
  * Hero backdrops for themed PDPs, one per box (see lib/pdpThemes.js).
@@ -58,6 +60,14 @@ const SKY_BUBBLES = [
   { className: 'top-[40%] right-[42%] hidden size-16 lg:block', drift: 8, duration: 7 },
 ];
 
+/** The feather off the pack, drifting at the edges of the hero. */
+const SKY_FEATHERS = [
+  { variant: 0, size: 170, className: 'top-[3%] right-[2%]', rotate: -12, drift: 18, duration: 10 },
+  { variant: 1, size: 130, className: 'bottom-[4%] right-[30%] hidden md:block', rotate: 24, drift: 14, duration: 12 },
+  { variant: 2, size: 120, className: 'top-[1%] left-[30%] hidden lg:block', rotate: -20, drift: 12, duration: 9 },
+  { variant: 3, size: 110, className: 'top-[40%] right-[1%] hidden lg:block', rotate: 30, drift: 10, duration: 11 },
+]
+
 const SKY_SPARKLES = [
   'top-[14%] left-[46%] size-4',
   'top-[30%] right-[8%] size-3',
@@ -74,6 +84,11 @@ function Sky({ reduced }) {
       {SKY_BUBBLES.map((b, i) => (
         <Float key={i} reduced={reduced} drift={b.drift} duration={b.duration} className={b.className}>
           <div className="size-full rounded-full bg-[radial-gradient(circle_at_32%_28%,rgb(255_255_255/0.9)_0,rgb(255_255_255/0.25)_18%,rgb(255_255_255/0.06)_55%,rgb(115_175_255/0.18)_100%)] ring-1 ring-white/60" />
+        </Float>
+      ))}
+      {SKY_FEATHERS.map((f, i) => (
+        <Float key={i} reduced={reduced} drift={f.drift} duration={f.duration} delay={i * 0.9} rotate={f.rotate} className={f.className}>
+          <Feather variant={f.variant} size={f.size} className="opacity-90" />
         </Float>
       ))}
       {SKY_SPARKLES.map((className, i) => (
@@ -149,7 +164,7 @@ function Chocolate({ reduced }) {
       {SHARDS.map((s, i) => (
         <Float key={i} reduced={reduced} drift={s.drift} duration={s.duration} delay={i * 0.6} rotate={s.rotate} className={s.className}>
           {/* a broken square of chocolate: bevelled top-left, shadowed base */}
-          <div className="size-full rounded-[22%] bg-[linear-gradient(135deg,#7a4a33_0%,#4a2c1f_60%,#3b2519_100%)] shadow-[inset_3px_3px_4px_rgb(255_255_255/0.22),inset_-3px_-3px_5px_rgb(0_0_0/0.35),0_8px_16px_rgb(59_37_25/0.25)] [clip-path:polygon(0_8%,72%_0,100%_30%,92%_100%,12%_88%)]" />
+          <div className={clsx('size-full', chocShard)} />
         </Float>
       ))}
     </>
@@ -183,9 +198,6 @@ const GUM_RISERS = [
   [72, 90, 75, 14, 0.9],
   [90, 160, 85, 18, 0.5],
 ];
-
-const gumBubble =
-  'rounded-full bg-[radial-gradient(circle_at_30%_26%,rgb(255_255_255/0.95)_0,rgb(255_255_255/0.55)_9%,rgb(255_170_200/0.45)_28%,rgb(255_143_171/0.28)_60%,rgb(194_48_110/0.4)_100%)] shadow-[inset_-6px_-8px_18px_rgb(194_48_110/0.25),0_10px_24px_rgb(194_48_110/0.12)] ring-1 ring-white/70';
 
 const GUM_SPARKLES = [
   'top-[22%] left-[52%] size-4',

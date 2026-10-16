@@ -1,41 +1,41 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Quote } from 'lucide-react';
 import Reveal from '@/components/ui/Reveal';
-import { brandImages } from '@/data/products';
+import { FOUNDERS } from '@/data/founders';
 
-export default function QueensCarry() {
+/** Home-page teaser for the founders' story on /about. */
+export default function FoundersNote() {
   return (
     <section className="overflow-hidden bg-blush">
       <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-2 lg:items-center">
+        {/* No founder photos yet, so the quote carries the visual. */}
         <Reveal className="order-2 flex justify-center lg:order-1">
-          <div className="relative aspect-square w-full max-w-lg 2xl:max-w-2xl overflow-hidden rounded-[var(--radius-xl)] bg-cream shadow-card">
-            <Image
-              src={brandImages.duoBoxes}
-              alt="Two Baesafe condom boxes carried together"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain p-6"
-            />
-          </div>
+          <figure className="relative flex aspect-square w-full max-w-lg flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] bg-cream p-8 shadow-card md:p-12 2xl:max-w-2xl">
+            <Quote className="size-12 fill-coral text-coral md:size-16" aria-hidden />
+            <blockquote className="font-display text-2xl leading-snug text-midnight md:text-3xl">
+              {FOUNDERS.quote}
+            </blockquote>
+            <figcaption className="text-sm font-semibold uppercase tracking-wider text-coral-800">
+              — {FOUNDERS.signature}
+            </figcaption>
+          </figure>
         </Reveal>
 
         <div className="order-1 flex flex-col justify-center lg:order-2">
           <Reveal as="p" className="text-sm font-semibold uppercase tracking-wider text-coral-800">
-            Confidence is for Everyone
+            {FOUNDERS.eyebrow}
           </Reveal>
           <Reveal as="h2" delay={0.05} className="mt-3 text-3xl text-midnight md:text-4xl lg:text-5xl">
-            She carries. He carries. They carry. No one bats an eye.
+            {FOUNDERS.headline}
           </Reveal>
           <Reveal
             as="p"
             delay={0.1}
             className="mt-5 max-w-md 2xl:max-w-lg text-midnight/80"
           >
-            A condom in a bag is just another thing in a bag — keys, lip balm, and the good sense to be ready.
-            No performance needed.
+            {FOUNDERS.intro}
           </Reveal>
           <Reveal delay={0.15} className="mt-8">
             <Link

@@ -10,7 +10,6 @@ import {
   X,
   ShoppingBag,
   Search,
-  ChevronDown,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { routeLogo } from '@/lib/routeTheme';
@@ -18,107 +17,19 @@ import { useCheckout } from '@/lib/useCart';
 import { categories } from '@/data/categories';
 
 const NAV = [
-  { label: 'Shop', href: '/shop', menu: true },
-  { label: 'Kits', href: '/shop#kits' },
-  { label: 'Discreet Delivery', href: '/discreet-shipping' },
+  { label: 'Home', href: '/' },
+  { label: 'Shop All', href: '/shop', menu: true },
+  { label: 'Find Your Match', href: '/quiz' },
   { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'FAQs', href: '/faqs' },
+  { label: 'Blogs', href: '/blogs' },
 ];
 
 const iconBtn =
   'inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text)] ' +
   'hover:bg-[var(--bg-subtle)] hover:text-[var(--accent)] transition-colors ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]';
-
-/** "Shop" link with a category dropdown, opened on hover or click. */
-function ShopMenu({ item, isActive }) {
-  const [open, setOpen] = useState(false);
-  const reduced = useReducedMotion();
-  const wrapRef = useRef(null);
-  const pathname = usePathname();
-
-  useEffect(() => setOpen(false), [pathname]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    const onClick = (e) => {
-      if (!wrapRef.current?.contains(e.target)) setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onClick);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onClick);
-    };
-  }, [open]);
-
-  return (
-    <div
-      ref={wrapRef}
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        aria-controls="shop-menu"
-        className={clsx(
-          'flex items-center gap-1 text-sm font-medium transition-colors focus-visible:rounded-sm',
-          isActive || open
-            ? 'text-[var(--accent)]'
-            : 'text-[var(--text)] hover:text-[var(--accent)]'
-        )}
-      >
-        {item.label}
-        <ChevronDown
-          className={clsx('h-4 w-4 transition-transform', open && 'rotate-180')}
-          aria-hidden="true"
-        />
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="shop-menu"
-            initial={reduced ? false : { opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.15 }}
-            className="absolute left-0 top-full z-50 pt-4"
-          >
-            <ul className="w-60 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lift">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={`/category/${c.slug}`}
-                    className="flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-sm text-[var(--text)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent)]"
-                  >
-                    {c.label}
-                    {c.items.length === 0 && (
-                      <span className="text-2xs uppercase tracking-wider text-[var(--text-muted)]">
-                        Soon
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-              <li className="mt-1 border-t border-[var(--border)] pt-1">
-                <Link
-                  href={item.href}
-                  className="block rounded-[var(--radius-sm)] px-3 py-2 text-sm font-semibold text-[var(--accent)] hover:bg-[var(--bg-subtle)]"
-                >
-                  Shop all
-                </Link>
-              </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 export default function Header() {
   const pathname = usePathname();
@@ -192,9 +103,9 @@ export default function Header() {
           scrolled && 'shadow-card'
         )}
       >
-        {/* Leezu's-style row: links left, logo centred, icons right. */}
-        <div className="container-page grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-4">
-          <div className="flex items-center">
+        {/* Logo left; links and icons grouped on the right. */}
+        <div className="container-page grid h-16 grid-cols-[auto_1fr_auto] items-center gap-4">
+          <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => setMobileOpen((o) => !o)}
@@ -210,61 +121,55 @@ export default function Header() {
               )}
             </button>
 
-            <nav
-              className="hidden md:flex items-center gap-8"
-              aria-label="Primary"
+            <Link
+              href="/"
+              aria-label="Baesafe home"
+              className="flex items-center focus-visible:rounded-sm"
             >
-              {NAV.map((item) => {
-                const isActive = pathname === item.href;
-                if (item.menu) {
-                  return (
-                    <ShopMenu
-                      key={item.href}
-                      item={item}
-                      isActive={
-                        isActive || pathname?.startsWith('/category')
-                      }
-                    />
-                  );
+              <Image
+                src={
+                  // Themed PDPs swap in the logo colour printed on their box.
+                  routeLogo(pathname) ?? '/logos/logo-dark-pink.webp'
                 }
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={clsx(
-                      'text-sm font-medium transition-colors focus-visible:rounded-sm',
-                      isActive
-                        ? 'text-[var(--accent)]'
-                        : 'text-[var(--text)] hover:text-[var(--accent)]'
-                    )}
-                    aria-current={isActive ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
+                alt="Baesafe"
+                width={222}
+                height={60}
+                priority
+                className="h-10 w-auto md:h-14"
+              />
+            </Link>
           </div>
 
-          <Link
-            href="/"
-            aria-label="Baesafe home"
-            className="flex items-center justify-center focus-visible:rounded-sm"
+          <nav
+            className="hidden md:flex items-center justify-end gap-8"
+            aria-label="Primary"
           >
-            <Image
-              src={
-                // Themed PDPs swap in the logo colour printed on their box.
-                routeLogo(pathname) ?? '/logos/logo-dark-pink.webp'
-              }
-              alt="Baesafe"
-              width={222}
-              height={60}
-              priority
-              className="h-10 w-auto md:h-14"
-            />
-          </Link>
+            {NAV.map((item) => {
+              const isActive =
+                item.href === '/'
+                  ? pathname === '/'
+                  : pathname === item.href ||
+                    pathname?.startsWith(`${item.href}/`) ||
+                    (item.menu && pathname?.startsWith('/category'));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={clsx(
+                    'text-sm font-medium transition-colors focus-visible:rounded-sm',
+                    isActive
+                      ? 'text-[var(--accent)]'
+                      : 'text-[var(--text)] hover:text-[var(--accent)]'
+                  )}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-end gap-1 md:ml-4">
             <Link href="/shop" aria-label="Search products" className={iconBtn}>
               <Search className="h-5 w-5" aria-hidden="true" />
             </Link>
