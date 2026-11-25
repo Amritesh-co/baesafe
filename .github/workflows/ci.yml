@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
+      - run: npm test
       # Shopify off: builds from data/products.js, no secrets needed.
       - run: npm run build
         env:

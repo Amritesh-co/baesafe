@@ -1,0 +1,33 @@
+name: Checkout check
+
+# Every 6 hours: can every product still be added to a Shopify cart and
+# reach checkout at the right price? Creates carts only, never orders.
+# GitHub emails the repo owner when a scheduled run fails.
+#
+# Needs three repository secrets (Settings → Secrets and variables →
+# Actions): SHOPIFY_STORE_DOMAIN, SHOPIFY_API_VERSION,
+# SHOPIFY_STOREFRONT_PRIVATE_TOKEN. Without them the job skips.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    env:
+      SHOPIFY_STORE_DOMAIN: ${{ secrets.SHOPIFY_STORE_DOMAIN }}
+      SHOPIFY_API_VERSION: ${{ secrets.SHOPIFY_API_VERSION }}
+      SHOPIFY_STOREFRONT_PRIVATE_TOKEN: ${{ secrets.SHOPIFY_STOREFRONT_PRIVATE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN != ''
+        with:
+          node-version: 22
+      - name: Check every product reaches checkout
+        if: env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN != ''
+        run: node scripts/check-checkout.mjs
+      - name: Live site health
+        run: curl -fsS https://loyal-yellowgreen-elephant-89.hostingersite.com/api/health

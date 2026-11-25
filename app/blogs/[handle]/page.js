@@ -8,6 +8,8 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
+  // Dates are Indian dates whatever the server's clock zone (UTC on Hostinger).
+  timeZone: 'Asia/Kolkata',
 });
 
 export async function generateMetadata({ params }) {

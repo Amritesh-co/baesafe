@@ -33,10 +33,13 @@ test.describe('shopping', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 
-  test('empty bag says so instead of doing nothing', async ({ page }) => {
+  test('empty bag says so', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Cart' }).click();
-    await expect(page.getByRole('status').filter({ hasText: /bag is empty/i })).toBeVisible();
+    await page.getByRole('button', { name: /^bag/i }).click();
+    const drawer = page.getByRole('dialog', { name: 'Your bag' });
+    await expect(drawer.getByText('Your bag is empty')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
   });
 
   test('add to cart: one request per burst of taps, then checkout opens', async ({ page }) => {
@@ -61,13 +64,35 @@ test.describe('shopping', () => {
     await expect(page.getByRole('button', { name: /^added$/i })).toBeVisible({ timeout: 20_000 });
     expect(posts).toBe(1);
 
-    // The bag now goes to Shopify's hosted checkout.
-    const nav = page.waitForURL((url) => !url.host.startsWith('localhost') && /checkouts|cart/.test(url.pathname), {
+    // Badge shows the count; the bag lists the line and can change it.
+    const bag = page.getByRole('button', { name: /^bag, 1 item/i });
+    await expect(bag).toBeVisible();
+    await bag.click();
+    const drawer = page.getByRole('dialog', { name: 'Your bag' });
+    await expect(drawer.getByText('Pack of 3')).toBeVisible();
+    await drawer.getByRole('button', { name: /one more/i }).click();
+    await expect(drawer.getByRole('heading', { name: /your bag \(2\)/i })).toBeVisible({ timeout: 20_000 });
+    await drawer.getByRole('button', { name: /one less/i }).click();
+    await expect(drawer.getByRole('heading', { name: /your bag \(1\)/i })).toBeVisible({ timeout: 20_000 });
+
+    // Checkout hands off to Shopify's hosted checkout.
+    const nav = page.waitForURL((url) => !url.host.startsWith('localhost') && !url.host.includes('hostingersite'), {
       timeout: 20_000,
       waitUntil: 'commit',
     });
-    await page.getByRole('button', { name: 'Cart' }).click();
+    await drawer.getByRole('button', { name: /^checkout$/i }).click();
     await nav;
+  });
+
+  test('remove empties the bag', async ({ page }) => {
+    await page.goto('/shop/dark-desire?pack=10');
+    await expect(page.getByRole('button', { name: /pack of 10/i })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: /^add to cart$/i }).click();
+    await expect(page.getByRole('button', { name: /^added$/i })).toBeVisible({ timeout: 20_000 });
+    await page.getByRole('button', { name: /^bag/i }).click();
+    const drawer = page.getByRole('dialog', { name: 'Your bag' });
+    await drawer.getByRole('button', { name: /remove/i }).click();
+    await expect(drawer.getByText('Your bag is empty')).toBeVisible({ timeout: 20_000 });
   });
 });
 

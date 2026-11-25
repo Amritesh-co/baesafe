@@ -12,6 +12,8 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
+  // Dates are Indian dates whatever the server's clock zone (UTC on Hostinger).
+  timeZone: 'Asia/Kolkata',
 });
 
 // Posts are articles in the Shopify blog with handle "blogs". Until any

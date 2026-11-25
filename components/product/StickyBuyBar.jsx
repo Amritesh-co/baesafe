@@ -16,9 +16,27 @@ import { firstAvailableVariant, isVariantSoldOut } from '@/lib/availability';
 
 export function ProductBuySection({ item }) {
   const isBundle = item.type === 'bundle';
-  const [variant, setVariant] = useState(() =>
+  const [variant, setVariantState] = useState(() =>
     isBundle ? null : firstAvailableVariant(item)
   );
+
+  // ?pack=10 selects that pack (links from search results, ads, and the
+  // structured-data offer URLs). Read after mount so the page stays
+  // statically cached; selecting a pack updates the URL without a reload.
+  useEffect(() => {
+    if (isBundle) return;
+    const n = Number(new URLSearchParams(window.location.search).get('pack'));
+    const match = item.variants.find((v) => v.count === n);
+    if (match) setVariantState(match);
+  }, [isBundle, item.variants]);
+
+  function setVariant(v) {
+    setVariantState(v);
+    if (!v?.count) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('pack', String(v.count));
+    window.history.replaceState(window.history.state, '', url);
+  }
   return (
     <div className="flex flex-col">
       <div className="mb-6">

@@ -12,7 +12,8 @@
     "start": "next start -p ${PORT:-3000}",
     "lint": "next lint",
     "check:checkout": "node --env-file-if-exists=.env.local scripts/check-checkout.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test": "node --test tests/unit/*.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -13,7 +13,8 @@ import {
 } from 'lucide-react';
 import clsx from 'clsx';
 import { routeLogo } from '@/lib/routeTheme';
-import { useCheckout } from '@/lib/useCart';
+import { useCartCount } from '@/lib/useCart';
+import CartDrawer from '@/components/layout/CartDrawer';
 import { categories } from '@/data/categories';
 
 const NAV = [
@@ -35,11 +36,9 @@ export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const {
-    checkout,
-    pending: checkoutPending,
-    message: checkoutMessage,
-  } = useCheckout();
+  const [bagOpen, setBagOpen] = useState(false);
+  const bagCount = useCartCount();
+  const closeBag = useCallback(() => setBagOpen(false), []);
   const overlayRef = useRef(null);
   const reduced = useReducedMotion();
 
@@ -100,6 +99,7 @@ export default function Header() {
     : { initial: { y: -16, opacity: 0 }, animate: { y: 0, opacity: 1 } };
 
   return (
+    <>
     <motion.header {...headerMotion} className="sticky top-0 z-50">
       <div
         className={clsx(
@@ -177,28 +177,21 @@ export default function Header() {
             <Link href="/shop" aria-label="Search products" className={iconBtn}>
               <Search className="h-5 w-5" aria-hidden="true" />
             </Link>
-            <div className="relative -mr-2">
-              <button
-                type="button"
-                aria-label="Cart"
-                aria-busy={checkoutPending}
-                onClick={checkout}
-                className={iconBtn}
-              >
-                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <span
-                role="status"
-                aria-live="polite"
-                className={clsx(
-                  'pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-[var(--radius-md)]',
-                  'bg-[var(--text)] px-3 py-1.5 text-xs font-medium text-[var(--surface)] shadow-card transition-opacity',
-                  checkoutMessage ? 'opacity-100' : 'opacity-0'
-                )}
-              >
-                {checkoutMessage}
-              </span>
-            </div>
+            <button
+              type="button"
+              aria-label={bagCount ? `Bag, ${bagCount} item${bagCount === 1 ? '' : 's'}` : 'Bag'}
+              aria-haspopup="dialog"
+              aria-expanded={bagOpen}
+              onClick={() => setBagOpen(true)}
+              className={clsx(iconBtn, 'relative -mr-2')}
+            >
+              <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+              {bagCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[10px] font-bold leading-none text-white">
+                  {bagCount > 9 ? '9+' : bagCount}
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </div>
@@ -281,5 +274,7 @@ export default function Header() {
         )}
       </AnimatePresence>
     </motion.header>
+    <CartDrawer open={bagOpen} onClose={closeBag} />
+    </>
   );
 }
