@@ -24,7 +24,8 @@ export default function TrustStrip() {
   return (
     <section
       aria-label="Why shop with Baesafe"
-      className="border-y border-[#e6d9c8] bg-cream text-midnight"
+      className="enter border-y border-[#e6d9c8] bg-cream text-midnight"
+      style={{ '--enter-delay': '350ms' }}
     >
       <div className="marquee py-3">
         <div className="marquee-track [animation-duration:30s]">

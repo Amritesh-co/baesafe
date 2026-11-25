@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
-import Reveal from '@/components/ui/Reveal';
+import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { VideoCard, VideoModal } from '@/components/home/VideoShowcase';
 
 /**
@@ -28,18 +28,13 @@ export default function QualityVideos({ videos }) {
           </p>
         </Reveal>
 
-        <ul className="-mx-[clamp(1.25rem,4vw,5rem)] mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.25rem,4vw,5rem)] pb-2 [scrollbar-width:none] md:gap-5 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+        <RevealGroup as="ul" amount={0.15} className="-mx-[clamp(1.25rem,4vw,5rem)] mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.25rem,4vw,5rem)] pb-2 [scrollbar-width:none] md:gap-5 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
           {videos.map((v, i) => (
-            <VideoCard
-              key={v.id}
-              video={v}
-              vertical
-              onPlay={setPlaying}
-              badge={`Test ${i + 1}`}
-              className="w-[60vw] snap-start sm:w-[16rem] lg:w-auto"
-            />
+            <RevealItem key={v.id} as="li" className="w-[60vw] shrink-0 snap-start sm:w-[16rem] lg:w-auto">
+              <VideoCard as="div" video={v} vertical onPlay={setPlaying} badge={`Test ${i + 1}`} className="w-full" />
+            </RevealItem>
           ))}
-        </ul>
+        </RevealGroup>
       </div>
 
       <VideoModal video={playing} onClose={() => setPlaying(null)} />

@@ -45,11 +45,11 @@ function AutoplayVideo({ src, poster }) {
   );
 }
 
-export function VideoCard({ video, vertical, onPlay, hidden, className, badge }) {
+export function VideoCard({ video, vertical, onPlay, hidden, className, badge, as: Tag = 'li' }) {
   const ready = Boolean(video.src);
 
   return (
-    <li
+    <Tag
       aria-hidden={hidden || undefined}
       inert={hidden || undefined}
       className={clsx('shrink-0', className ?? (vertical ? 'w-[13rem] md:w-[15rem]' : 'w-[19rem] md:w-[26rem]'))}
@@ -119,7 +119,7 @@ export function VideoCard({ video, vertical, onPlay, hidden, className, badge })
           </span>
         )}
       </button>
-    </li>
+    </Tag>
   );
 }
 
@@ -189,7 +189,9 @@ function VideoMarquee({ videos, vertical, repeat, duration, reverse, onPlay }) {
   const group = Array.from({ length: repeat }, () => videos).flat();
 
   return (
-    <div
+    <Reveal
+      delay={0.1}
+      amount={0.15}
       className={clsx('marquee mt-8', reverse && 'marquee-reverse')}
       style={{ '--marquee-duration': duration }}
     >
@@ -208,7 +210,7 @@ function VideoMarquee({ videos, vertical, repeat, duration, reverse, onPlay }) {
           </ul>
         ))}
       </div>
-    </div>
+    </Reveal>
   );
 }
 

@@ -302,6 +302,30 @@ p { text-wrap: pretty; }
   .feather-bob { animation: none; }
 }
 
+/*
+ * First-paint entrance for above-the-fold content. Pure CSS so it runs
+ * before hydration and works in Server Components. Set --i on siblings to
+ * stagger them. `enter-zoom` never touches opacity, so the hero banner
+ * still counts as painted for LCP.
+ */
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes enter-zoom {
+  from { transform: scale(1.04); }
+}
+.enter {
+  animation: enter-up 0.6s var(--ease-out-soft) both;
+  animation-delay: calc(var(--enter-delay, 0ms) + var(--i, 0) * 60ms);
+}
+.enter-zoom {
+  animation: enter-zoom 1.2s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .enter-zoom { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* No auto-scroll: let people swipe through instead */
   .marquee { overflow-x: auto; mask-image: none; }

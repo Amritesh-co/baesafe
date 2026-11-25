@@ -88,7 +88,7 @@ export default function Hero() {
     >
       <h1 className="sr-only">Baesafe — condoms made to carry</h1>
 
-      <div className="relative aspect-[2007/783] w-full">
+      <div className="enter-zoom relative aspect-[2007/783] w-full">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={slide.id}

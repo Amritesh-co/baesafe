@@ -57,7 +57,7 @@ export default function ReviewsMarquee({ reviews }) {
         </p>
       </Reveal>
 
-      <div className="marquee mt-10">
+      <Reveal delay={0.1} amount={0.15} className="marquee mt-10">
         <div className="marquee-track">
           {[0, 1].map((copy) => (
             <ul
@@ -73,7 +73,7 @@ export default function ReviewsMarquee({ reviews }) {
             </ul>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

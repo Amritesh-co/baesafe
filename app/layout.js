@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import AgeGate from '@/components/layout/AgeGate';
 import { company } from '@/data/products';
 import RouteTheme from '@/components/layout/RouteTheme';
+import MotionProvider from '@/components/layout/MotionProvider';
 
 /**
  * Archivo is loaded WITH the wdth axis. The previous CSS @import served
@@ -113,10 +114,12 @@ export default function RootLayout({ children }) {
           Never a redirect, never conditional server rendering — a badly
           built gate can silently de-index the entire site.
         */}
-        <AgeGate />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <AgeGate />
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

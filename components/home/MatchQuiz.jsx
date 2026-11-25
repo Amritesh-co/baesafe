@@ -1,7 +1,7 @@
 import { ArrowRight, Heart, ShieldCheck, Sparkles, Trash2, Truck, Star } from 'lucide-react';
 import { REVIEWS } from '@/data/reviews';
 import Button from '@/components/ui/Button';
-import Reveal from '@/components/ui/Reveal';
+import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 
 /** Reasons shown beside the quiz; each one comes from BRAND_CLAIMS. */
 const TRUST = [
@@ -19,10 +19,10 @@ export default function MatchQuiz() {
   return (
     <section className="bg-[var(--bg)] py-16 md:py-24" aria-labelledby="match-quiz-title">
       <div className="container-page">
-        <Reveal>
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <RevealGroup className="grid gap-6 lg:grid-cols-2 lg:gap-8" stagger={0.12}>
           {/* Left: quiz */}
-          <div className="relative isolate flex items-center justify-center overflow-hidden rounded-[var(--radius-xl)] bg-gradient-to-br from-blush-100 via-cream to-cobalt-50 px-6 py-14 md:px-12 md:py-16 lg:justify-start lg:px-16 lg:py-20">
+          <RevealItem className="h-full">
+          <div className="relative isolate flex h-full items-center justify-center overflow-hidden rounded-[var(--radius-xl)] bg-gradient-to-br from-blush-100 via-cream to-cobalt-50 px-6 py-14 md:px-12 md:py-16 lg:justify-start lg:px-16 lg:py-20">
             {/* Soft colour fields */}
             <span aria-hidden className="absolute -top-28 right-1/4 -z-10 size-96 rounded-full bg-butter opacity-50 blur-3xl" />
             <span aria-hidden className="absolute -bottom-40 -left-20 -z-10 size-96 rounded-full bg-blush opacity-70 blur-3xl" />
@@ -60,22 +60,24 @@ export default function MatchQuiz() {
               </Button>
             </div>
           </div>
+          </RevealItem>
 
             {/* Right: trust panel */}
-            <div className="flex flex-col justify-center rounded-[var(--radius-xl)] bg-white px-6 py-12 text-midnight shadow-card md:px-12 md:py-16 lg:px-16">
+            <RevealItem className="h-full">
+            <div className="flex h-full flex-col justify-center rounded-[var(--radius-xl)] bg-white px-6 py-12 text-midnight shadow-card md:px-12 md:py-16 lg:px-16">
               <h3 className="text-3xl leading-tight md:text-4xl lg:text-5xl">
                 Trusted by <span className="text-cobalt">Indian men</span>
               </h3>
-              <ul className="mt-6 space-y-4">
+              <RevealGroup as="ul" className="mt-6 space-y-4" stagger={0.07}>
                 {TRUST.map(({ icon: Icon, label }) => (
-                  <li key={label} className="flex items-center gap-3 text-sm font-medium md:text-base">
+                  <RevealItem as="li" key={label} className="flex items-center gap-3 text-sm font-medium md:text-base">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-blush-100">
                       <Icon className="size-4 text-coral-800" aria-hidden />
                     </span>
                     {label}
-                  </li>
+                  </RevealItem>
                 ))}
-              </ul>
+              </RevealGroup>
               {QUOTE && (
                 <figure className="mt-6 border-t border-midnight/10 pt-5">
                   <div className="flex gap-0.5" role="img" aria-label={`${QUOTE.rating} out of 5 stars`}>
@@ -91,8 +93,8 @@ export default function MatchQuiz() {
                 </figure>
               )}
             </div>
-          </div>
-        </Reveal>
+            </RevealItem>
+        </RevealGroup>
       </div>
     </section>
   );
