@@ -1,5 +1,9 @@
 import { company } from '@/data/products';
 
+/** Shopify-only variants may have no pack count; they carry a label instead. */
+const packLabel = (variant) =>
+  variant.count ? `Pack of ${variant.count}` : variant.label;
+
 export default function LegalBlock({ item }) {
   const isBundle = item.type === 'bundle';
 
@@ -10,12 +14,12 @@ export default function LegalBlock({ item }) {
           .filter((line) => line.productId === null)
           .map((line) => line.label),
       ]
-    : item.variants.map((variant) => `Pack of ${variant.count}`);
+    : item.variants.map(packLabel);
 
   const mrps = isBundle
     ? `₹${item.mrp}`
     : item.variants
-        .map((variant) => `Pack of ${variant.count}: ₹${variant.mrp}`)
+        .map((variant) => `${packLabel(variant)}: ₹${variant.mrp}`)
         .join(' · ');
 
   return (

@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import clsx from 'clsx';
-import { getSellable, allHandles, QUALITY_TESTS } from '@/data/products';
-import { getLiveSellable } from '@/lib/shopify/catalogue';
+import { QUALITY_TESTS } from '@/data/products';
+import { getLiveSellable, getLiveHandles } from '@/lib/shopify/catalogue';
 import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import Gallery from '@/components/product/Gallery';
 import SpecTable from '@/components/product/SpecTable';
@@ -15,13 +15,22 @@ import PdpBackdrop from '@/components/product/PdpBackdrop';
 import { FeatureTiles, PackClaimsRibbon, PillarsSection } from '@/components/product/ThemedPdp';
 import { getPdpTheme } from '@/lib/pdpThemes';
 
+// Local handles plus anything added in Shopify. Products added after the
+// build still render on first visit (dynamicParams defaults to true);
+// unknown handles 404 below.
 export async function generateStaticParams() {
-  return allHandles().map((handle) => ({ handle }));
+  const handles = await getLiveHandles();
+  return handles.map((handle) => ({ handle }));
 }
+
+const BASE_URL = 'https://baesafe.in';
+
+/** Local images are site-relative; Shopify images are already absolute. */
+const absoluteUrl = (src) => (/^https?:\/\//.test(src) ? src : `${BASE_URL}${src}`);
 
 export async function generateMetadata({ params }) {
   const { handle } = await params;
-  const item = getSellable(handle);
+  const item = await getLiveSellable(handle);
   if (!item) return { title: 'Not Found' };
 
   const description = [item.hero, item.tagline, item.support, item.subtitle]
@@ -32,7 +41,7 @@ export async function generateMetadata({ params }) {
     title: `${item.name} — ${item.subtitle || 'Baesafe'}`,
     description,
     openGraph: {
-      images: [{ url: `https://baesafe.in${item.images.hero}` }],
+      images: [{ url: absoluteUrl(item.images.hero) }],
     },
   };
 }
@@ -68,7 +77,7 @@ function buildJsonLd(item) {
       ]
     : item.variants.map((variant) => ({
         '@type': 'Offer',
-        url: `${productUrl}?pack=${variant.count}`,
+        url: variant.count ? `${productUrl}?pack=${variant.count}` : productUrl,
         priceCurrency: 'INR',
         price: variant.price,
         itemCondition: 'https://schema.org/NewCondition',
@@ -81,7 +90,7 @@ function buildJsonLd(item) {
     '@id': `${productUrl}#product`,
     name: item.name,
     description: item.hero || item.subtitle,
-    image: item.images.gallery.map((src) => `${baseUrl}${src}`),
+    image: (item.images.gallery || [item.images.hero]).map(absoluteUrl),
     brand,
     offers,
   };
@@ -329,6 +338,7 @@ export default async function ProductPage({ params }) {
         </section>
       )}
 
+      {(item.specs || item.qualityChecked !== false) && (
       <section className="container-page py-12 md:py-20">
         <div
           className={clsx(
@@ -339,11 +349,15 @@ export default async function ProductPage({ params }) {
           {item.specs && (
             <SpecTable specs={item.specs} ultraThin={item.ultraThin} />
           )}
-          <QualitySection
-            className={item.specs ? '' : 'mx-auto max-w-2xl'}
-          />
+          {/* The 5X condom tests are a claim: Shopify-only products opt in by tag. */}
+          {item.qualityChecked !== false && (
+            <QualitySection
+              className={item.specs ? '' : 'mx-auto max-w-2xl'}
+            />
+          )}
         </div>
       </section>
+      )}
 
       <section className="container-page py-12 md:py-20">
         <LegalBlock item={item} />

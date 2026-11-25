@@ -24,7 +24,7 @@ export default function VariantPicker({ item, selected, onSelect }) {
             )}
           >
             <span className="font-display text-lg text-[var(--text)]">
-              Pack of {variant.count}
+              {variant.count ? `Pack of ${variant.count}` : variant.label}
             </span>
             {unit && (
               <span className="text-sm text-[var(--text-muted)]">{unit} each</span>

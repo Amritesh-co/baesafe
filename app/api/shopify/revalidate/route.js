@@ -1,16 +1,23 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { revalidateTag } from 'next/cache';
 import { shopifyConfig, CATALOGUE_TAG } from '@/lib/shopify/config';
+import { CONTENT_TAG } from '@/lib/shopify/content';
 
 /**
- * Shopify webhook target for products/create, products/update,
- * products/delete and inventory_levels/update. Marks the cached
- * catalogue stale so price and stock changes show within one request,
- * instead of waiting out the 5-minute revalidate window.
+ * Shopify webhook target. Marks cached Shopify data stale so admin edits
+ * show within one request instead of waiting out the revalidate window.
+ *
+ * - products/*, inventory_levels/*, collections/* → catalogue
+ * - metaobjects/*, articles/*, blogs/*            → site content
+ *   (banners, FAQs, reviews, home videos, founders note, blog posts)
+ * - anything else                                 → both
  *
  * Point the webhooks at https://baesafe.in/api/shopify/revalidate and
  * put the store's webhook signing secret in SHOPIFY_WEBHOOK_SECRET.
  */
+const CATALOGUE_TOPICS = /^(products|inventory_levels|collections)\//;
+const CONTENT_TOPICS = /^(metaobjects|articles|blogs)\//;
+
 export async function POST(request) {
   const secret = shopifyConfig.webhookSecret;
   if (!secret) return new Response('Not configured', { status: 503 });
@@ -29,6 +36,13 @@ export async function POST(request) {
     return new Response('Invalid signature', { status: 401 });
   }
 
-  revalidateTag(CATALOGUE_TAG, 'max');
-  return Response.json({ revalidated: true });
+  const topic = (request.headers.get('x-shopify-topic') ?? '').toLowerCase();
+  const tags = CATALOGUE_TOPICS.test(topic)
+    ? [CATALOGUE_TAG]
+    : CONTENT_TOPICS.test(topic)
+      ? [CONTENT_TAG]
+      : [CATALOGUE_TAG, CONTENT_TAG];
+
+  for (const tag of tags) revalidateTag(tag, 'max');
+  return Response.json({ revalidated: true, tags });
 }

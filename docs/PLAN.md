@@ -13,9 +13,9 @@ Every item below was decided explicitly. Do not re-open without asking.
 
 | # | Decision | Value |
 |---|---|---|
-| 1 | Hosting | Self-hosted, everything on one box (home server) |
-| 2 | Exposure | Cloudflare Tunnel — no open ports, works behind CGNAT, free TLS |
-| 3 | Database | MongoDB + Mongoose, running on the same box |
+| 1 | Hosting | Hostinger Node.js Web App hosting (Business / Unlimited plan, Node 22), auto-deployed from GitHub — see `docs/DEPLOY-HOSTINGER.md` |
+| 2 | Exposure | Hostinger-managed domain and free SSL; external domain pointed via DNS |
+| 3 | Database | None. Headless Shopify is both the commerce backend (products, cart, checkout, orders) and the CMS (metaobjects + `blogs` blog); local `data/` is the fallback |
 | 4 | Palette | **Brand Book** — Cobalt `#3B52C4`, Midnight `#1A2A7A`, Blush `#F9C0C8`, Butter `#FFE566`, Cream `#FFF5DC`, Coral `#FF8FAB` |
 | 5 | Display font | **Archivo Expanded**, free, via `next/font/google` with the width axis loaded |
 | 6 | Bubblebae thickness | **50 microns (0.05mm)** — packaging and `catalogue.json` are correct |
@@ -43,12 +43,12 @@ Every item below was decided explicitly. Do not re-open without asking.
 | Styling | Tailwind v4, `@theme` tokens in `app/globals.css` | 4.3.3 |
 | Animation | Motion for React | 13.1.1 |
 | Icons | lucide-react | 1.33.0 |
-| Database | MongoDB + Mongoose | — |
+| Commerce + CMS | Shopify Storefront API (headless), server-side only | — |
 | Runtime | Node | 22.22.2 |
 
 **Why plain Node hosting matters:** running Next on a normal Node server sidesteps the `@opennextjs/cloudflare` / Next 16 ISR incompatibility that the strategy doc flagged as the single biggest technical risk. ISR and `revalidatePath` work natively. That risk is closed.
 
-**What self-hosting costs us:** uptime, TLS renewal, and backups are now our responsibility. Power and ISP outages are checkout outages. Razorpay and Shiprocket webhooks must reach the box — Cloudflare Tunnel handles reachability, but not availability.
+**What managed hosting gives us:** Hostinger handles uptime, TLS and the Node runtime; checkout runs on Shopify, so a site outage is not a payments outage. Content edits in Shopify reach the site through webhooks to `/api/shopify/revalidate`, with no redeploy. Orders, payments and fulfilment live in Shopify, so there is no database for us to back up.
 
 ---
 
@@ -78,7 +78,7 @@ baesafe/
 │   └── ui/                       Button, Badge, Accordion, Reveal, Marquee
 ├── lib/
 │   ├── catalogue.js              product data access
-│   ├── db.js                     mongoose connection
+│   ├── shopify/                  Storefront API client, queries, catalogue, cart
 │   └── format.js                 ₹ formatting, per-unit maths
 ├── data/
 │   └── products.js               8 SKUs, normalised
@@ -326,7 +326,7 @@ Cannot be resolved in code. Ordered by severity.
 | **Ultra-thin creative** | 7 of 10 shot types missing. |
 | **Dark Desire thickness** | Blocks sitewide use of the 0.05mm claim. |
 | **Razorpay, Shiprocket, Cloudinary accounts** | Checkout phase. |
-| **GoDaddy account access** | Cloudflare Tunnel needs the domain on Cloudflare nameservers. |
+| **GoDaddy account access** | Needed to point the domain's DNS at Hostinger. |
 | **Credentialed medical reviewer** | Named, checkable byline is the entry ticket for YMYL. No `/learn` content ships without it. ~₹1,500–5,000/article, directional. |
 | **Serviceable pincodes** | Pan-India or phased from Raipur — undecided. |
 | **Statement descriptor** | Default assumption "BAESAFE PVT LTD". Needs confirming, then publishing. |
@@ -353,7 +353,7 @@ Repo hygiene ✅ · Next 16 scaffold ✅ · design system consolidation · asset
 Layout shell, header, footer, age gate · homepage · `/shop` · PDP × 4 · `/discreet-shipping` · `/about` · legal pages
 
 **Phase C — conversion**
-Cart · Razorpay · COD with OTP and value cap · Mongo order model · GST-correct invoicing · Shiprocket · order tracking
+Cart · Shopify checkout · COD with OTP and value cap · Shopify orders · GST-correct invoicing · Shiprocket · order tracking
 
 **Phase D — retention**
 Find-your-fit quiz · build-your-own box (any 3 = 10%, any 5 = 20%) · subscriptions · verified reviews · `/learn` · authenticity checker

@@ -2,7 +2,7 @@ import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import CategoryPicker from '@/components/home/CategoryPicker';
 import ProductCard from '@/components/product/ProductCard';
 import { categories } from '@/data/categories';
-import { withLiveData } from '@/lib/shopify/catalogue';
+import { getCategoryItems } from '@/lib/shopify/catalogue';
 
 // Only the categories that have stock today.
 const SHOWN = ['best-sellers', 'condoms', 'kits', 'combos'];
@@ -19,7 +19,7 @@ export default async function LineRail() {
 
   const tabs = await Promise.all(
     shown.map(async (category) => {
-      const items = await withLiveData(category.items);
+      const items = await getCategoryItems(category);
       return {
         slug: category.slug,
         label: category.label,

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import clsx from 'clsx';
 import { ChevronRight } from 'lucide-react';
 import { categories, getCategory } from '@/data/categories';
-import { withLiveData } from '@/lib/shopify/catalogue';
+import { getCategoryItems } from '@/lib/shopify/catalogue';
 import ProductCard from '@/components/product/ProductCard';
 import CategoryIcon from '@/components/home/CategoryIcon';
 import Button from '@/components/ui/Button';
@@ -54,7 +54,7 @@ export default async function CategoryPage({ params }) {
   if (!category) notFound();
 
   const others = categories.filter((c) => c.slug !== slug);
-  const items = await withLiveData(category.items);
+  const items = await getCategoryItems(category);
   const count = items.length;
 
   return (

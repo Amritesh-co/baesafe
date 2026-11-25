@@ -3,10 +3,13 @@
 import Link from 'next/link';
 import { ArrowRight, Quote } from 'lucide-react';
 import Reveal from '@/components/ui/Reveal';
-import { FOUNDERS } from '@/data/founders';
+import { FOUNDERS as LOCAL_FOUNDERS } from '@/data/founders';
 
-/** Home-page teaser for the founders' story on /about. */
-export default function FoundersNote() {
+/**
+ * Home-page teaser for the founders' story on /about. `founders` comes
+ * from Shopify (founders_note metaobject); defaults to data/founders.js.
+ */
+export default function FoundersNote({ founders: FOUNDERS = LOCAL_FOUNDERS }) {
   return (
     <section className="overflow-hidden bg-blush">
       <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-2 lg:items-center">

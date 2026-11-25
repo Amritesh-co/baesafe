@@ -21,7 +21,7 @@ const bubblebae = getProduct('bubblebae');
  * callouts and "Shop Now" are baked into the artwork, so the whole slide
  * is the link and the alt text carries the copy.
  */
-const SLIDES = [
+const DEFAULT_SLIDES = [
   {
     id: bubblebae.id,
     image: '/images/banners/banner-bubblebae.webp',
@@ -48,17 +48,23 @@ const slideVariants = {
   exit: (dir) => ({ opacity: 0, x: dir * -60 }),
 };
 
-export default function Hero() {
+/**
+ * `slides` comes from Shopify (hero_banner metaobjects, fetched in
+ * app/page.js); when it is missing or empty the built-in SLIDES are used.
+ */
+export default function Hero({ slides: slidesProp }) {
+  const SLIDES = slidesProp?.length ? slidesProp : DEFAULT_SLIDES;
   const reduceMotion = useReducedMotion();
   const [[index, direction], setSlide] = useState([0, 0]);
   const [paused, setPaused] = useState(false);
   // Set while dragging so the swipe's trailing click doesn't follow the link.
   const dragged = useRef(false);
-  const slide = SLIDES[index];
+  const count = SLIDES.length;
+  const slide = SLIDES[index % count];
 
   const go = useCallback((dir) => {
-    setSlide(([i]) => [(i + dir + SLIDES.length) % SLIDES.length, dir]);
-  }, []);
+    setSlide(([i]) => [(i + dir + count) % count, dir]);
+  }, [count]);
 
   // Autoplay. Resets on every slide change, so manual navigation restarts
   // the timer. Off entirely for reduced motion (WCAG 2.2.2).
@@ -94,7 +100,7 @@ export default function Hero() {
             key={slide.id}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${index + 1} of ${SLIDES.length}`}
+            aria-label={`${(index % count) + 1} of ${count}`}
             custom={direction}
             variants={slideVariants}
             initial="enter"

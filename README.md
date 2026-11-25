@@ -1,14 +1,29 @@
 # Baesafe
 
-Working folder for the Baesafe D2C build — planning docs, competitor research, brand
-source-of-truth data, and product creative.
+The Baesafe D2C storefront — a Next.js 16 (App Router) site — plus planning docs,
+competitor research, brand source-of-truth data, and product creative.
+
+## How it runs
+
+- **Hosting:** Hostinger Node.js Web App hosting (Business / Unlimited plan, Node 22).
+  Hostinger builds from GitHub on every push to `main` (`npm run build`, then
+  `npm start`). Runbook: [`docs/DEPLOY-HOSTINGER.md`](docs/DEPLOY-HOSTINGER.md).
+- **Backend and CMS:** headless Shopify. Products, prices, cart and checkout come from
+  the Shopify Storefront API, and editable content (hero banners, FAQs, reviews,
+  home videos, founder's note, blog posts) is managed as Shopify metaobjects and the
+  `blogs` blog. There is no MongoDB or other database.
+- **Fallback:** when Shopify is off or unreachable, every page renders from the local
+  data in `data/` so the design never breaks.
+- **Local dev:** `npm install`, copy `.env.example` to `.env.local`, `npm run dev`.
 
 ## Layout
 
 ```
 baesafe/
+├── app/, components/, lib/, data/  Next.js app (lib/shopify = Shopify client)
 ├── docs/
-│   └── PLAN.md                     Master build plan (start here)
+│   ├── PLAN.md                     Master build plan (start here)
+│   └── DEPLOY-HOSTINGER.md         Hosting, env vars, DNS, webhooks, content editing
 ├── research/
 │   ├── seo/
 │   │   ├── _BRIEF.md               Scope + method for the SEO workstream
@@ -63,7 +78,7 @@ Two content conflicts are still open in the creative:
 
 ## History
 
-There is no version control here yet. This folder was reconstructed on 2026-08-22 after an
-accidental deletion: the documents were recovered byte-exact from Claude Code session
-history, and the images were re-downloaded from source. Running `git init` and committing
-is the obvious next step.
+This folder was reconstructed on 2026-08-22 after an accidental deletion: the documents
+were recovered byte-exact from Claude Code session history, and the images were
+re-downloaded from source. It is now under git version control, with GitHub as the
+deploy source for Hostinger.
