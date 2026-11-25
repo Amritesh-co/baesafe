@@ -33,26 +33,26 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 2.5 | Does HCDN cache HTML/RSC? | ⏳ | Check headers on baesafe.in after 2.2. |
 | 2.6 | CDN: cache static/images, bypass HTML/RSC if needed | ⏳ | After 2.5. |
 | 2.7 | Verify invalidation after product/stock update | ⏳ | After 2.4. |
-| 2.8 | Protect GitHub main; require CI | 🔧 | |
+| 2.8 | Protect GitHub main; require CI | ✅ | CI check `build` required; no force-push/deletion; admins can still push. |
 | 2.9 | Hostinger deploy and restart behaviour | 🔧 | |
 
 ## 3. Storefront code
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| 3.1 | Cart drawer: products, variants, quantities, prices | 🔧 | |
-| 3.2 | Update quantity (CART_LINES_UPDATE) | 🔧 | |
-| 3.3 | Remove item (CART_LINES_REMOVE) | 🔧 | |
+| 3.1 | Cart drawer: products, variants, quantities, prices | ✅ | dbca2f6 |
+| 3.2 | Update quantity (CART_LINES_UPDATE) | ✅ | dbca2f6 |
+| 3.3 | Remove item (CART_LINES_REMOVE) | ✅ | dbca2f6 |
 | 3.4 | `warnings` on CART_CREATE / CART_LINES_ADD | ✅ | Commit 790b3e0. |
-| 3.5 | Stock warnings in the cart | 🔧 | |
-| 3.6 | Spinner while checkout is prepared | 🔧 | |
-| 3.7 | `?pack=` URL state | 🔧 | |
-| 3.8 | Fuzz / edge-case test suite | 🔧 | |
+| 3.5 | Stock warnings in the cart | ✅ | dbca2f6 |
+| 3.6 | Spinner while checkout is prepared | ✅ | dbca2f6 |
+| 3.7 | `?pack=` URL state | ✅ | dbca2f6 |
+| 3.8 | Fuzz / edge-case test suite | ✅ | `npm test`, in CI. |
 | 3.9 | External error tracking (Sentry) | 👤 | Needs a Sentry account and DSN. Hook point ready (instrumentation.js onRequestError). |
-| 3.10 | Scheduled checkout script | 🔧 / 👤 | Claude adds a scheduled GitHub Action; you add 3 repo secrets (command given). |
-| 3.11 | Verify client IP header from Hostinger CDN | 🔧 | |
+| 3.10 | Scheduled checkout script | 👤 | Workflow added (every 6 h). Add repo secrets SHOPIFY_STORE_DOMAIN, SHOPIFY_API_VERSION, SHOPIFY_STOREFRONT_PRIVATE_TOKEN. |
+| 3.11 | Verify client IP header from Hostinger CDN | 🔧 | /api/health now lists header names; read it after deploy 01a2145e. |
 | 3.12 | Full script CSP with nonces | 🔧 | Decide after review (nonces make every page dynamic, which removes ISR caching). |
-| 3.13 | Blog dates in Asia/Kolkata | 🔧 | |
+| 3.13 | Blog dates in Asia/Kolkata | ✅ | dbca2f6 |
 
 ## 4. Monitoring and reliability
 
@@ -75,7 +75,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 5.2 | Shiprocket (or similar) | 👤 | Account and KYC. |
 | 5.3 | Manual shipping fallback process | 🔧 | Claude drafts SOP (docs/OPERATIONS.md). |
 | 5.4 | Order and shipping notification emails | 🔧 / 👤 | After 5.5, 5.6. |
-| 5.5 | Rename store "My Store" → Baesafe | 🔧 | |
+| 5.5 | Rename store "My Store" → Baesafe | ✅ | Done in Shopify admin. |
 | 5.6 | Sender email | 👤 | Which address (e.g. hello@baesafe.in) and verify it. |
 | 5.7 | COD verification process | 🔧 | SOP draft; app choice is yours. |
 | 5.8 | COD remittance reconciliation | 🔧 | SOP draft. |
@@ -105,10 +105,12 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 |---|---|---|---|
 | 7.1 | Monthly product CSV export | 🔧 / 👤 | SOP + calendar reminder. |
 | 7.2 | Back up metaobjects, articles, content | 🔧 | Script to export via Storefront API. |
-| 7.3 | Commit all outstanding code and docs | 🔧 | |
+| 7.3 | Commit all outstanding code and docs | ✅ | Except .claude/ and the architecture PDF (intentional). |
 | 7.4 | Test CSV restore into a dev store | 👤 | Needs a Shopify dev store (free partner account). |
 | 7.5 | Disaster recovery procedure | 🔧 | In docs/OPERATIONS.md. |
 
 ## Log
 
 - 26 Nov 2026 — tracker created. Already done before it: Next.js security upgrade, Add to Cart guard, audit fixes (790b3e0), audit reports (d25cd77), inventory webhook, GoDaddy renewal + nameservers.
+
+- 26 Nov 2026 (session 2) — dbca2f6 deployed (build 01a2145e started): cart drawer, ?pack=, tests, scheduled check. Branch protection on. Store renamed Baesafe. **Next:** 1.11 tick "Include sales tax in product price" (Settings → Taxes, currently unverified), 1.7 password page, 3.11 IP header, 3.12 CSP decision, 4.5/4.6 tests, SOP drafts (docs/OPERATIONS.md), 7.2 backup script, then 2.x once Hostinger creates the baesafe.in zone.
