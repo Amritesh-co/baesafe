@@ -1,0 +1,114 @@
+# Baesafe — launch task tracker
+
+Source: the pending-task list built from [ECOMMERCE-FAILURE-AUDIT-v2.md](ECOMMERCE-FAILURE-AUDIT-v2.md) (26 Nov 2026).
+Every point and sub-point is listed. **To resume in a new session: "continue docs/LAUNCH-TASKS.md".**
+
+Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, identity, legal, business decision or a value only you know) · ⏳ waiting on something else · ➖ decided not to do (reason given)
+
+## 1. Critical — before launch
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 1.1 | Track quantity on all 8 variants | 👤 | Needs the real stock count per SKU. Turning tracking on with 0 stock makes everything sold out. Send counts and Claude can set them in Shopify admin. |
+| 1.2 | Continue selling when out of stock → off, all variants | 🔧 | Done together with 1.1. |
+| 1.3 | Enter and verify real inventory quantities | 👤 | As 1.1. |
+| 1.4 | Zero-stock variant shows unavailable on site | ⏳ | After 1.1. Site side is built (Sold out badge/button, commit 790b3e0). |
+| 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 and 1.8 (needs a payment method to complete checkout). |
+| 1.6 | Combo stock (BS-COMBOBOX, BS-COMBO-33) | 👤 | Decide: pre-packed kits counted separately, or Shopify Bundles app deducting singles. |
+| 1.7 | Remove storefront password; test checkout incognito | 🔧 | Needs a paid Shopify plan to remove. |
+| 1.8 | Connect payment gateway (Razorpay / PayU) | 👤 | Signup, KYC, keys. Claude can guide in Chrome. |
+| 1.9 | COD on, or remove COD claim from site | 👤 | Decide. If no COD, Claude removes the claim (components/home/TrustStrip.jsx). |
+| 1.10 | Test order: payment, order, refund | 👤 | You place and refund it (payment). Claude verifies the order in Shopify. |
+| 1.11 | Tax-inclusive pricing; GST/HSN | 🔧 / 👤 | Claude switches "prices include tax". GSTIN and HSN codes from you. |
+| 1.12 | Checkout total = displayed MRP | ⏳ | After 1.7, 1.11. |
+
+## 2. Domain, deployment, infrastructure
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 2.1 | baesafe.in DNS on Hostinger | ⏳ | Nameservers switched; waiting for Hostinger to create the zone. |
+| 2.2 | Propagation and SSL | ⏳ | After 2.1. |
+| 2.3 | Move 4 webhooks to https://baesafe.in/api/shopify/revalidate | ⏳ | After 2.2. |
+| 2.4 | Verify webhooks on production | ⏳ | After 2.3. |
+| 2.5 | Does HCDN cache HTML/RSC? | ⏳ | Check headers on baesafe.in after 2.2. |
+| 2.6 | CDN: cache static/images, bypass HTML/RSC if needed | ⏳ | After 2.5. |
+| 2.7 | Verify invalidation after product/stock update | ⏳ | After 2.4. |
+| 2.8 | Protect GitHub main; require CI | 🔧 | |
+| 2.9 | Hostinger deploy and restart behaviour | 🔧 | |
+
+## 3. Storefront code
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 3.1 | Cart drawer: products, variants, quantities, prices | 🔧 | |
+| 3.2 | Update quantity (CART_LINES_UPDATE) | 🔧 | |
+| 3.3 | Remove item (CART_LINES_REMOVE) | 🔧 | |
+| 3.4 | `warnings` on CART_CREATE / CART_LINES_ADD | ✅ | Commit 790b3e0. |
+| 3.5 | Stock warnings in the cart | 🔧 | |
+| 3.6 | Spinner while checkout is prepared | 🔧 | |
+| 3.7 | `?pack=` URL state | 🔧 | |
+| 3.8 | Fuzz / edge-case test suite | 🔧 | |
+| 3.9 | External error tracking (Sentry) | 👤 | Needs a Sentry account and DSN. Hook point ready (instrumentation.js onRequestError). |
+| 3.10 | Scheduled checkout script | 🔧 / 👤 | Claude adds a scheduled GitHub Action; you add 3 repo secrets (command given). |
+| 3.11 | Verify client IP header from Hostinger CDN | 🔧 | |
+| 3.12 | Full script CSP with nonces | 🔧 | Decide after review (nonces make every page dynamic, which removes ISR caching). |
+| 3.13 | Blog dates in Asia/Kolkata | 🔧 | |
+
+## 4. Monitoring and reliability
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 4.1 | Uptime monitor on /api/health | 👤 | Free UptimeRobot / Better Stack account. URL: https://baesafe.in/api/health (alert on non-200). |
+| 4.2 | Phone/email alerts | 👤 | In the same monitor. |
+| 4.3 | Monitor Shopify API failures and rate limits | 🔧 | Log markers in place; alert rules in the monitor/tracker. |
+| 4.4 | Monitor server errors and deploy failures | 🔧 | CI emails on failure; runtime errors logged as [server] REQUEST_ERROR. |
+| 4.5 | Load and stress testing | 🔧 | |
+| 4.6 | Behaviour during Shopify downtime | 🔧 | |
+| 4.7 | Behaviour during payment gateway downtime | ⏳ | After 1.8 (Shopify checkout shows other methods / error). |
+| 4.8 | Last good cached pages served during outage | 🔧 | With 4.6. |
+
+## 5. Shipping and fulfilment
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 5.1 | Shipping zones and rates | 👤 | Decide rates / free-shipping threshold; Claude can enter them. |
+| 5.2 | Shiprocket (or similar) | 👤 | Account and KYC. |
+| 5.3 | Manual shipping fallback process | 🔧 | Claude drafts SOP (docs/OPERATIONS.md). |
+| 5.4 | Order and shipping notification emails | 🔧 / 👤 | After 5.5, 5.6. |
+| 5.5 | Rename store "My Store" → Baesafe | 🔧 | |
+| 5.6 | Sender email | 👤 | Which address (e.g. hello@baesafe.in) and verify it. |
+| 5.7 | COD verification process | 🔧 | SOP draft; app choice is yours. |
+| 5.8 | COD remittance reconciliation | 🔧 | SOP draft. |
+| 5.9 | Cancellation, refund, return procedures | 🔧 | SOP draft, matched to /legal pages. |
+| 5.10 | Returned / damaged product checks | 🔧 | SOP draft. |
+| 5.11 | Prevent duplicate shipments | 🔧 | SOP draft. |
+| 5.12 | POD / OTP delivery | 👤 | Courier setting. |
+| 5.13 | Batch/lot numbers on fulfilled orders | 🔧 | SOP draft (order note / metafield). |
+
+## 6. Security, privacy, administration
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 6.1 | 2FA on Shopify, Hostinger, GitHub | 👤 | Your phone / authenticator. |
+| 6.2 | Shopify staff permissions | 👤 | |
+| 6.3 | Publish privacy and refund policies | 👤 | After 6.4. |
+| 6.4 | Legal review of /legal pages | 👤 | Lawyer. |
+| 6.5 | Data retention and deletion process (Indian DPDP Act) | 🔧 / 👤 | Claude drafts; legal reviews. |
+| 6.6 | Shopify customer data erasure procedure | 🔧 | SOP draft. |
+| 6.7 | Confirm Shopify plan and billing | 👤 | |
+| 6.8 | Hostinger auto-renew | 👤 | Billing. |
+| 6.9 | Account recovery and support procedure | 🔧 | SOP draft. |
+
+## 7. Backups and recovery
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 7.1 | Monthly product CSV export | 🔧 / 👤 | SOP + calendar reminder. |
+| 7.2 | Back up metaobjects, articles, content | 🔧 | Script to export via Storefront API. |
+| 7.3 | Commit all outstanding code and docs | 🔧 | |
+| 7.4 | Test CSV restore into a dev store | 👤 | Needs a Shopify dev store (free partner account). |
+| 7.5 | Disaster recovery procedure | 🔧 | In docs/OPERATIONS.md. |
+
+## Log
+
+- 26 Nov 2026 — tracker created. Already done before it: Next.js security upgrade, Add to Cart guard, audit fixes (790b3e0), audit reports (d25cd77), inventory webhook, GoDaddy renewal + nameservers.
