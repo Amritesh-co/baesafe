@@ -1,0 +1,25 @@
+name: CI
+
+# Every push and pull request must build before Hostinger deploys main.
+# Hostinger builds from main on push, so a red check here means the
+# deploy will fail (or already has).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      # Shopify off: builds from data/products.js, no secrets needed.
+      - run: npm run build
+        env:
+          SHOPIFY_ENABLED: 'false'

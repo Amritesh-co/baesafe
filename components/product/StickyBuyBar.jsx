@@ -12,11 +12,12 @@ import VariantPicker from '@/components/product/VariantPicker';
 import { ThemedTitle } from '@/components/product/ThemedPdp';
 import { getPdpTheme } from '@/lib/pdpThemes';
 import { useAddToCart } from '@/lib/useCart';
+import { firstAvailableVariant, isVariantSoldOut } from '@/lib/availability';
 
 export function ProductBuySection({ item }) {
   const isBundle = item.type === 'bundle';
   const [variant, setVariant] = useState(() =>
-    isBundle ? null : item.variants[0]
+    isBundle ? null : firstAvailableVariant(item)
   );
   return (
     <div className="flex flex-col">
@@ -103,11 +104,15 @@ export function ProductBuySection({ item }) {
 function AddToCartButton({ item, variant, size, className, label, compact }) {
   const { add, pending, status, message } = useAddToCart();
   const iconCls = size === 'lg' ? 'h-5 w-5' : 'h-4 w-4';
+  const soldOut = isVariantSoldOut(variant ?? item);
 
   let icon = <ShoppingBag className={iconCls} aria-hidden="true" />;
   let text = label;
   let hideText = compact;
-  if (pending) {
+  if (soldOut) {
+    text = 'Sold out';
+    hideText = false;
+  } else if (pending) {
     icon = <Loader2 className={clsx(iconCls, 'animate-spin')} aria-hidden="true" />;
     text = 'Adding…';
   } else if (status === 'added') {
@@ -129,7 +134,7 @@ function AddToCartButton({ item, variant, size, className, label, compact }) {
         className={className}
         aria-label={compact ? `${text} — ${item.name}` : undefined}
         aria-busy={pending}
-        disabled={pending}
+        disabled={pending || soldOut}
         onClick={() => add(item, variant)}
       >
         {icon}

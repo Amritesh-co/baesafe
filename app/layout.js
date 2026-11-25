@@ -6,6 +6,7 @@ import AgeGate from '@/components/layout/AgeGate';
 import { company } from '@/data/products';
 import RouteTheme from '@/components/layout/RouteTheme';
 import MotionProvider from '@/components/layout/MotionProvider';
+import { jsonLd } from '@/lib/format';
 
 /**
  * Archivo is loaded WITH the wdth axis. The previous CSS @import served
@@ -92,7 +93,7 @@ function OrganizationSchema() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(json) }}
     />
   );
 }

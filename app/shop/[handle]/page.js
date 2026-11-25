@@ -14,6 +14,7 @@ import { ProductBuySection } from '@/components/product/StickyBuyBar';
 import PdpBackdrop from '@/components/product/PdpBackdrop';
 import { FeatureTiles, PackClaimsRibbon, PillarsSection } from '@/components/product/ThemedPdp';
 import { getPdpTheme } from '@/lib/pdpThemes';
+import { jsonLd } from '@/lib/format';
 
 // Local handles plus anything added in Shopify. Products added after the
 // build still render on first visit (dynamicParams defaults to true);
@@ -285,7 +286,7 @@ export default async function ProductPage({ params }) {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(item)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(buildJsonLd(item)) }}
       />
 
       {/*

@@ -147,3 +147,23 @@ Shopify admin → **Content** → **Blog posts**, in the blog named **blogs**
 | Site shows only default content | `SHOPIFY_ENABLED` is `true`; token and store domain are correct |
 | Domain not loading | DNS records (section 4); wait for propagation; SSL status |
 | Need an instant switch back to local data | Set `SHOPIFY_ENABLED=false` and redeploy |
+
+## Checking that orders can go through
+
+Run this after a deploy, a price change, or adding/removing products:
+
+```bash
+npm run check:checkout
+```
+
+It creates a Shopify cart for every product variant (and one with everything
+at once), checks the cart total matches the price in INR, that each variant has
+an MRP (compare-at price), and that the checkout link is live. It never creates
+orders or takes payment, so it is safe against the live store. It exits with an
+error if anything fails.
+
+The website's job ends at Shopify's checkout. Payment gateways (Razorpay, PayU,
+Cashfree, COD) are added in Shopify admin → Settings → Payments and need no
+website changes. To test the payment step itself, use the gateway's test mode
+(or Shopify's "(for testing) Bogus Gateway") and place an order on the site,
+then confirm it appears under Orders.

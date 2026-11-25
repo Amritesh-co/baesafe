@@ -2,6 +2,7 @@ import { getCatalogue } from '@/lib/shopify/catalogue';
 import ProductCard from '@/components/product/ProductCard';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import Link from 'next/link';
+import { jsonLd } from '@/lib/format';
 
 export const metadata = {
   title: 'Shop',
@@ -32,7 +33,7 @@ function BreadcrumbSchema() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(json) }}
     />
   );
 }

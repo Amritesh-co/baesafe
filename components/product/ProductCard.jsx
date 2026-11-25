@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import PriceBlock from './PriceBlock';
 import Feather from '@/components/ui/Feather';
+import { isSoldOut } from '@/lib/availability';
 
 /**
  * One reusable product card used in grids, rails and search.
@@ -11,6 +12,7 @@ import Feather from '@/components/ui/Feather';
  */
 export default function ProductCard({ item, className = '' }) {
   const href = `/shop/${item.handle}`;
+  const soldOut = isSoldOut(item);
 
   return (
     <Link
@@ -32,6 +34,11 @@ export default function ProductCard({ item, className = '' }) {
           sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw"
           className="object-cover transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-105"
         />
+        {soldOut && (
+          <span className="absolute left-3 top-3 rounded-[var(--radius-pill)] bg-[var(--text)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--surface)]">
+            Sold out
+          </span>
+        )}
         {/* Ultrathin's feather drifts over its pack shot */}
         {item.theme === 'sky' && (
           <span className="feather-bob absolute top-3 right-3">

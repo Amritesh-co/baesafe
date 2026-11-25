@@ -14,5 +14,29 @@ const nextConfig = {
   // turns it off assuming the host compresses).
   compress: true,
   poweredByHeader: false,
+  async headers() {
+    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+  },
 };
+
+/**
+ * Baseline security headers on every response.
+ * - HSTS: browsers only honour it over HTTPS. No includeSubDomains or
+ *   preload, so a subdomain without SSL can't be locked out.
+ * - frame-ancestors / X-Frame-Options: no framing by other sites
+ *   (clickjacking on Add to Cart / the age gate).
+ * A full script CSP is left out on purpose: the site uses inline JSON-LD
+ * and Next's inline bootstrap, which need nonces to lock down safely.
+ */
+const SECURITY_HEADERS = [
+  { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(), payment=()',
+  },
+];
 export default nextConfig;

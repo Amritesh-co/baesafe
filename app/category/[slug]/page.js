@@ -8,6 +8,7 @@ import ProductCard from '@/components/product/ProductCard';
 import CategoryIcon from '@/components/home/CategoryIcon';
 import Button from '@/components/ui/Button';
 import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import { jsonLd } from '@/lib/format';
 
 export async function generateStaticParams() {
   return categories.map(({ slug }) => ({ slug }));
@@ -43,7 +44,7 @@ function BreadcrumbSchema({ category }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(json) }}
     />
   );
 }

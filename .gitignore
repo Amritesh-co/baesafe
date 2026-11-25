@@ -7,3 +7,8 @@ npm-debug.log*
 *.pem
 .vercel
 .agents/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/

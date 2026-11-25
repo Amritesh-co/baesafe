@@ -10,7 +10,9 @@
     "dev": "next dev",
     "build": "NODE_OPTIONS=--max-old-space-size=2048 next build --webpack",
     "start": "next start -p ${PORT:-3000}",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:checkout": "node --env-file-if-exists=.env.local scripts/check-checkout.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -21,6 +23,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.3",
     "tailwindcss": "^4.3.3"
   }

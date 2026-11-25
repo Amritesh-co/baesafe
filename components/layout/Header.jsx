@@ -35,7 +35,11 @@ export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { checkout, pending: checkoutPending } = useCheckout();
+  const {
+    checkout,
+    pending: checkoutPending,
+    message: checkoutMessage,
+  } = useCheckout();
   const overlayRef = useRef(null);
   const reduced = useReducedMotion();
 
@@ -173,15 +177,28 @@ export default function Header() {
             <Link href="/shop" aria-label="Search products" className={iconBtn}>
               <Search className="h-5 w-5" aria-hidden="true" />
             </Link>
-            <button
-              type="button"
-              aria-label="Cart"
-              aria-busy={checkoutPending}
-              onClick={checkout}
-              className={clsx(iconBtn, '-mr-2')}
-            >
-              <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-            </button>
+            <div className="relative -mr-2">
+              <button
+                type="button"
+                aria-label="Cart"
+                aria-busy={checkoutPending}
+                onClick={checkout}
+                className={iconBtn}
+              >
+                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <span
+                role="status"
+                aria-live="polite"
+                className={clsx(
+                  'pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap rounded-[var(--radius-md)]',
+                  'bg-[var(--text)] px-3 py-1.5 text-xs font-medium text-[var(--surface)] shadow-card transition-opacity',
+                  checkoutMessage ? 'opacity-100' : 'opacity-0'
+                )}
+              >
+                {checkoutMessage}
+              </span>
+            </div>
           </div>
         </div>
       </div>
