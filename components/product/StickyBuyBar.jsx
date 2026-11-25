@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import clsx from 'clsx';
 import { motion, useReducedMotion } from 'motion/react';
-import { ShoppingBag, Truck } from 'lucide-react';
+import { AlertCircle, Check, Loader2, ShoppingBag, Truck } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import PriceBlock from '@/components/product/PriceBlock';
 import VariantPicker from '@/components/product/VariantPicker';
@@ -18,8 +18,6 @@ export function ProductBuySection({ item }) {
   const [variant, setVariant] = useState(() =>
     isBundle ? null : item.variants[0]
   );
-  const { add, pending } = useAddToCart();
-
   return (
     <div className="flex flex-col">
       <div className="mb-6">
@@ -67,18 +65,13 @@ export function ProductBuySection({ item }) {
       </div>
 
       <div className="mt-6 flex flex-col gap-4">
-        <Button
-          type="button"
-          variant={getPdpTheme(item)?.button ?? 'primary'}
+        <AddToCartButton
+          item={item}
+          variant={variant}
           size="lg"
           className="w-full"
-          aria-label="Add to cart"
-          aria-busy={pending}
-          onClick={() => add(item, variant)}
-        >
-          <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-          Add to Cart
-        </Button>
+          label="Add to Cart"
+        />
 
         <p className="flex items-start gap-2 text-xs text-[var(--text-muted)] md:text-sm">
           <Truck
@@ -99,6 +92,53 @@ export function ProductBuySection({ item }) {
 
       <StickyBuyBar item={item} selectedVariant={variant} />
     </div>
+  );
+}
+
+/**
+ * Disabled while the request is in flight, then shows "Added" or the
+ * error for a moment. `compact` hides the text below `sm` (sticky bar),
+ * except for status text, which always shows.
+ */
+function AddToCartButton({ item, variant, size, className, label, compact }) {
+  const { add, pending, status, message } = useAddToCart();
+  const iconCls = size === 'lg' ? 'h-5 w-5' : 'h-4 w-4';
+
+  let icon = <ShoppingBag className={iconCls} aria-hidden="true" />;
+  let text = label;
+  let hideText = compact;
+  if (pending) {
+    icon = <Loader2 className={clsx(iconCls, 'animate-spin')} aria-hidden="true" />;
+    text = 'Adding…';
+  } else if (status === 'added') {
+    icon = <Check className={iconCls} aria-hidden="true" />;
+    text = 'Added';
+    hideText = false;
+  } else if (status === 'error') {
+    icon = <AlertCircle className={iconCls} aria-hidden="true" />;
+    text = message;
+    hideText = false;
+  }
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant={getPdpTheme(item)?.button ?? 'primary'}
+        size={size}
+        className={className}
+        aria-label={compact ? `${text} — ${item.name}` : undefined}
+        aria-busy={pending}
+        disabled={pending}
+        onClick={() => add(item, variant)}
+      >
+        {icon}
+        <span className={clsx(hideText && 'hidden sm:inline')}>{text}</span>
+      </Button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {status === 'added' ? `${item.name} added to cart` : status === 'error' ? message : ''}
+      </span>
+    </>
   );
 }
 
@@ -126,7 +166,6 @@ function BundleContents({ contents }) {
 export default function StickyBuyBar({ item, selectedVariant }) {
   const [visible, setVisible] = useState(false);
   const reduced = useReducedMotion();
-  const { add, pending } = useAddToCart();
 
   useEffect(() => {
     const buyBox = document.getElementById('buy-box');
@@ -176,18 +215,14 @@ export default function StickyBuyBar({ item, selectedVariant }) {
           </div>
         </div>
 
-        <Button
-          type="button"
-          variant={getPdpTheme(item)?.button ?? 'primary'}
+        <AddToCartButton
+          item={item}
+          variant={selectedVariant}
           size="sm"
-          aria-label="Add to cart"
-          aria-busy={pending}
-          onClick={() => add(item, selectedVariant)}
           className="shrink-0"
-        >
-          <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden sm:inline">Add</span>
-        </Button>
+          label="Add"
+          compact
+        />
       </div>
     </motion.div>
   );
