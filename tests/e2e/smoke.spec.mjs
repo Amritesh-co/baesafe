@@ -84,6 +84,19 @@ test.describe('shopping', () => {
     await nav;
   });
 
+  test('a dead cart cookie never blocks adding', async ({ page, context, baseURL }) => {
+    // An expired or already-checked-out cart: Add to Cart must start a new one.
+    await context.addCookies([{
+      name: 'bs_cart',
+      value: 'gid://shopify/Cart/00000000000000000000000000?key=deadbeefdeadbeefdeadbeef',
+      url: baseURL,
+    }]);
+    await page.goto('/shop/bubblebae');
+    await page.getByRole('button', { name: /^add to cart$/i }).click();
+    await expect(page.getByRole('button', { name: /^added$/i })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('button', { name: /^bag, 1 item/i })).toBeVisible();
+  });
+
   test('remove empties the bag', async ({ page }) => {
     await page.goto('/shop/dark-desire?pack=10');
     await expect(page.getByRole('button', { name: /pack of 10/i })).toHaveAttribute('aria-pressed', 'true');

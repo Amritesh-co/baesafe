@@ -16,16 +16,8 @@ const PING = /* GraphQL */ `
   }
 `;
 
-/**
- * Which forwarding headers reach the app (names only, never values), so
- * the buyer-IP header used for Shopify throttling can be confirmed on the
- * live host. See buyerIp() in lib/shopify/cart.js.
- */
-const IP_HEADERS = ['x-real-ip', 'x-forwarded-for', 'cf-connecting-ip', 'true-client-ip', 'x-client-ip', 'forwarded'];
-
-export async function GET(request) {
+export async function GET() {
   const started = Date.now();
-  const ipHeaders = IP_HEADERS.filter((h) => request.headers.has(h));
   if (!isShopifyEnabled()) {
     return Response.json(
       { ok: false, shopify: 'disabled' },
@@ -37,7 +29,7 @@ export async function GET(request) {
     const data = await shopifyFetch({ query: PING, cache: 'no-store' });
     const ok = data?.products?.nodes?.length > 0;
     return Response.json(
-      { ok, shopify: ok ? 'up' : 'no-products', ms: Date.now() - started, ipHeaders },
+      { ok, shopify: ok ? 'up' : 'no-products', ms: Date.now() - started },
       { status: ok ? 200 : 503, headers: { 'Cache-Control': 'no-store' } }
     );
   } catch (err) {

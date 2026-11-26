@@ -30,4 +30,4 @@ jobs:
         if: env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN != ''
         run: node scripts/check-checkout.mjs
       - name: Live site health
-        run: curl -fsS https://loyal-yellowgreen-elephant-89.hostingersite.com/api/health
+        run: curl -fsS https://baesafe.in/api/health

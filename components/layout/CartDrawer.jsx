@@ -23,10 +23,28 @@ export default function CartDrawer({ open, onClose }) {
   const { checkout, pending: checkingOut, message: checkoutMessage } = useCheckout();
   const panelRef = useRef(null);
 
-  // Escape closes; focus moves into the panel while it is open.
+  // While open: Escape closes, Tab stays inside the drawer, the page
+  // behind doesn't scroll. On close, focus returns to what opened it.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    const opener = document.activeElement;
+    const onKey = (e) => {
+      if (e.key === 'Escape') return onClose();
+      if (e.key !== 'Tab' || !panelRef.current) return;
+      const focusable = panelRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     document.addEventListener('keydown', onKey);
     panelRef.current?.focus();
     const { overflow } = document.body.style;
@@ -34,6 +52,7 @@ export default function CartDrawer({ open, onClose }) {
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
+      if (opener instanceof HTMLElement) opener.focus();
     };
   }, [open, onClose]);
 
