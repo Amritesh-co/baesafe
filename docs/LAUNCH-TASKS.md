@@ -118,3 +118,5 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 27 Nov 2026 — reviewed dbca2f6: fixed dead-cart lockout (Shopify returns "cart does not exist" with a new empty cart; Add to Cart failed until the cookie expired), badge reset, drawer focus trap/return, schedule URL (fbe22b0, deployed). baesafe.in live with SSL; webhooks moved and verified; HCDN behaviour recorded; tax-inclusive confirmed on; storefront password removed; 7/7 e2e pass against https://baesafe.in.
 
 - 26 Nov 2026 (session 3) — site taken offline (proxy 503) and Shopify password back on, at your request. Agent-readiness (robots Content-Signal, canonicals, schema, llms.txt, Markdown, Link header, WebMCP, MCP server + card) built and deployed behind the maintenance page. docs/OPERATIONS.md written (SOPs, data, support, monitoring, backups, DR). Content backup script. Outage test found and fixed a 500-on-webhook gap (last good catalogue). CSP decision recorded.
+
+- 27 Nov 2026 — audit v3 written (docs/ECOMMERCE-FAILURE-AUDIT-v3.md): open P1 75 → 52 → 27; only code-owned P1 left is traffic spikes (move videos off the server). 5 new P2 findings listed there.
