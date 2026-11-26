@@ -15,7 +15,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 1.4 | Zero-stock variant shows unavailable on site | ⏳ | After 1.1. Site side is built (Sold out badge/button, commit 790b3e0). |
 | 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 and 1.8 (needs a payment method to complete checkout). |
 | 1.6 | Combo stock (BS-COMBOBOX, BS-COMBO-33) | 👤 | Decide: pre-packed kits counted separately, or Shopify Bundles app deducting singles. |
-| 1.7 | Remove storefront password; test checkout incognito | ⏳ | Removed and verified 27 Nov, then **put back on** at your request when the site was taken offline. Turn off at launch (Online Store → Preferences). |
+| 1.7 | Remove storefront password; test checkout incognito | ✅ | Live 26 Nov: maintenance off (276fc77) and Shopify Private mode off. Checkout from a fresh signed-out browser reaches Shopify checkout with COD offered. |
 | 1.8 | Connect payment gateway (Razorpay / PayU) | 👤 | Chosen: Razorpay. Shopify → Settings → Payments → Add payment method → Search by provider → "Cards, UPI, NB, Wallets by Razorpay" → **Install** (you approve the app, then sign in / complete Razorpay KYC and get sexual-wellness category approval). Fees: Shopify 2% third-party fee + Razorpay processing fees. Note: the "Razorpay Secure" App Store listing is Razorpay's Malaysia app, not this one. |
 | 1.9 | COD on, or remove COD claim from site | ✅ | Cash on Delivery activated 27 Nov (Shopify manual method) with checkout text: pay in cash on arrival, plain packaging; instructions: we may call/WhatsApp to confirm, keep exact amount ready, invoice emailed. Site COD claim stays. |
 | 1.10 | Test order: payment, order, refund | 👤 | You place and refund it (payment). Claude verifies the order in Shopify. |
@@ -125,3 +125,5 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 27 Nov 2026 — automatic invoices: A4 pastel-pink PDF with blue logo, emailed on orders/paid (prepaid) or orders/create (COD), once per order; tested end to end locally (6 webhook cases) and live routes verified. Needs SMTP credentials to send.
 
 - 27 Nov 2026 — COD activated in Shopify. Razorpay's Indian provider located ("Cards, UPI, NB, Wallets by Razorpay"); install + KYC left to you.
+
+- 26 Nov 2026 — **baesafe.in is live.** Maintenance switch off, Shopify password off. All pages 200, 7/7 E2E on production, checkout shows COD. Hostinger agent-readiness scan: **100/100 (A)**; Markdown via CDN confirmed working. Still open before scaling up: stock tracking (P0), Razorpay onboarding (in progress), SMTP for invoices, GST/HSN, legal review.
