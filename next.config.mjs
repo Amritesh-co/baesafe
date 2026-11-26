@@ -15,7 +15,24 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [
+      { source: '/:path*', headers: SECURITY_HEADERS },
+      {
+        // RFC 8288: point agents at the site summary and the Markdown version.
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value:
+              '</llms.txt>; rel="describedby"; type="text/markdown", ' +
+              '</>; rel="alternate"; type="text/markdown", ' +
+              '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json", ' +
+              '</sitemap.xml>; rel="sitemap"; type="application/xml"',
+          },
+          { key: 'Vary', value: 'Accept' },
+        ],
+      },
+    ];
   },
 };
 

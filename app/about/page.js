@@ -6,6 +6,7 @@ import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import Button from '@/components/ui/Button';
 
 export const metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Baesafe',
   description:
     'An Indian condom brand built for couples. Confidence is for everyone, protection is shared, and carrying a condom is just normal.',

@@ -15,6 +15,7 @@ import PdpBackdrop from '@/components/product/PdpBackdrop';
 import { FeatureTiles, PackClaimsRibbon, PillarsSection } from '@/components/product/ThemedPdp';
 import { getPdpTheme } from '@/lib/pdpThemes';
 import { jsonLd } from '@/lib/format';
+import { amazonUrls } from '@/lib/schema';
 
 // Local handles plus anything added in Shopify. Products added after the
 // build still render on first visit (dynamicParams defaults to true);
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${item.name} — ${item.subtitle || 'Baesafe'}`,
+    alternates: { canonical: `/shop/${item.handle}` },
     description,
     openGraph: {
       images: [{ url: absoluteUrl(item.images.hero) }],
@@ -94,6 +96,7 @@ function buildJsonLd(item) {
     image: (item.images.gallery || [item.images.hero]).map(absoluteUrl),
     brand,
     offers,
+    ...(amazonUrls(item).length ? { sameAs: amazonUrls(item) } : {}),
   };
 
   const breadcrumb = {

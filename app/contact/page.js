@@ -3,6 +3,7 @@ import { company } from '@/data/products';
 import Reveal, { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 
 export const metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact',
   description: 'Get in touch with Baesafe — phone, email and address.',
 };

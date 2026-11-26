@@ -409,6 +409,13 @@ export const company = {
   manufacturer: 'Tarun Biotech Pvt Ltd, Maharashtra',
   countryOfOrigin: 'India',
   instagram: '@baesafe_',
+  /**
+   * Official profiles, for structured data (schema.org sameAs) so search
+   * engines and agents can confirm these all belong to Baesafe. Add any
+   * other official profile URL here (Amazon brand store, Facebook,
+   * YouTube, LinkedIn…).
+   */
+  sameAs: ['https://www.instagram.com/baesafe_/'],
   // BLOCKED — required on every PDP under the Medical Devices Rules 2017.
   cdscoLicence: null,
   gstin: null,

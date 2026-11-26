@@ -4,6 +4,7 @@ import Reveal from '@/components/ui/Reveal';
 import { getBlogPosts } from '@/lib/shopify/content';
 
 export const metadata = {
+  alternates: { canonical: '/blogs' },
   title: 'Blogs',
   description: 'Stories, guides and honest talk from Baesafe.',
 };

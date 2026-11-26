@@ -21,6 +21,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: category.label,
+    alternates: { canonical: `/category/${category.slug}` },
     description: category.blurb,
   };
 }

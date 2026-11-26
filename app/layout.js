@@ -4,6 +4,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AgeGate from '@/components/layout/AgeGate';
 import { company } from '@/data/products';
+import WebMcpTools from '@/components/layout/WebMcpTools';
 import RouteTheme from '@/components/layout/RouteTheme';
 import MotionProvider from '@/components/layout/MotionProvider';
 import { jsonLd } from '@/lib/format';
@@ -62,6 +63,8 @@ function OrganizationSchema() {
         name: company.legalName,
         alternateName: 'Baesafe',
         url: 'https://baesafe.in',
+        logo: 'https://baesafe.in/logos/logo-blue.webp',
+        sameAs: company.sameAs,
         email: company.email,
         telephone: company.phones[0],
         address: {
@@ -104,6 +107,7 @@ export default function RootLayout({ children }) {
       <body>
         <RouteTheme />
         <OrganizationSchema />
+        <WebMcpTools />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-cobalt focus:px-4 focus:py-2 focus:text-cream"

@@ -5,6 +5,7 @@ import Button from '@/components/ui/Button';
 import { Package, EyeOff, FileText } from 'lucide-react';
 
 export const metadata = {
+  alternates: { canonical: '/discreet-shipping' },
   title: 'Discreet Delivery',
   description:
     'Plain packaging, no brand name on the shipping label and a discreet card-statement descriptor. Your business stays your business.',

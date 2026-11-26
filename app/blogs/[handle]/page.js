@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Reveal from '@/components/ui/Reveal';
 import { getBlogPost } from '@/lib/shopify/content';
+import { articleSchema } from '@/lib/schema';
+import { jsonLd } from '@/lib/format';
 
 const dateFormat = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric',
@@ -19,6 +21,7 @@ export async function generateMetadata({ params }) {
   const description = post.seoDescription || post.excerpt || undefined;
   return {
     title: post.seoTitle || post.title,
+    alternates: { canonical: `/blogs/${post.handle}` },
     description,
     openGraph: {
       title: post.seoTitle || post.title,
@@ -41,6 +44,10 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <article className="container-page py-12 md:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema(post)) }}
+      />
       <Reveal className="mx-auto max-w-3xl">
         <Link
           href="/blogs"

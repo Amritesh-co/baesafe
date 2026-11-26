@@ -40,8 +40,26 @@ const PAGE = `<!doctype html>
 </body>
 </html>`;
 
-export function proxy() {
-  if (!SITE_OFFLINE) return NextResponse.next();
+/** Pages with a Markdown version (see lib/agentDocs.js markdownFor). */
+const MARKDOWN_PATHS = /^\/(shop(\/[a-z0-9-]+)?|faqs|legal\/[a-z0-9-]+)?\/?$/;
+
+export function proxy(request) {
+  if (!SITE_OFFLINE) {
+    // Agents asking for Markdown get it at the same URL; browsers (which
+    // never list text/markdown) get HTML as usual.
+    const accept = request.headers.get('accept') ?? '';
+    const { pathname } = request.nextUrl;
+    if (accept.includes('text/markdown') && MARKDOWN_PATHS.test(pathname)) {
+      // The handler sees the original URL, so the page path travels in a
+      // request header.
+      const headers = new Headers(request.headers);
+      headers.set('x-markdown-path', pathname);
+      return NextResponse.rewrite(new URL('/api/markdown', request.url), {
+        request: { headers },
+      });
+    }
+    return NextResponse.next();
+  }
   return new NextResponse(PAGE, {
     status: 503,
     headers: {

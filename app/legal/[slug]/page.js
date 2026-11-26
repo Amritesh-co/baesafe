@@ -12,6 +12,7 @@ export async function generateMetadata({ params }) {
   if (!page) return {};
   return {
     title: page.title,
+    alternates: { canonical: `/legal/${page.slug}` },
     description: page.description,
   };
 }

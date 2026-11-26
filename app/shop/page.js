@@ -3,8 +3,10 @@ import ProductCard from '@/components/product/ProductCard';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import Link from 'next/link';
 import { jsonLd } from '@/lib/format';
+import { productListSchema } from '@/lib/schema';
 
 export const metadata = {
+  alternates: { canonical: '/shop' },
   title: 'Shop',
   description:
     'Browse the full Baesafe range — ultrathin delay, flavoured and textured condoms, plus the Honeymoon Kit and 3+3 Combo.',
@@ -44,6 +46,12 @@ export default async function ShopPage() {
   return (
     <>
       <BreadcrumbSchema />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(productListSchema([...products, ...bundles], 'Shop all Baesafe')),
+        }}
+      />
       <section className="container-page py-8 md:py-12 lg:py-16">
         <div className="max-w-3xl">
           <h1 className="text-3xl md:text-4xl lg:text-5xl text-[var(--text)]">
