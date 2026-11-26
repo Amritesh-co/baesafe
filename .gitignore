@@ -12,3 +12,6 @@ npm-debug.log*
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Local content backups (copy to the shared drive; may hold customer-facing drafts)
+/backups/

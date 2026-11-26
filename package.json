@@ -13,7 +13,8 @@
     "lint": "next lint",
     "check:checkout": "node --env-file-if-exists=.env.local scripts/check-checkout.mjs",
     "test:e2e": "playwright test",
-    "test": "node --test tests/unit/*.test.mjs"
+    "test": "node --test tests/unit/*.test.mjs",
+    "backup:content": "node --env-file-if-exists=.env.local scripts/backup-content.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
