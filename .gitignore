@@ -15,3 +15,6 @@ npm-debug.log*
 
 # Local content backups (copy to the shared drive; may hold customer-facing drafts)
 /backups/
+
+# Invoice previews
+/invoice-preview*.pdf
