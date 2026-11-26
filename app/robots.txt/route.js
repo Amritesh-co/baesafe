@@ -20,10 +20,20 @@ Allow: /api/mcp
 Sitemap: ${SITE}/sitemap.xml
 `;
 
-export const dynamic = 'force-static';
+const PREVIEW_BODY = `# Preview copy of https://baesafe.in — not for indexing.
+User-agent: *
+Disallow: /
+`;
 
-export function GET() {
-  return new Response(BODY, {
+/** robots.txt depends on the host: the preview URL blocks all crawling. */
+export function GET(request) {
+  const host = (request.headers.get('x-forwarded-host') || request.headers.get('host') || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, '');
+  const isPublic = host === 'baesafe.in' || host === 'www.baesafe.in';
+  return new Response(isPublic ? BODY : PREVIEW_BODY, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }

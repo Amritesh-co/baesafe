@@ -13,8 +13,15 @@ import { NextResponse } from 'next/server';
  *
  * /api/* stays reachable so Shopify webhooks and the health check keep
  * working while the storefront is closed.
+ *
+ * Only the public domain is closed. The Hostinger preview URL keeps the
+ * full site for testing (payments, checkout) and is marked noindex so
+ * search engines never list it.
  */
 const SITE_OFFLINE = true;
+
+/** The public domain the maintenance switch closes. */
+const PUBLIC_HOSTS = new Set(['baesafe.in', 'www.baesafe.in']);
 
 const PAGE = `<!doctype html>
 <html lang="en">
@@ -43,8 +50,19 @@ const PAGE = `<!doctype html>
 /** Pages with a Markdown version (see lib/agentDocs.js markdownFor). */
 const MARKDOWN_PATHS = /^\/(shop(\/[a-z0-9-]+)?|faqs|legal\/[a-z0-9-]+)?\/?$/;
 
+function hostOf(request) {
+  return (request.headers.get('x-forwarded-host') || request.headers.get('host') || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, '');
+}
+
 export function proxy(request) {
-  if (!SITE_OFFLINE) {
+  const host = hostOf(request);
+  const isPublic = PUBLIC_HOSTS.has(host);
+
+  if (!SITE_OFFLINE || !isPublic) {
     // Agents asking for Markdown get it at the same URL; browsers (which
     // never list text/markdown) get HTML as usual.
     const accept = request.headers.get('accept') ?? '';
@@ -58,7 +76,10 @@ export function proxy(request) {
         request: { headers },
       });
     }
-    return NextResponse.next();
+    const res = NextResponse.next();
+    // Preview / non-production hosts: never indexed.
+    if (!isPublic) res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return res;
   }
   return new NextResponse(PAGE, {
     status: 503,
