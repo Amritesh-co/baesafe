@@ -1,23 +1,33 @@
 import { products, bundles } from '@/data/products';
 import { categories } from '@/data/categories';
 import { LEGAL_PAGES } from '@/lib/legal';
-import { getLiveHandles } from '@/lib/shopify/catalogue';
+import { getCatalogue } from '@/lib/shopify/catalogue';
 import { getBlogPosts } from '@/lib/shopify/content';
 
 const SITE = 'https://baesafe.in';
 
 /**
- * /sitemap.xml — every public page: home, shop, products (live from
- * Shopify, including Shopify-only ones), categories, blog posts and the
- * info / legal pages. Cached and refreshed with the catalogue (5 min),
- * so new Shopify products appear without a deploy.
+ * When this server build started: the last-modified date for pages whose
+ * content lives in the code (changes only ship with a deploy).
+ */
+const DEPLOYED_AT = new Date();
+
+const latest = (dates) =>
+  dates.filter(Boolean).map((d) => new Date(d)).filter((d) => !isNaN(d)).sort((a, b) => b - a)[0];
+
+/**
+ * /sitemap.xml — every public page with a <lastmod>: products use their
+ * Shopify updatedAt, blog posts their publish date, listing pages the
+ * newest product change, and code-only pages the deploy time. Cached and
+ * refreshed with the catalogue (5 min), so changes appear without a deploy.
  */
 export default async function sitemap() {
-  let handles;
+  let items;
   try {
-    handles = await getLiveHandles();
+    const cat = await getCatalogue();
+    items = [...cat.products, ...cat.bundles];
   } catch {
-    handles = [...products, ...bundles].map((i) => i.handle);
+    items = [...products, ...bundles];
   }
 
   let posts = [];
@@ -27,24 +37,23 @@ export default async function sitemap() {
     posts = [];
   }
 
-  const page = (path, priority, changeFrequency = 'weekly') => ({
+  const catalogueChanged = latest(items.map((i) => i.updatedAt)) ?? DEPLOYED_AT;
+  const page = (path, priority, changeFrequency, lastModified) => ({
     url: `${SITE}${path}`,
+    lastModified: lastModified ?? DEPLOYED_AT,
     changeFrequency,
     priority,
   });
 
   return [
-    page('/', 1, 'daily'),
-    page('/shop', 0.9, 'daily'),
-    ...handles.map((h) => page(`/shop/${h}`, 0.8)),
-    ...categories.map((c) => page(`/category/${c.slug}`, 0.7)),
-    page('/blogs', 0.6),
+    page('/', 1, 'daily', latest([catalogueChanged, DEPLOYED_AT])),
+    page('/shop', 0.9, 'daily', catalogueChanged),
+    ...items.map((i) => page(`/shop/${i.handle}`, 0.8, 'weekly', i.updatedAt ? new Date(i.updatedAt) : DEPLOYED_AT)),
+    ...categories.map((c) => page(`/category/${c.slug}`, 0.7, 'weekly', catalogueChanged)),
+    page('/blogs', 0.6, 'weekly', latest(posts.map((p) => p.publishedAt)) ?? DEPLOYED_AT),
     ...posts
       .filter((p) => p?.handle)
-      .map((p) => ({
-        ...page(`/blogs/${p.handle}`, 0.5, 'monthly'),
-        ...(p.publishedAt ? { lastModified: new Date(p.publishedAt) } : {}),
-      })),
+      .map((p) => page(`/blogs/${p.handle}`, 0.5, 'monthly', p.publishedAt ? new Date(p.publishedAt) : undefined)),
     page('/about', 0.5, 'monthly'),
     page('/faqs', 0.5, 'monthly'),
     page('/discreet-shipping', 0.5, 'monthly'),
