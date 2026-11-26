@@ -15,24 +15,24 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 1.4 | Zero-stock variant shows unavailable on site | ⏳ | After 1.1. Site side is built (Sold out badge/button, commit 790b3e0). |
 | 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 and 1.8 (needs a payment method to complete checkout). |
 | 1.6 | Combo stock (BS-COMBOBOX, BS-COMBO-33) | 👤 | Decide: pre-packed kits counted separately, or Shopify Bundles app deducting singles. |
-| 1.7 | Remove storefront password; test checkout incognito | 🔧 | Needs a paid Shopify plan to remove. |
+| 1.7 | Remove storefront password; test checkout incognito | ✅ | Private mode turned off 27 Nov. Checkout verified in a fresh signed-out browser: lands on /checkouts, no password page. |
 | 1.8 | Connect payment gateway (Razorpay / PayU) | 👤 | Signup, KYC, keys. Claude can guide in Chrome. |
 | 1.9 | COD on, or remove COD claim from site | 👤 | Decide. If no COD, Claude removes the claim (components/home/TrustStrip.jsx). |
 | 1.10 | Test order: payment, order, refund | 👤 | You place and refund it (payment). Claude verifies the order in Shopify. |
-| 1.11 | Tax-inclusive pricing; GST/HSN | 🔧 / 👤 | Claude switches "prices include tax". GSTIN and HSN codes from you. |
-| 1.12 | Checkout total = displayed MRP | ⏳ | After 1.7, 1.11. |
+| 1.11 | Tax-inclusive pricing; GST/HSN | 🟡 👤 | "Include sales tax in product price" confirmed ON. Still needed from you: GSTIN and HSN codes. |
+| 1.12 | Checkout total = displayed MRP | ⏳ | Needs a payment method (1.8) to reach the final total; tax-inclusive is on, so no GST should be added on top. |
 
 ## 2. Domain, deployment, infrastructure
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| 2.1 | baesafe.in DNS on Hostinger | ⏳ | Nameservers switched; waiting for Hostinger to create the zone. |
-| 2.2 | Propagation and SSL | ⏳ | After 2.1. |
-| 2.3 | Move 4 webhooks to https://baesafe.in/api/shopify/revalidate | ⏳ | After 2.2. |
-| 2.4 | Verify webhooks on production | ⏳ | After 2.3. |
-| 2.5 | Does HCDN cache HTML/RSC? | ⏳ | Check headers on baesafe.in after 2.2. |
-| 2.6 | CDN: cache static/images, bypass HTML/RSC if needed | ⏳ | After 2.5. |
-| 2.7 | Verify invalidation after product/stock update | ⏳ | After 2.4. |
+| 2.1 | baesafe.in DNS on Hostinger | ✅ | Hostinger zone live (A + www CNAME to its CDN). |
+| 2.2 | Propagation and SSL | ✅ | https://baesafe.in and www → 200; http → 301 https. Let's Encrypt cert, auto-renews (expires 23 Feb 2027). |
+| 2.3 | Move 4 webhooks to https://baesafe.in/api/shopify/revalidate | ✅ | All 4 webhooks moved to https://baesafe.in/api/shopify/revalidate. |
+| 2.4 | Verify webhooks on production | ✅ | Signed products/update and inventory_levels/update → 200; bad signature → 401. |
+| 2.5 | Does HCDN cache HTML/RSC? | ✅ | Yes: HCDN caches HTML (x-hcdn-cache-status HIT), honouring s-maxage=300. |
+| 2.6 | CDN: cache static/images, bypass HTML/RSC if needed | 🟡 👤 | Static assets/images cached. HTML can lag a Shopify edit by up to 5 min at the CDN (origin refreshes instantly; checkout always uses live price/stock). For instant purge: create a Hostinger API token, add it to the site env, and Claude wires the webhook to call the CDN purge. |
+| 2.7 | Verify invalidation after product/stock update | ✅ | Origin invalidation verified; CDN within 5 min (see 2.6). |
 | 2.8 | Protect GitHub main; require CI | ✅ | CI check `build` required; no force-push/deletion; admins can still push. |
 | 2.9 | Hostinger deploy and restart behaviour | 🔧 | |
 
@@ -50,7 +50,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 3.8 | Fuzz / edge-case test suite | ✅ | `npm test`, in CI. |
 | 3.9 | External error tracking (Sentry) | 👤 | Needs a Sentry account and DSN. Hook point ready (instrumentation.js onRequestError). |
 | 3.10 | Scheduled checkout script | 👤 | Workflow added (every 6 h). Add repo secrets SHOPIFY_STORE_DOMAIN, SHOPIFY_API_VERSION, SHOPIFY_STOREFRONT_PRIVATE_TOKEN. |
-| 3.11 | Verify client IP header from Hostinger CDN | 🔧 | /api/health now lists header names; read it after deploy 01a2145e. |
+| 3.11 | Verify client IP header from Hostinger CDN | ✅ | Hostinger CDN sends x-real-ip (and x-forwarded-for); buyerIp() reads x-real-ip first. |
 | 3.12 | Full script CSP with nonces | 🔧 | Decide after review (nonces make every page dynamic, which removes ISR caching). |
 | 3.13 | Blog dates in Asia/Kolkata | ✅ | dbca2f6 |
 
@@ -114,3 +114,5 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 26 Nov 2026 — tracker created. Already done before it: Next.js security upgrade, Add to Cart guard, audit fixes (790b3e0), audit reports (d25cd77), inventory webhook, GoDaddy renewal + nameservers.
 
 - 26 Nov 2026 (session 2) — dbca2f6 deployed (build 01a2145e started): cart drawer, ?pack=, tests, scheduled check. Branch protection on. Store renamed Baesafe. **Next:** 1.11 tick "Include sales tax in product price" (Settings → Taxes, currently unverified), 1.7 password page, 3.11 IP header, 3.12 CSP decision, 4.5/4.6 tests, SOP drafts (docs/OPERATIONS.md), 7.2 backup script, then 2.x once Hostinger creates the baesafe.in zone.
+
+- 27 Nov 2026 — reviewed dbca2f6: fixed dead-cart lockout (Shopify returns "cart does not exist" with a new empty cart; Add to Cart failed until the cookie expired), badge reset, drawer focus trap/return, schedule URL (fbe22b0, deployed). baesafe.in live with SSL; webhooks moved and verified; HCDN behaviour recorded; tax-inclusive confirmed on; storefront password removed; 7/7 e2e pass against https://baesafe.in.
