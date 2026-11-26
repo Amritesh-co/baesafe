@@ -35,6 +35,16 @@ Where things live:
 
 ---
 
+## Invoices (automatic)
+
+- **When:** prepaid orders get an invoice email when Shopify marks them paid (`orders/paid`); Cash on Delivery orders get one as soon as the order is created (`orders/create`), marked "payment due on delivery". One email per order, never repeated.
+- **What:** A4 PDF on pastel pink with the blue logo: invoice number `BS/<financial year>/<order number>`, date, order, seller details, bill-to / ship-to, every item with SKU, quantity, unit price, discount and amount, subtotal, discount, shipping, tax, total and payment status. Figures are Shopify's own.
+- **Copies:** every PDF and a send log are kept on the server in `~/baesafe-invoices/` (`pdf/`, `sent/`, `pending/`). Set `INVOICE_BCC` to also get each email.
+- **Setup (once):** create a mailbox (e.g. orders@baesafe.in in Hostinger → Emails), then in Hostinger → baesafe.in → Node.js → Environment variables add `SMTP_HOST` (smtp.hostinger.com), `SMTP_PORT` (465), `SMTP_USER`, `SMTP_PASS`, `INVOICE_FROM` ("Baesafe <orders@baesafe.in>"), optionally `INVOICE_BCC`, and redeploy. Until then invoices are generated and saved, and the emails are queued; they go out with the next order after SMTP works.
+- **Check it worked:** hPanel logs, search `[invoice]`: `SENT`, `SKIPPED` (already sent), `NOT_CONFIGURED`, `SEND_FAILED`, `NO_EMAIL`.
+- **Preview locally:** `npm run invoice:preview` (add `--cod` for the COD version).
+- **GST** ⚖️: the title reads "INVOICE"; it becomes "TAX INVOICE" once `company.gstin` is filled in (data/products.js). Ask your CA whether condoms are nil-rated (then a "bill of supply" applies and Shopify's 18% tax setting must change) and which HSN codes to print.
+
 ## Order to delivery
 
 ### Fulfilling an order (manual, until a shipping app is connected)

@@ -83,6 +83,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 5.10 | Returned / damaged product checks | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.11 | Prevent duplicate shipments | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.12 | POD / OTP delivery | 👤 | Courier setting. |
+| 5.14 | Automatic invoice email (paid / COD) | 🟡 👤 | Built and live (9c8b6ed); webhooks Order payment + Order creation registered. **You:** create a mailbox and set SMTP_* env vars in Hostinger (OPERATIONS.md → Invoices); confirm GST treatment/HSN with your CA. |
 | 5.13 | Batch/lot numbers on fulfilled orders | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 
 ## 6. Security, privacy, administration
@@ -120,3 +121,5 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 26 Nov 2026 (session 3) — site taken offline (proxy 503) and Shopify password back on, at your request. Agent-readiness (robots Content-Signal, canonicals, schema, llms.txt, Markdown, Link header, WebMCP, MCP server + card) built and deployed behind the maintenance page. docs/OPERATIONS.md written (SOPs, data, support, monitoring, backups, DR). Content backup script. Outage test found and fixed a 500-on-webhook gap (last good catalogue). CSP decision recorded.
 
 - 27 Nov 2026 — audit v3 written (docs/ECOMMERCE-FAILURE-AUDIT-v3.md): open P1 75 → 52 → 27; only code-owned P1 left is traffic spikes (move videos off the server). 5 new P2 findings listed there.
+
+- 27 Nov 2026 — automatic invoices: A4 pastel-pink PDF with blue logo, emailed on orders/paid (prepaid) or orders/create (COD), once per order; tested end to end locally (6 webhook cases) and live routes verified. Needs SMTP credentials to send.
