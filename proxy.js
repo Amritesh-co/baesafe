@@ -18,7 +18,7 @@ import { NextResponse } from 'next/server';
  * full site for testing (payments, checkout) and is marked noindex so
  * search engines never list it.
  */
-const SITE_OFFLINE = true;
+const SITE_OFFLINE = false;
 
 /** The public domain the maintenance switch closes. */
 const PUBLIC_HOSTS = new Set(['baesafe.in', 'www.baesafe.in']);
