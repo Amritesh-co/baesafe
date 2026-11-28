@@ -209,7 +209,7 @@ What happens during a Shopify outage (tested 26 Nov 2026 against a production bu
    - **No response** → hosting problem. hPanel → Websites → baesafe.in → check the Node.js app; restart it. Still down → redeploy (next step).
 2. Redeploy: hPanel → Git/Deployments → deploy branch `main`. Or push any commit to main.
 3. Bad deploy → in GitHub, revert the last commit on main (Hostinger redeploys).
-4. Need to close the store temporarily: set `SITE_OFFLINE = true` in `proxy.js`, push. Pages show "back soon" with HTTP 503 (search rankings are kept).
+4. Need to close the store temporarily: set `SITE_OFFLINE = true` in `lib/siteStatus.js`, push. Pages show "back soon" with HTTP 503 (search rankings are kept), and the agent endpoints (/api/mcp, /api/markdown) answer 503 too.
 
 ### Lost secrets / token leaked
 1. Shopify admin → Settings → Apps → the headless storefront → regenerate the **Storefront private token**.

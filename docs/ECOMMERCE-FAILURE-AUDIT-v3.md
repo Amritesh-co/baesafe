@@ -1047,3 +1047,12 @@ _Change column: what moved in v2 or v3._
 | One order not duplicate shipments | 🟠 Settings/process gap | P2 |  | Shopify tracks fulfilled quantity per line, which prevents double fulfilment in admin. The remaining work is the not-yet-built shipping process (pre-launch). | Fulfil only through one shipping app synced to Shopify (e.g. Shiprocket). |
 | Every completed transaction recoverable | ✅ Shopify | P2 |  | Orders and payments are stored durably by Shopify and the gateway, and our server holds no transaction state. Catalogue backup is a separate item, so only settlement reconciliation remains. | A weekly order export plus gateway settlement reconciliation. |
 
+
+## Addendum — 28 Nov 2026 fixes
+
+| Finding | Was | Fix |
+|---|---|---|
+| API reachable while the store is offline | P2 | The switch moved to `lib/siteStatus.js`. When `SITE_OFFLINE` is true, /api/mcp and /api/markdown answer 503 on baesafe.in; webhooks and /api/health stay up. |
+| No last-good catalogue right after a deploy | P2 | `.next/cache/baesafe-last-catalogue.json` is now written during the build (temp file + rename), so a fresh deploy has an outage fallback straight away. |
+| MCP endpoint has no rate limit | P2 | 60 calls a minute per IP (CDN `x-real-ip`), then 429 with Retry-After; logged as `[mcp] RATE_LIMITED`. Unit-tested and checked locally (60 × 200, then 429). |
+| Traffic spikes / bandwidth (videos from origin) | P1 | Videos had no Cache-Control, so the CDN fetched every view from the server (x-hcdn-cache-status MISS on repeats). /videos/* now sends `public, max-age=604800, immutable`, so the CDN edge can serve them. To replace a video, upload it under a new file name. Moving them to Shopify Files stays optional. |

@@ -1,4 +1,6 @@
 import { company } from '@/data/products';
+import { isClosedFor, closedResponse } from '@/lib/siteStatus';
+import { clientIp, createRateLimiter } from '@/lib/rateLimit';
 import { SERVER_INFO, PROTOCOL_VERSIONS, TOOLS, callTool, toolError } from '@/lib/mcp';
 
 /**
@@ -7,11 +9,23 @@ import { SERVER_INFO, PROTOCOL_VERSIONS, TOOLS, callTool, toolError } from '@/li
  */
 const MAX_BODY = 64 * 1024;
 
+// Per IP: 60 calls a minute is plenty for an agent browsing the catalogue.
+const allow = createRateLimiter({ limit: 60, windowMs: 60_000 });
+
 const rpc = (id, result) => Response.json({ jsonrpc: '2.0', id, result });
 const rpcError = (id, code, message, status = 200) =>
   Response.json({ jsonrpc: '2.0', id: id ?? null, error: { code, message } }, { status });
 
 export async function POST(request) {
+  if (isClosedFor(request)) return closedResponse('application/json');
+  const limit = allow(clientIp(request));
+  if (!limit.ok) {
+    console.warn('[mcp] RATE_LIMITED', clientIp(request));
+    return Response.json(
+      { jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Too many requests. Slow down.' } },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfter) } }
+    );
+  }
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) {
     return rpcError(null, -32600, 'Request too large', 413);
   }

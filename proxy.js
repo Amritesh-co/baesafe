@@ -1,27 +1,13 @@
 import { NextResponse } from 'next/server';
+import { SITE_OFFLINE, PUBLIC_HOSTS, hostOf } from '@/lib/siteStatus';
 
 /**
- * Maintenance switch.
- *
- * SITE_OFFLINE = true  → every page answers "We'll be back soon" with
- *                        HTTP 503 + Retry-After, so search engines treat it
- *                        as temporary and keep the site's ranking.
- * SITE_OFFLINE = false → the site is live.
- *
- * To bring the site back: set it to false, commit, push (Hostinger
- * redeploys main; or start a deploy in hPanel).
- *
- * /api/* stays reachable so Shopify webhooks and the health check keep
- * working while the storefront is closed.
- *
- * Only the public domain is closed. The Hostinger preview URL keeps the
- * full site for testing (payments, checkout) and is marked noindex so
- * search engines never list it.
+ * Maintenance switch: see lib/siteStatus.js (SITE_OFFLINE). When on, every
+ * baesafe.in page answers "We'll be back soon" with HTTP 503 + Retry-After,
+ * so search engines treat it as temporary. /api/* is not matched here so
+ * webhooks and the health check keep working; the public agent endpoints
+ * close themselves via isClosedFor().
  */
-const SITE_OFFLINE = false;
-
-/** The public domain the maintenance switch closes. */
-const PUBLIC_HOSTS = new Set(['baesafe.in', 'www.baesafe.in']);
 
 const PAGE = `<!doctype html>
 <html lang="en">
@@ -49,14 +35,6 @@ const PAGE = `<!doctype html>
 
 /** Pages with a Markdown version (see lib/agentDocs.js markdownFor). */
 const MARKDOWN_PATHS = /^\/(shop(\/[a-z0-9-]+)?|faqs|legal\/[a-z0-9-]+)?\/?$/;
-
-function hostOf(request) {
-  return (request.headers.get('x-forwarded-host') || request.headers.get('host') || '')
-    .split(',')[0]
-    .trim()
-    .toLowerCase()
-    .replace(/:\d+$/, '');
-}
 
 export function proxy(request) {
   const host = hostOf(request);

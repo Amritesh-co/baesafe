@@ -18,6 +18,13 @@ const nextConfig = {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },
       {
+        // 129 MB of home-page reels. Without a cache header the CDN fetches
+        // every view from the server; with it the CDN edge serves them.
+        // To replace a video, upload it under a new file name.
+        source: '/videos/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, immutable' }],
+      },
+      {
         // RFC 8288: point agents at the site summary and the Markdown version.
         source: '/',
         headers: [

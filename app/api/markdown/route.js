@@ -1,4 +1,5 @@
 import { markdownFor } from '@/lib/agentDocs';
+import { isClosedFor, closedResponse } from '@/lib/siteStatus';
 
 /**
  * Markdown versions of pages. proxy.js rewrites a page request here when
@@ -7,6 +8,7 @@ import { markdownFor } from '@/lib/agentDocs';
  * URL is), so browsers never receive Markdown.
  */
 export async function GET(request) {
+  if (isClosedFor(request)) return closedResponse('text/markdown; charset=utf-8');
   const path =
     request.headers.get('x-markdown-path') ||
     new URL(request.url).searchParams.get('path') ||

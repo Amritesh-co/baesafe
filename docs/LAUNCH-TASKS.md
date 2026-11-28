@@ -16,7 +16,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 and 1.8 (needs a payment method to complete checkout). |
 | 1.6 | Combo stock (BS-COMBOBOX, BS-COMBO-33) | 👤 | Decide: pre-packed kits counted separately, or Shopify Bundles app deducting singles. |
 | 1.7 | Remove storefront password; test checkout incognito | ✅ | Live 26 Nov: maintenance off (276fc77) and Shopify Private mode off. Checkout from a fresh signed-out browser reaches Shopify checkout with COD offered. |
-| 1.8 | Connect payment gateway (Razorpay / PayU) | 👤 | Chosen: Razorpay. Shopify → Settings → Payments → Add payment method → Search by provider → "Cards, UPI, NB, Wallets by Razorpay" → **Install** (you approve the app, then sign in / complete Razorpay KYC and get sexual-wellness category approval). Fees: Shopify 2% third-party fee + Razorpay processing fees. Note: the "Razorpay Secure" App Store listing is Razorpay's Malaysia app, not this one. |
+| 1.8 | Connect payment gateway (Razorpay / PayU) | 🟡 👤 | 28 Nov: "Cards, UPI, NB, Wallets by Razorpay" installed and Razorpay account connected to Shopify. **Not activated on purpose**: Razorpay account is in test mode until KYC is done. **You:** Razorpay Dashboard → Complete Onboarding (PAN, bank, business docs; sexual-wellness category approval). Then Claude clicks Activate in Shopify → Settings → Payments → Razorpay. Fees: Shopify 2% third-party fee + Razorpay processing fees. |
 | 1.9 | COD on, or remove COD claim from site | ✅ | Cash on Delivery activated 27 Nov (Shopify manual method) with checkout text: pay in cash on arrival, plain packaging; instructions: we may call/WhatsApp to confirm, keep exact amount ready, invoice emailed. Site COD claim stays. |
 | 1.10 | Test order: payment, order, refund | 👤 | You place and refund it (payment). Claude verifies the order in Shopify. |
 | 1.11 | Tax-inclusive pricing; GST/HSN | 🟡 👤 | "Include sales tax in product price" confirmed ON. Still needed from you: GSTIN and HSN codes. |
@@ -123,6 +123,9 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 27 Nov 2026 — audit v3 written (docs/ECOMMERCE-FAILURE-AUDIT-v3.md): open P1 75 → 52 → 27; only code-owned P1 left is traffic spikes (move videos off the server). 5 new P2 findings listed there.
 
 - 27 Nov 2026 — automatic invoices: A4 pastel-pink PDF with blue logo, emailed on orders/paid (prepaid) or orders/create (COD), once per order; tested end to end locally (6 webhook cases) and live routes verified. Needs SMTP credentials to send.
+
+- 28 Nov 2026 — Code: maintenance switch also closes /api/mcp and /api/markdown; last-good catalogue written at build; MCP rate limit (60/min/IP); videos get a 7-day cache header so the CDN serves them (audit v3 addendum).
+- 28 Nov 2026 — Razorpay installed and connected in Shopify; left inactive until Razorpay KYC completes (account in test mode).
 
 - 27 Nov 2026 — COD activated in Shopify. Razorpay's Indian provider located ("Cards, UPI, NB, Wallets by Razorpay"); install + KYC left to you.
 
