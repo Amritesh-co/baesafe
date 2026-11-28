@@ -71,8 +71,8 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| 5.1 | Shipping zones and rates | 👤 | Decide rates / free-shipping threshold; Claude can enter them. |
-| 5.2 | Shiprocket (or similar) | 👤 | Account and KYC. |
+| 5.1 | Shipping zones and rates | 🟡 👤 | 28 Nov: option renamed "मानक" → "Standard delivery" (India market). Still ₹379 flat. **You:** pick rates (suggested ₹49, free from ₹399). Align transit time with Shipping Policy (3–7 / 5–10 days). |
+| 5.2 | Shiprocket (or similar) | 👤 | **Chosen: Shiprocket** (28 Nov; NimbusPost as backup, Delhivery direct at 30+ orders/day). **You:** sign up + KYC, get written confirmation they ship condoms incl. COD and that labels can hide product name, then install the Shiprocket app in Shopify (connect channel). Claude then sets pickup address, package 100 g, label settings, auto-sync of tracking to Shopify. |
 | 5.3 | Manual shipping fallback process | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.4 | Order and shipping notification emails | ⏳ 👤 | After 5.6 (sender email). Shopify sends order and shipping emails; tracking email is sent when fulfilling with a tracking number (OPERATIONS.md). |
 | 5.5 | Rename store "My Store" → Baesafe | ✅ | Done in Shopify admin. |
@@ -124,6 +124,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 
 - 27 Nov 2026 — automatic invoices: A4 pastel-pink PDF with blue logo, emailed on orders/paid (prepaid) or orders/create (COD), once per order; tested end to end locally (6 webhook cases) and live routes verified. Needs SMTP credentials to send.
 
+- 28 Nov 2026 — Shipping partner: Shiprocket chosen. Shopify rate renamed to "Standard delivery"; amount pending your decision.
 - 28 Nov 2026 — Test run: stock 5/SKU, COD test order #1001 placed (TEST ORDER DO NOT SHIP, store email). Order created, stock committed. Found: default shipping rate ₹379 with Hindi name "मानक". Order left open; cancel + restock when done.
 - 28 Nov 2026 — Code: maintenance switch also closes /api/mcp and /api/markdown; last-good catalogue written at build; MCP rate limit (60/min/IP); videos get a 7-day cache header so the CDN serves them (audit v3 addendum).
 - 28 Nov 2026 — Razorpay installed and connected in Shopify; left inactive until Razorpay KYC completes (account in test mode).
