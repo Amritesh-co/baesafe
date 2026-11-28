@@ -9,7 +9,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| 1.1 | Track quantity on all 8 variants | 👤 | Needs the real stock count per SKU. Turning tracking on with 0 stock makes everything sold out. Send counts and Claude can set them in Shopify admin. |
+| 1.1 | Track quantity on all 8 variants | 🟡 👤 | 28 Nov: tracking ON for all 8 variants (location Raiput), "Sell when out of stock" OFF, **test quantity 5 each**. Replace with real counts from the Inventory sheet. COD test order #1001 took BS-UT-P03 to 4 available / 1 committed. |
 | 1.2 | Continue selling when out of stock → off, all variants | 👤 | Same step as 1.1 — needs the stock counts first. |
 | 1.3 | Enter and verify real inventory quantities | 👤 | As 1.1. |
 | 1.4 | Zero-stock variant shows unavailable on site | ⏳ | After 1.1. Site side is built (Sold out badge/button, commit 790b3e0). |
@@ -20,7 +20,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 1.9 | COD on, or remove COD claim from site | ✅ | Cash on Delivery activated 27 Nov (Shopify manual method) with checkout text: pay in cash on arrival, plain packaging; instructions: we may call/WhatsApp to confirm, keep exact amount ready, invoice emailed. Site COD claim stays. |
 | 1.10 | Test order: payment, order, refund | 👤 | You place and refund it (payment). Claude verifies the order in Shopify. |
 | 1.11 | Tax-inclusive pricing; GST/HSN | 🟡 👤 | "Include sales tax in product price" confirmed ON. Still needed from you: GSTIN and HSN codes. |
-| 1.12 | Checkout total = displayed MRP | ⏳ | Needs a payment method (1.8) to reach the final total; tax-inclusive is on, so no GST should be added on top. |
+| 1.12 | Checkout total = displayed MRP | ✅ | 28 Nov test order: Ultrathin 3-pack ₹135 at checkout "including ₹20.60 in taxes", no GST added on top. **But shipping is ₹379** (Shopify default rate, named "मानक"), see shipping rates (yours). |
 
 ## 2. Domain, deployment, infrastructure
 
@@ -124,6 +124,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 
 - 27 Nov 2026 — automatic invoices: A4 pastel-pink PDF with blue logo, emailed on orders/paid (prepaid) or orders/create (COD), once per order; tested end to end locally (6 webhook cases) and live routes verified. Needs SMTP credentials to send.
 
+- 28 Nov 2026 — Test run: stock 5/SKU, COD test order #1001 placed (TEST ORDER DO NOT SHIP, store email). Order created, stock committed. Found: default shipping rate ₹379 with Hindi name "मानक". Order left open; cancel + restock when done.
 - 28 Nov 2026 — Code: maintenance switch also closes /api/mcp and /api/markdown; last-good catalogue written at build; MCP rate limit (60/min/IP); videos get a 7-day cache header so the CDN serves them (audit v3 addendum).
 - 28 Nov 2026 — Razorpay installed and connected in Shopify; left inactive until Razorpay KYC completes (account in test mode).
 
