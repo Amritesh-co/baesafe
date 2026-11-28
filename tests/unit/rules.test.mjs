@@ -108,3 +108,10 @@ test('availability: sold out only when Shopify says so', () => {
     assert.doesNotThrow(() => { isSoldOut(v); isVariantSoldOut(v); firstAvailableVariant(v); });
   }
 });
+
+test('shippingHint matches the Shopify rate (₹49, free from ₹399)', async () => {
+  const { shippingHint } = await import('../../lib/cartRules.js');
+  assert.match(shippingHint(135), /Add ₹264 more for free delivery/);
+  assert.equal(shippingHint(399), 'Free delivery on this order.');
+  assert.equal(shippingHint(420), 'Free delivery on this order.');
+});

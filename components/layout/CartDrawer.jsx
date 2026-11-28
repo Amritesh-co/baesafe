@@ -9,6 +9,7 @@ import { AlertCircle, Loader2, Minus, Plus, Trash2, X } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { price } from '@/lib/format';
 import { useCartDrawer, useCheckout } from '@/lib/useCart';
+import { shippingHint } from '@/lib/cartRules';
 
 const MAX_QUANTITY = 10;
 
@@ -203,7 +204,7 @@ export default function CartDrawer({ open, onClose }) {
                   <span className="font-display text-xl text-[var(--text)]">{price(cart.total)}</span>
                 </div>
                 <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  MRP inclusive of all taxes. Shipping calculated at checkout. Discreet packaging.
+                  {shippingHint(cart.total)} MRP inclusive of all taxes. Discreet packaging.
                 </p>
                 <Button
                   type="button"
