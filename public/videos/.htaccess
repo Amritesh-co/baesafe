@@ -1,0 +1,6 @@
+# Hostinger's web server (not Next.js) serves /public files directly, so
+# next.config.mjs headers never reach these videos. Let the CDN cache them.
+# To replace a video, upload it under a new file name.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=604800, immutable"
+</IfModule>
