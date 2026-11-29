@@ -3,7 +3,7 @@
 Source: the pending-task list built from [ECOMMERCE-FAILURE-AUDIT-v2.md](ECOMMERCE-FAILURE-AUDIT-v2.md) (26 Nov 2026).
 Every point and sub-point is listed. **To resume in a new session: "continue docs/LAUNCH-TASKS.md".**
 
-Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, identity, legal, business decision or a value only you know) · ⏳ waiting on something else · ➖ decided not to do (reason given)
+Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, identity, legal, business decision or a value only you know) · ⏳ waiting on something else · ⏸ parked by you · 🟡 partly done · ➖ decided not to do / not possible (reason given)
 
 ## 1. Critical — before launch
 
@@ -13,14 +13,15 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 1.2 | Continue selling when out of stock → off, all variants | 👤 | Same step as 1.1 — needs the stock counts first. |
 | 1.3 | Enter and verify real inventory quantities | 👤 | As 1.1. |
 | 1.4 | Zero-stock variant shows unavailable on site | ⏳ | After 1.1. Site side is built (Sold out badge/button, commit 790b3e0). |
-| 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 and 1.8 (needs a payment method to complete checkout). |
+| 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 (real stock). Payment side ready since Razorpay went live (1.8). |
 | 1.6 | Combo stock (BS-COMBOBOX, BS-COMBO-33) | 👤 | Decide: pre-packed kits counted separately, or Shopify Bundles app deducting singles. |
 | 1.7 | Remove storefront password; test checkout incognito | ✅ | Live 26 Nov: maintenance off (276fc77) and Shopify Private mode off. Checkout from a fresh signed-out browser reaches Shopify checkout with COD offered. |
 | 1.8 | Connect payment gateway (Razorpay / PayU) | ✅ | Razorpay KYC approved (account activated 29 Nov 2026, live mode). 30 Nov: "Cards, UPI, NB, Wallets by Razorpay" **activated** in Shopify → Settings → Payments (test mode off), alongside COD. Fees: Shopify 2% third-party fee + Razorpay processing fees. Next: 1.10 live test order + refund. |
 | 1.9 | COD on, or remove COD claim from site | ✅ | Cash on Delivery activated 27 Nov (Shopify manual method) with checkout text: pay in cash on arrival, plain packaging; instructions: we may call/WhatsApp to confirm, keep exact amount ready, invoice emailed. Site COD claim stays. |
-| 1.10 | Test order: payment, order, refund | 👤 | You place and refund it (payment). Claude verifies the order in Shopify. |
+| 1.10 | Test order: payment, order, refund | 👤 **next** | Razorpay is live (30 Nov). **You:** buy one small pack on baesafe.in, pay by UPI (real money), tell Claude; Claude checks Shopify shows Paid, Razorpay shows the payment, stock went down. Then you refund it in Shopify → Order → Refund; Claude checks the refund reached Razorpay. |
 | 1.11 | Tax-inclusive pricing; GST/HSN | 🟡 👤 | "Include sales tax in product price" confirmed ON. Still needed from you: GSTIN and HSN codes. |
-| 1.12 | Checkout total = displayed MRP | ✅ | 28 Nov test order: Ultrathin 3-pack ₹135 at checkout "including ₹20.60 in taxes", no GST added on top. **But shipping is ₹379** (Shopify default rate, named "मानक"), see shipping rates (yours). |
+| 1.12 | Checkout total = displayed MRP | ✅ | 28 Nov test order: Ultrathin 3-pack ₹135 at checkout "including ₹20.60 in taxes", no GST added on top. Shipping fixed the same day (see 5.1: ₹49, free from ₹399). |
+| 1.13 | Cancel test order #1001 and restock | 🔧 | COD test order (TEST ORDER DO NOT SHIP) still open, holding 1 × BS-UT-P03. Claude cancels + restocks on your OK (kept so far to test the Shiprocket import). |
 
 ## 2. Domain, deployment, infrastructure
 
@@ -64,7 +65,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 4.4 | Monitor server errors and deploy failures | ✅ | CI emails on failed builds; scheduled checkout check emails on failure; runtime errors logged as [server] REQUEST_ERROR. Documented in OPERATIONS.md. |
 | 4.5 | Load and stress testing | 🟡 | Light load test done earlier: 30–80 req/s served with 0 errors, limited by the tester's connection; 50 concurrent carts in <0.8 s. Re-run after launch; a hard stress test on shared hosting risks throttling the live account, so not done. |
 | 4.6 | Behaviour during Shopify downtime | ✅ | Tested 26 Nov on a production build with Shopify unreachable. Found and fixed: a webhook during an outage turned pages into 500s; now the last good catalogue is served (memory + .next/cache file). Health 503; Add to Cart "Try again"; unknown products 404. |
-| 4.7 | Behaviour during payment gateway downtime | ⏳ | After 1.8 (Shopify checkout shows other methods / error). |
+| 4.7 | Behaviour during payment gateway downtime | ⏳ | Unblocked by 1.8; test with 1.10 (if Razorpay fails, customer can still pick COD at checkout). |
 | 4.8 | Last good cached pages served during outage | ✅ | Verified in the 4.6 test: home, shop and product pages stay 200 with last good prices. |
 
 ## 5. Shipping and fulfilment
@@ -72,7 +73,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | # | Task | Status | Notes |
 |---|---|---|---|
 | 5.1 | Shipping zones and rates | ✅ | 28 Nov: India "Standard delivery" ₹49, **free from ₹399**, 3–10 business days. Checked at checkout: ₹135 → ₹184; ₹405 → free. Bag shows "Add ₹X more for free delivery"; Shipping Policy has a Delivery charges section. Change in Shopify **and** lib/cartRules.js (SHIPPING_FEE, FREE_SHIPPING_MIN) together. |
-| 5.2 | Shiprocket (or similar) | 👤 | **Chosen: Shiprocket** (28 Nov; NimbusPost as backup, Delhivery direct at 30+ orders/day). **You:** sign up + KYC, get written confirmation they ship condoms incl. COD and that labels can hide product name, then install the Shiprocket app in Shopify (connect channel). Claude then sets pickup address, package 100 g, label settings, auto-sync of tracking to Shopify. **Rule (your request, 28 Nov): nothing ships until you process it** — orders may import into Shiprocket "New", but auto courier assignment / auto-ship stays OFF; you click Ship Now after checking the order (COD: confirm by call/WhatsApp first). If Shiprocket's channel settings allow it, also limit the fetched status. |
+| 5.2 | Shiprocket (or similar) | ⏸ 👤 | **Parked (29 Nov, your call: "later").** Chosen: Shiprocket (NimbusPost backup, Delhivery direct at 30+ orders/day). **You:** sign up + KYC at app.shiprocket.in, get written confirmation they ship condoms incl. COD and can hide product name on labels. Then Claude connects the Shopify channel (you approve the app), sets pickup address, 100 g package, label settings, tracking sync. **Rule: nothing ships until you process it** — auto courier assignment / auto-ship OFF; you click Ship Now (COD: confirm by call/WhatsApp first). |
 | 5.3 | Manual shipping fallback process | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.4 | Order and shipping notification emails | ⏳ 👤 | After 5.6 (sender email). Shopify sends order and shipping emails; tracking email is sent when fulfilling with a tracking number (OPERATIONS.md). |
 | 5.5 | Rename store "My Store" → Baesafe | ✅ | Done in Shopify admin. |
@@ -109,6 +110,20 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 7.3 | Commit all outstanding code and docs | ✅ | Except .claude/ and the architecture PDF (intentional). |
 | 7.4 | Test CSV restore into a dev store | 👤 | Needs a Shopify dev store (free partner account). |
 | 7.5 | Disaster recovery procedure | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
+
+
+## 8. Checkout and customer accounts (added 30 Nov)
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 8.1 | Product images in Shopify (checkout, emails) | ✅ | 30 Nov: box packshots added to all 5 products; each 3/10-pack variant has its own image. Site pages still use their own images (data/products.js). |
+| 8.2 | Checkout + sign-in page branding | ✅ | 30 Nov (Settings → Checkout → Customize): blue logo 160 px, cream #fff5dc header, cobalt #3b52c4 links/buttons, Archivo headings, Montserrat body. Applies to checkout, sign-in and order pages. |
+| 8.3 | Payment option names: "Pay Online" + COD | 👤 | Want: Razorpay shown as "Pay Online (processed via Razorpay)"; COD unchanged. Shopify has no built-in rename for third-party gateways → needs a payment-customization app. Candidates: Juicy Hide&Sort (free, new Sep 2026, asks for customer data), Payfy (₹371/mo on live stores), Kip (free plan, not yet checked). **You:** approve the app install; Claude sets the rename rule and checks checkout. The grey "You'll be redirected to Razorpay Secure…" line may not change. |
+| 8.4 | Sign in with Google | 👤 | Shopify → Customer accounts → Authentication → Google needs a Google Cloud OAuth client. **You:** create it (Claude gives the exact origins/redirect URIs) and paste Client ID + Secret into Shopify yourself. |
+| 8.5 | Sign in with Facebook | ➖ / 👤 | Optional; same setup as 8.4 via Meta developers. |
+| 8.6 | Phone-number / password sign-in | ➖ | Not offered by Shopify customer accounts (email one-time code only). "Continue with Shop" is ON and covers Shop-app users. |
+| 8.7 | account.baesafe.in for customer accounts | ➖ | Tried 30 Nov and reverted: Shopify made it the primary Online Store domain and only uses account.<domain> when the root domain is connected to Shopify (baesafe.in is on Hostinger). Accounts stay at shopify.com/79216083084/account; DNS records removed. |
+| 8.8 | Keep "Sign in" link at checkout? | 👤 | Recommended keep (optional, faster repeat checkout, order tracking). To hide: Settings → Customer accounts → "Show sign-in links" off. |
 
 ## Log
 
