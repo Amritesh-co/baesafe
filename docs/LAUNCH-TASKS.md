@@ -10,7 +10,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | # | Task | Status | Notes |
 |---|---|---|---|
 | 1.1 | Track quantity on all 8 variants | 🟡 👤 | 28 Nov: tracking ON for all 8 variants (location Raiput), "Sell when out of stock" OFF, **test quantity 5 each**. Replace with real counts from the Inventory sheet. COD test order #1001 took BS-UT-P03 to 4 available / 1 committed. |
-| 1.2 | Continue selling when out of stock → off, all variants | 👤 | Same step as 1.1 — needs the stock counts first. |
+| 1.2 | Continue selling when out of stock → off, all variants | ✅ | 28 Nov: off on all 8 variants (checked in admin with 1.1). |
 | 1.3 | Enter and verify real inventory quantities | 👤 | As 1.1. |
 | 1.4 | Zero-stock variant shows unavailable on site | ⏳ | After 1.1. Site side is built (Sold out badge/button, commit 790b3e0). |
 | 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 (real stock). Payment side ready since Razorpay went live (1.8). |
@@ -86,6 +86,8 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 5.12 | POD / OTP delivery | 👤 | Courier setting. |
 | 5.14 | Automatic invoice email (paid / COD) | 🟡 👤 | Built and live (9c8b6ed); webhooks Order payment + Order creation registered. **You:** create a mailbox and set SMTP_* env vars in Hostinger (OPERATIONS.md → Invoices); confirm GST treatment/HSN with your CA. |
 | 5.13 | Batch/lot numbers on fulfilled orders | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
+| 5.15 | COD fraud controls | 👤 | Audit P1: no COD OTP or order-value cap yet; manual call/WhatsApp confirmation is the written process (OPERATIONS.md). Option: COD OTP app and hide COD above a cart value (payment-customization app, same as 8.3). |
+| 5.16 | Practise the written procedures on the first real orders | ⏳ | COD confirmation, returns, reconciliation, duplicate-shipment check, data erasure (OPERATIONS.md). Count as done once used on real orders. |
 
 ## 6. Security, privacy, administration
 
@@ -93,7 +95,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 |---|---|---|---|
 | 6.1 | 2FA on Shopify, Hostinger, GitHub | 👤 | Your phone / authenticator. |
 | 6.2 | Shopify staff permissions | 👤 | |
-| 6.3 | Publish privacy and refund policies | 👤 | After 6.4. |
+| 6.3 | Publish refund, shipping and terms policies in Shopify | 👤 | Privacy is published; refund, shipping and terms are not (Storefront API, 30 Nov). Shopify → Settings → Policies. Claude can paste the current /legal text now and update after 6.4. |
 | 6.4 | Legal review of /legal pages | 👤 | Lawyer. |
 | 6.5 | Data retention and deletion process (Indian DPDP Act) | 🟡 ⚖️ | Draft retention and deletion process in docs/OPERATIONS.md → Customer data. Needs legal review (DPDP Act, 8-year record retention). |
 | 6.6 | Shopify customer data erasure procedure | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
@@ -151,3 +153,4 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 30 Nov 2026 — Razorpay KYC approved (activated 29 Nov); Razorpay activated in Shopify alongside COD. **Next:** 1.10 live test order + refund.
 - 30 Nov 2026 — Shopify product + variant images added (box packshots from /images) so checkout, emails and admin show products; site still uses its own images. Checkout + customer-account sign-in branded (blue logo, cream header, cobalt accents/buttons, Archivo/Montserrat). account.baesafe.in tried and reverted: Shopify made it the primary Online Store domain and only uses account.<domain> when the root domain is on Shopify, so accounts stay at shopify.com/79216083084/account. Pending: Google sign-in (needs your Google Cloud OAuth client), "Pay Online" rename (needs a payment-customization app).
 - 30 Nov 2026 — Launch readiness audit written: docs/LAUNCH-AUDIT-2026-11-30.md (v3 P0: 2 of 4 closed; v3 P1: 6 fixed, 11 partial, 10 open; new: Shopify refund/shipping/terms policies unpublished, scheduled check runs health only, test stock + open #1001, no live prepaid test yet).
+- 30 Nov 2026 — Google Doc "Baesafe Launch Checklist" made from this file (branded, tick-boxes): https://docs.google.com/document/d/1W2x0dsiLSsbMtAQHE4-MCTah-3hmcvvYMN6rlTHuM5g/edit . Tracker fixes: 1.2 done, 6.3 now refund/shipping/terms, added 5.15 COD fraud controls and 5.16 practise procedures.
