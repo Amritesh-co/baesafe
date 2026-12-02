@@ -9,12 +9,13 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| 1.1 | Track quantity on all 8 variants | 🟡 👤 | 28 Nov: tracking ON for all 8 variants (location Raiput), "Sell when out of stock" OFF, **test quantity 5 each**. Replace with real counts from the Inventory sheet. COD test order #1001 took BS-UT-P03 to 4 available / 1 committed. |
+| 1.1 | Track quantity on all variants | ✅ | Tracking ON for all 11 variants (location Raiput), oversell OFF. 2 Dec: **on hand set to 10,000 each (your instruction)**. BS-UT-P03 shows 9,999 available while test order #1001 holds 1. |
 | 1.2 | Continue selling when out of stock → off, all variants | ✅ | 28 Nov: off on all 8 variants (checked in admin with 1.1). |
-| 1.3 | Enter and verify real inventory quantities | 👤 | As 1.1. |
+| 1.3 | Enter and verify real inventory quantities | 🟡 👤 | 2 Dec: 10,000 per variant is a placeholder, not a physical count, so Shopify will not stop orders beyond real stock. Replace with real counts when available. |
 | 1.4 | Zero-stock variant shows unavailable on site | ⏳ | After 1.1. Site side is built (Sold out badge/button, commit 790b3e0). |
 | 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 (real stock). Payment side ready since Razorpay went live (1.8). |
-| 1.6 | Combo stock (BS-COMBOBOX, BS-COMBO-33) | 👤 | Decide: pre-packed kits counted separately, or Shopify Bundles app deducting singles. |
+| 1.6 | Combo stock (all combos) | ✅ | Decided 2 Dec: each combo is its own SKU with its own stock (10,000), not deducted from single packs. |
+| 1.14 | All condom combos, no repeats | ✅ | 2 Dec: added Extratime + Bubblebae (BS-COMBO-UTBB, ₹210 / MRP ₹234), Dark Desire + Bubblebae (BS-COMBO-DDBB, ₹179 / MRP ₹198), Trio Combo 3+3+3 (BS-COMBO-333, ₹299 / MRP ₹333), alongside the existing 3 + 3 Combo (Extratime + Dark Desire). ~10% off like the 3 + 3. In Shopify (tag bundle, 10,000 stock) and data/products.js; new box images in public/images/combo-*.webp. All 11 variants pass check:checkout. |
 | 1.7 | Remove storefront password; test checkout incognito | ✅ | Live 26 Nov: maintenance off (276fc77) and Shopify Private mode off. Checkout from a fresh signed-out browser reaches Shopify checkout with COD offered. |
 | 1.8 | Connect payment gateway (Razorpay / PayU) | ✅ | Razorpay KYC approved (account activated 29 Nov 2026, live mode). 30 Nov: "Cards, UPI, NB, Wallets by Razorpay" **activated** in Shopify → Settings → Payments (test mode off), alongside COD. Fees: Shopify 2% third-party fee + Razorpay processing fees. Next: 1.10 live test order + refund. |
 | 1.9 | COD on, or remove COD claim from site | ✅ | Cash on Delivery activated 27 Nov (Shopify manual method) with checkout text: pay in cash on arrival, plain packaging; instructions: we may call/WhatsApp to confirm, keep exact amount ready, invoice emailed. Site COD claim stays. |
@@ -154,3 +155,4 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 30 Nov 2026 — Shopify product + variant images added (box packshots from /images) so checkout, emails and admin show products; site still uses its own images. Checkout + customer-account sign-in branded (blue logo, cream header, cobalt accents/buttons, Archivo/Montserrat). account.baesafe.in tried and reverted: Shopify made it the primary Online Store domain and only uses account.<domain> when the root domain is on Shopify, so accounts stay at shopify.com/79216083084/account. Pending: Google sign-in (needs your Google Cloud OAuth client), "Pay Online" rename (needs a payment-customization app).
 - 30 Nov 2026 — Launch readiness audit written: docs/LAUNCH-AUDIT-2026-11-30.md (v3 P0: 2 of 4 closed; v3 P1: 6 fixed, 11 partial, 10 open; new: Shopify refund/shipping/terms policies unpublished, scheduled check runs health only, test stock + open #1001, no live prepaid test yet).
 - 30 Nov 2026 — Google Doc "Baesafe Launch Checklist" made from this file (branded, tick-boxes): https://docs.google.com/document/d/1W2x0dsiLSsbMtAQHE4-MCTah-3hmcvvYMN6rlTHuM5g/edit . Tracker fixes: 1.2 done, 6.3 now refund/shipping/terms, added 5.15 COD fraud controls and 5.16 practise procedures.
+- 2 Dec 2026 — Stock 10,000 on every variant (placeholder, your call). 3 new combos (pairs with Bubblebae + trio) in Shopify and on the site.

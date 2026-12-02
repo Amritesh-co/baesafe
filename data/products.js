@@ -374,6 +374,100 @@ export const bundles = [
       ],
     },
   },
+  /*
+   * Every other mix of the three condoms (added Dec 2026), each once:
+   * the two pairs with Bubblebae and all three together. Same ~10% saving
+   * as the 3 + 3 Combo. No Amazon listing, so no ASIN.
+   */
+  {
+    id: 'extratime-bubblebae-combo',
+    handle: 'extratime-bubblebae-combo',
+    line: 'kit',
+    type: 'bundle',
+    name: 'Extratime + Bubblebae Combo',
+    subtitle: 'Extratime × 3 + Bubblebae × 3',
+    tagline: 'Last longer, then feel everything.',
+    hero: 'Slow Down. Lighten Up.',
+    support: null,
+    sku: 'BS-COMBO-UTBB',
+    asin: null,
+    mrp: 234,
+    price: 210,
+    condomCount: 6,
+    contents: [
+      { productId: 'ultrathin-extratime', qty: 3, label: 'Ultrathin – Extratime × 3' },
+      { productId: 'bubblebae', qty: 3, label: 'Bubblebae × 3' },
+    ],
+    pillars: ['Two moods', 'One box', 'Real saving'],
+    mixedRate: false,
+    images: {
+      hero: `${IMG}/combo-ultrathin-bubblebae-boxes.webp`,
+      gallery: [
+        `${IMG}/combo-ultrathin-bubblebae-boxes.webp`,
+        `${IMG}/range-three-variants-podium-hero.webp`,
+      ],
+    },
+  },
+  {
+    id: 'dark-desire-bubblebae-combo',
+    handle: 'dark-desire-bubblebae-combo',
+    line: 'kit',
+    type: 'bundle',
+    name: 'Dark Desire + Bubblebae Combo',
+    subtitle: 'Dark Desire × 3 + Bubblebae × 3',
+    tagline: 'Chocolate or bubblegum, your call.',
+    hero: 'Two Flavours. Zero Boring.',
+    support: null,
+    sku: 'BS-COMBO-DDBB',
+    asin: null,
+    mrp: 198,
+    price: 179,
+    condomCount: 6,
+    contents: [
+      { productId: 'dark-desire', qty: 3, label: 'Dark Desire × 3' },
+      { productId: 'bubblebae', qty: 3, label: 'Bubblebae × 3' },
+    ],
+    pillars: ['Two flavours', 'One box', 'Real saving'],
+    mixedRate: false,
+    images: {
+      hero: `${IMG}/combo-dark-desire-bubblebae-boxes.webp`,
+      gallery: [
+        `${IMG}/combo-dark-desire-bubblebae-boxes.webp`,
+        `${IMG}/range-three-variants-podium-hero.webp`,
+      ],
+    },
+  },
+  {
+    id: 'trio-combo',
+    handle: 'trio-combo',
+    line: 'kit',
+    type: 'bundle',
+    name: 'Trio Combo',
+    subtitle: 'Extratime × 3 + Dark Desire × 3 + Bubblebae × 3',
+    tagline: 'The whole range in one box.',
+    hero: 'One of Each Mood.',
+    support: null,
+    sku: 'BS-COMBO-333',
+    asin: null,
+    mrp: 333,
+    price: 299,
+    condomCount: 9,
+    contents: [
+      { productId: 'ultrathin-extratime', qty: 3, label: 'Ultrathin – Extratime × 3' },
+      { productId: 'dark-desire', qty: 3, label: 'Dark Desire × 3' },
+      { productId: 'bubblebae', qty: 3, label: 'Bubblebae × 3' },
+    ],
+    pillars: ['Three moods', 'One box', 'Real saving'],
+    mixedRate: false,
+    images: {
+      hero: `${IMG}/range-three-variants-podium-hero.webp`,
+      gallery: [
+        `${IMG}/range-three-variants-podium-hero.webp`,
+        `${IMG}/combo-ultrathin-bubblebae-boxes.webp`,
+        `${IMG}/combo-dark-desire-bubblebae-boxes.webp`,
+      ],
+    },
+  },
 ];
 
 /* ------------------------------------------------------------------ */
