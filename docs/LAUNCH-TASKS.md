@@ -11,7 +11,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 |---|---|---|---|
 | 1.1 | Track quantity on all variants | ✅ | Tracking ON for all 11 variants (location Raiput), oversell OFF. 2 Dec: **on hand set to 10,000 each (your instruction)**. BS-UT-P03 shows 9,999 available while test order #1001 holds 1. |
 | 1.2 | Continue selling when out of stock → off, all variants | ✅ | 28 Nov: off on all 8 variants (checked in admin with 1.1). |
-| 1.3 | Enter and verify real inventory quantities | 🟡 👤 | 2 Dec: 10,000 per variant is a placeholder, not a physical count, so Shopify will not stop orders beyond real stock. Replace with real counts when available. |
+| 1.3 | Enter and verify real inventory quantities | ✅ | 3 Dec: you confirmed 10,000 per variant is the real count (all 11 SKUs, set in Shopify and the Inventory sheet). |
 | 1.4 | Zero-stock variant shows unavailable on site | ⏳ | After 1.1. Site side is built (Sold out badge/button, commit 790b3e0). |
 | 1.5 | Last unit bought from two sessions | ⏳ | After 1.1 (real stock). Payment side ready since Razorpay went live (1.8). |
 | 1.6 | Combo stock (all combos) | ✅ | Decided 2 Dec: each combo is its own SKU with its own stock (10,000), not deducted from single packs. |
@@ -78,7 +78,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 5.3 | Manual shipping fallback process | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.4 | Order and shipping notification emails | ⏳ 👤 | After 5.6 (sender email). Shopify sends order and shipping emails; tracking email is sent when fulfilling with a tracking number (OPERATIONS.md). |
 | 5.5 | Rename store "My Store" → Baesafe | ✅ | Done in Shopify admin. |
-| 5.6 | Sender email | 👤 | Which address (e.g. hello@baesafe.in) and verify it. |
+| 5.6 | Sender email | 🟡 👤 | 3 Dec: **baesafeindia@gmail.com** (your choice) for invoices and Shopify emails. Shopify already uses it; because Gmail is a public domain, customers see it sent from store+79216083084@shopifyemail.com with replies to baesafeindia@gmail.com. For invoices (5.14) you set in Hostinger → env: SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_USER=baesafeindia@gmail.com, SMTP_PASS=a Gmail **App Password** (needs 2-Step Verification on that Google account), INVOICE_FROM=Baesafe <baesafeindia@gmail.com>. |
 | 5.7 | COD verification process | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.8 | COD remittance reconciliation | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.9 | Cancellation, refund, return procedures | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
@@ -158,3 +158,4 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 2 Dec 2026 — Stock 10,000 on every variant (placeholder, your call). 3 new combos (pairs with Bubblebae + trio) in Shopify and on the site.
 - 3 Dec 2026 — Sign in with Google live (Google Cloud project baesafe-sign-in under baesafeindia@gmail.com). Inventory sheet updated (11 SKUs × 10,000).
 - 3 Dec 2026 — Google brand verified: consent screen shows "Baesafe" (not shopify.com). Search Console: baesafe.in domain property owned by baesafeindia@gmail.com. Note: while testing, a customer account login was completed once with amriteshsahu96@gmail.com (signed out afterwards).
+- 3 Dec 2026 — Shopify theme (Horizon) now redirects every page to baesafe.in (checkout logo, account "Shop now", email links; product → /shop/<handle>, collections → /shop, policies → /legal/*), noindex. Bag shows subtotal before delivery (7ed01d1). Stock 10,000 confirmed real. Sender email: baesafeindia@gmail.com.
