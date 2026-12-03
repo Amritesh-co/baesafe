@@ -10,6 +10,7 @@ import {
   X,
   ShoppingBag,
   Search,
+  User,
 } from 'lucide-react';
 import clsx from 'clsx';
 import { routeLogo } from '@/lib/routeTheme';
@@ -177,6 +178,11 @@ export default function Header() {
             <Link href="/shop" aria-label="Search products" className={iconBtn}>
               <Search className="h-5 w-5" aria-hidden="true" />
             </Link>
+            {/* Plain <a>: /account sets cookies via route handlers, so skip
+                client-side prefetching of a signed-in page. */}
+            <a href="/account" aria-label="My account and orders" className={iconBtn}>
+              <User className="h-5 w-5" aria-hidden="true" />
+            </a>
             <button
               type="button"
               aria-label={bagCount ? `Bag, ${bagCount} item${bagCount === 1 ? '' : 's'}` : 'Bag'}
@@ -265,6 +271,12 @@ export default function Header() {
                 })}
               </nav>
               <div className="pt-6">
+                <a
+                  href="/account"
+                  className="mb-4 inline-flex items-center gap-2 text-lg text-[var(--text)] hover:text-[var(--accent)]"
+                >
+                  <User className="h-5 w-5" aria-hidden="true" /> My account &amp; orders
+                </a>
                 <p className="text-sm text-[var(--text-muted)]">
                   Be Safe With Baesafe
                 </p>

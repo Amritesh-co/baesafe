@@ -127,6 +127,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 8.6 | Phone-number / password sign-in | ➖ | Not offered by Shopify customer accounts (email one-time code only). "Continue with Shop" is ON and covers Shop-app users. |
 | 8.7 | account.baesafe.in for customer accounts | ➖ | Tried 30 Nov and reverted: Shopify made it the primary Online Store domain and only uses account.<domain> when the root domain is connected to Shopify (baesafe.in is on Hostinger). Accounts stay at shopify.com/79216083084/account; DNS records removed. |
 | 8.8 | Keep "Sign in" link at checkout? | 👤 | Recommended keep (optional, faster repeat checkout, order tracking). To hide: Settings → Customer accounts → "Show sign-in links" off. |
+| 8.9 | Customer account on baesafe.in (orders, tracking, help) | 🟡 | 3 Dec: /account on the site. Sign in via Shopify (email code or Google) using the Customer Account API (Headless → Customer Account API, public client, callback https://baesafe.in/account/callback). Shows orders (status, items, total, track parcel, order details, get help), Help & support panel, profile link, sign out. Header user icon + footer "My orders" / "Help & support". **Left: you sign in once on baesafe.in/account to confirm orders load.** |
 
 ## Log
 

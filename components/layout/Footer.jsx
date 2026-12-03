@@ -77,6 +77,22 @@ export default function Footer() {
                   Authenticity
                 </Link>
               </li>
+              <li>
+                <a
+                  href="/account"
+                  className="text-sm text-[var(--footer-muted)] hover:text-[var(--footer-accent)] transition-colors"
+                >
+                  My orders
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-sm text-[var(--footer-muted)] hover:text-[var(--footer-accent)] transition-colors"
+                >
+                  Help &amp; support
+                </Link>
+              </li>
             </ul>
           </RevealItem>
 

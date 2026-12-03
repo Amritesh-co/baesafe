@@ -15,6 +15,7 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api/
+Disallow: /account
 Allow: /api/mcp
 
 Sitemap: ${SITE}/sitemap.xml
