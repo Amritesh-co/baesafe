@@ -22,7 +22,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 1.10 | Test order: payment, order, refund | 👤 **next** | Razorpay is live (30 Nov). **You:** buy one small pack on baesafe.in, pay by UPI (real money), tell Claude; Claude checks Shopify shows Paid, Razorpay shows the payment, stock went down. Then you refund it in Shopify → Order → Refund; Claude checks the refund reached Razorpay. |
 | 1.11 | Tax-inclusive pricing; GST/HSN | 🟡 👤 | "Include sales tax in product price" confirmed ON. Still needed from you: GSTIN and HSN codes. |
 | 1.12 | Checkout total = displayed MRP | ✅ | 28 Nov test order: Ultrathin 3-pack ₹135 at checkout "including ₹20.60 in taxes", no GST added on top. Shipping fixed the same day (see 5.1: ₹49, free from ₹399). |
-| 1.13 | Cancel test order #1001 and restock | 🔧 | COD test order (TEST ORDER DO NOT SHIP) still open, holding 1 × BS-UT-P03. Claude cancels + restocks on your OK (kept so far to test the Shiprocket import). |
+| 1.13 | Cancel test orders and restock | ✅ | 3 Dec: #1001, #1002, #1003 cancelled (no customer notification), restocked, archived. All 11 SKUs back to 10,000 available. |
 
 ## 2. Domain, deployment, infrastructure
 
@@ -162,3 +162,4 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 3 Dec 2026 — Shopify theme (Horizon) now redirects every page to baesafe.in (checkout logo, account "Shop now", email links; product → /shop/<handle>, collections → /shop, policies → /legal/*), noindex. Bag shows subtotal before delivery (7ed01d1). Stock 10,000 confirmed real. Sender email: baesafeindia@gmail.com.
 - 3 Dec 2026 — Test COD order #1002 (TEST ORDER DO NOT SHIP, amriteshsahu96@gmail.com, ₹184) placed from baesafe.in: Shopify confirmation email arrived; invoice email NOT sent (SMTP not set, invoice queued); order shows on baesafe.in/account. Cancel + restock #1001 and #1002 when done.
 - 3 Dec 2026 — Invoices live via Gmail SMTP. Test COD order #1003 (₹283) → invoice email + PDF received; #1001 invoice sent on retry; #1002 still queued (goes with next order). Test orders to cancel/restock: #1001, #1002, #1003.
+- 3 Dec 2026 — Test orders #1001–#1003 cancelled and restocked. Shopify emails still show sender store+79216083084@t.shopifyemail.com because Gmail can't be a Shopify sender; fix = baesafe.in mailbox (Hostinger free email) + Shopify sender domain authentication.
