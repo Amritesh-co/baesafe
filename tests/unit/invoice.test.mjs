@@ -55,3 +55,14 @@ test('PDF renders for normal, COD, missing data and many items', async () => {
     assert.equal(Buffer.from(bytes.slice(0, 5)).toString(), '%PDF-');
   }
 });
+
+test('HSN codes by SKU', async () => {
+  const { hsnForSku } = await import('../../data/products.js');
+  assert.equal(hsnForSku('BS-DD-P03'), '40141010');
+  assert.equal(hsnForSku('BS-COMBO-333'), '40141010');
+  assert.equal(hsnForSku('BS-COMBOBOX'), '48239099');
+  assert.equal(hsnForSku('OTHER-1'), null);
+  assert.equal(hsnForSku(null), null);
+  const m = invoiceModel({ ...order, line_items: [{ title: 'Honeymoon Kit', sku: 'BS-COMBOBOX', quantity: 1, price: '319' }] }, { company });
+  assert.equal(m.items[0].hsn, '48239099');
+});

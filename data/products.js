@@ -519,6 +519,19 @@ export const company = {
   statementDescriptor: 'BAESAFE PVT LTD',
 };
 
+/**
+ * HSN codes for GST invoices (confirmed 5 Dec 2026):
+ * condoms (singles, packs and combos) 40141010; Honeymoon Kit 48239099.
+ */
+export const HSN = { condoms: '40141010', honeymoonKit: '48239099' };
+
+/** HSN code for a Baesafe SKU, or null for an unknown SKU. */
+export function hsnForSku(sku) {
+  if (!sku) return null;
+  if (sku === 'BS-COMBOBOX') return HSN.honeymoonKit;
+  return sku.startsWith('BS-') ? HSN.condoms : null;
+}
+
 /* ------------------------------------------------------------------ */
 /* Accessors                                                           */
 /* ------------------------------------------------------------------ */
