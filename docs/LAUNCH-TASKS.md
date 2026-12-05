@@ -20,7 +20,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 1.8 | Connect payment gateway (Razorpay / PayU) | ✅ | Razorpay KYC approved (account activated 29 Nov 2026, live mode). 30 Nov: "Cards, UPI, NB, Wallets by Razorpay" **activated** in Shopify → Settings → Payments (test mode off), alongside COD. Fees: Shopify 2% third-party fee + Razorpay processing fees. Next: 1.10 live test order + refund. |
 | 1.9 | COD on, or remove COD claim from site | ✅ | Cash on Delivery activated 27 Nov (Shopify manual method) with checkout text: pay in cash on arrival, plain packaging; instructions: we may call/WhatsApp to confirm, keep exact amount ready, invoice emailed. Site COD claim stays. |
 | 1.10 | Test order: payment, order, refund | ⏳ | Online payments blocked until Razorpay approves the checkout domain. **Plan (3 Dec, your call: wait):** (1) myshopify domain review finishes (24–48 h); (2) then add https://payments.baesafe.in in Razorpay → Websites & API keys (your OTP), another 24–48 h; (3) small UPI order + refund. COD works meanwhile. |
-| 1.11 | Tax-inclusive pricing; GST/HSN | 🟡 👤 | "Include sales tax in product price" confirmed ON. Still needed from you: GSTIN and HSN codes. |
+| 1.11 | Tax-inclusive pricing; GST/HSN | 🟡 👤 | "Include sales tax in product price" confirmed ON. HSN codes in (5 Dec): condoms 40141010, Honeymoon Kit 48239099 — printed on every invoice line (data/products.js `hsnForSku`). Still needed from you: GSTIN (then the invoice title becomes "TAX INVOICE"). |
 | 1.12 | Checkout total = displayed MRP | ✅ | 28 Nov test order: Ultrathin 3-pack ₹135 at checkout "including ₹20.60 in taxes", no GST added on top. Shipping fixed the same day (see 5.1: ₹49, free from ₹399). |
 | 1.13 | Cancel test orders and restock | ✅ | 3 Dec: #1001, #1002, #1003 cancelled (no customer notification), restocked, archived. All 11 SKUs back to 10,000 available. |
 
@@ -171,3 +171,4 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 5 Dec 2026 — Razorpay **approved** https://ir4dxh-z0.myshopify.com. Shopify primary domain switched back to ir4dxh-z0.myshopify.com so checkout runs on the approved domain (confirmed: new carts get a myshopify checkout URL). payments.baesafe.in stays connected and now redirects there. **Next:** 1.10 small UPI test payment + refund.
 
 - 5 Dec 2026 — Refund, Shipping and Terms policies published in Shopify (6.3 done). Uptime monitor waiting on your UptimeRobot sign-in.
+- 5 Dec 2026 — HSN codes added to invoices (40141010 condoms, 48239099 Honeymoon Kit). Email: baesafe.in MX moved from (unused) Hostinger mail to Forward Email, all addresses forward to baesafeindia@gmail.com; next, Shopify sender hello@baesafe.in.
