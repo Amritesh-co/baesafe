@@ -60,7 +60,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| 4.1 | Uptime monitor on /api/health | 👤 | Free UptimeRobot / Better Stack account. URL: https://baesafe.in/api/health (alert on non-200). |
+| 4.1 | Uptime monitor on /api/health | 👤 | /api/health returns 200 ({"ok":true,"shopify":"up"}). UptimeRobot: **you** sign in / create the free account, then Claude adds "Baesafe health" (5 min, email alert). |
 | 4.2 | Phone/email alerts | 👤 | In the same monitor. |
 | 4.3 | Monitor Shopify API failures and rate limits | ✅ | Log markers ([shopify] CONFIG / CATALOGUE_UNAVAILABLE / HEALTH_FAILED, 429s) and what to search in hPanel logs: docs/OPERATIONS.md → Monitoring. |
 | 4.4 | Monitor server errors and deploy failures | ✅ | CI emails on failed builds; scheduled checkout check emails on failure; runtime errors logged as [server] REQUEST_ERROR. Documented in OPERATIONS.md. |
@@ -96,7 +96,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 |---|---|---|---|
 | 6.1 | 2FA on Shopify, Hostinger, GitHub | 👤 | Your phone / authenticator. |
 | 6.2 | Shopify staff permissions | 👤 | |
-| 6.3 | Publish refund, shipping and terms policies in Shopify | 👤 | Privacy is published; refund, shipping and terms are not (Storefront API, 30 Nov). Shopify → Settings → Policies. Claude can paste the current /legal text now and update after 6.4. |
+| 6.3 | Publish refund, shipping and terms policies in Shopify | ✅ | 5 Dec 2026: Refund, Shipping and Terms published in Shopify (Settings → Policies) with the /legal text; confirmed via Storefront API. Draft-review banner left out. Re-paste after the legal review (6.4) changes the text. |
 | 6.4 | Legal review of /legal pages | 👤 | Lawyer. |
 | 6.5 | Data retention and deletion process (Indian DPDP Act) | 🟡 ⚖️ | Draft retention and deletion process in docs/OPERATIONS.md → Customer data. Needs legal review (DPDP Act, 8-year record retention). |
 | 6.6 | Shopify customer data erasure procedure | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
@@ -169,3 +169,5 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 - 4 Dec 2026 — Razorpay asked for clarification on ir4dxh-z0.myshopify.com (it redirects to baesafe.in; they want products and no redirects). Replied explaining it is Shopify's checkout domain, storefront is approved baesafe.in, checkout now on payments.baesafe.in; asked them to approve both. Back under review, 24–48 h. If refused again: turn off the theme redirect during review.
 - 4 Dec 2026 — Stock tests 1.4 (sold out) and 1.5 (last unit, two shoppers) passed on payments.baesafe.in checkout. Test order #1004 cancelled, stock restored.
 - 5 Dec 2026 — Razorpay **approved** https://ir4dxh-z0.myshopify.com. Shopify primary domain switched back to ir4dxh-z0.myshopify.com so checkout runs on the approved domain (confirmed: new carts get a myshopify checkout URL). payments.baesafe.in stays connected and now redirects there. **Next:** 1.10 small UPI test payment + refund.
+
+- 5 Dec 2026 — Refund, Shipping and Terms policies published in Shopify (6.3 done). Uptime monitor waiting on your UptimeRobot sign-in.
