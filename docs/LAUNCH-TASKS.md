@@ -172,3 +172,4 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 
 - 5 Dec 2026 — Refund, Shipping and Terms policies published in Shopify (6.3 done). Uptime monitor waiting on your UptimeRobot sign-in.
 - 5 Dec 2026 — HSN codes added to invoices (40141010 condoms, 48239099 Honeymoon Kit). Email: baesafe.in MX moved from (unused) Hostinger mail to Forward Email, all addresses forward to baesafeindia@gmail.com; next, Shopify sender hello@baesafe.in.
+- 6 Dec 2026 — Shopify sender is now **hello@baesafe.in** (verified; forwarded to baesafeindia@gmail.com by Forward Email). Shopify domain authentication: 6 CNAMEs added in Hostinger DNS, all matched, status "Propagating". Invoices still send from Gmail: personal Gmail can only "Send mail as" another address through that domain's own SMTP server, which Forward Email's free plan does not offer.
