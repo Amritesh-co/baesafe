@@ -78,7 +78,7 @@ Legend: ✅ done · 🔧 Claude, in progress / next · 👤 needs you (money, id
 | 5.3 | Manual shipping fallback process | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.4 | Order and shipping notification emails | ⏳ 👤 | After 5.6 (sender email). Shopify sends order and shipping emails; tracking email is sent when fulfilling with a tracking number (OPERATIONS.md). |
 | 5.5 | Rename store "My Store" → Baesafe | ✅ | Done in Shopify admin. |
-| 5.6 | Sender email | ✅ | 3 Dec: **baesafeindia@gmail.com** (your choice) for invoices and Shopify emails. Shopify already uses it; because Gmail is a public domain, customers see it sent from store+79216083084@shopifyemail.com with replies to baesafeindia@gmail.com. For invoices (5.14) you set in Hostinger → env: SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_USER=baesafeindia@gmail.com, SMTP_PASS=a Gmail **App Password** (needs 2-Step Verification on that Google account), INVOICE_FROM=Baesafe <baesafeindia@gmail.com>. |
+| 5.6 | Sender email | 🟡 | 6 Dec: Shopify emails now from **hello@baesafe.in** (verified, domain authentication propagating; replies forward to baesafeindia@gmail.com). Invoices still from Gmail until a sending service for hello@ is chosen. |
 | 5.7 | COD verification process | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.8 | COD remittance reconciliation | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
 | 5.9 | Cancellation, refund, return procedures | ✅ | Procedure in docs/OPERATIONS.md (draft for the team). |
