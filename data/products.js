@@ -512,7 +512,7 @@ export const company = {
   sameAs: ['https://www.instagram.com/baesafe_/'],
   // BLOCKED — required on every PDP under the Medical Devices Rules 2017.
   cdscoLicence: null,
-  gstin: null,
+  gstin: '22AAOCB4360R1Z7',
   cin: null,
   grievanceOfficer: null,
   // Default assumption; must be confirmed before it is published.
