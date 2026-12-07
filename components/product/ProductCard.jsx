@@ -26,13 +26,13 @@ export default function ProductCard({ item, className = '' }) {
         className,
       ].join(' ')}
     >
-      <div className="relative aspect-square overflow-hidden bg-[var(--line-wash)]">
+      <div className="relative aspect-square overflow-hidden bg-white">
         <Image
           src={item.images.hero}
           alt={`${item.name} pack shot`}
           fill
           sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw"
-          className="object-cover transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-105"
+          className="object-contain transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-105"
         />
         {soldOut && (
           <span className="absolute left-3 top-3 rounded-[var(--radius-pill)] bg-[var(--text)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--surface)]">

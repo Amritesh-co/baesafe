@@ -86,6 +86,9 @@ export const products = [
       gallery: [
         `${IMG}/ultra-thin-3pack-box-foil-white.webp`,
         `${IMG}/ultra-thin-10pack-box-foil-white.webp`,
+        `${IMG}/ultra-thin-pack-20.webp`,
+        `${IMG}/ultra-thin-pack-30.webp`,
+        `${IMG}/ultra-thin-pack-60.webp`,
         `${IMG}/ultra-thin-50-micron-callouts-black.webp`,
         `${IMG}/range-ultra-thin-flavoured-feature-cards.webp`,
       ],
@@ -119,6 +122,9 @@ export const products = [
     variants: [
       { sku: 'BS-UT-P03', count: 3, mrp: 135, price: 135, asin: 'B0GYJ8RP5V' },
       { sku: 'BS-UT-P10', count: 10, mrp: 420, price: 420, asin: 'B0GYRYS2Y6' },
+      { sku: 'BS-UT-P20', count: 20, mrp: 840, price: 756, asin: null },
+      { sku: 'BS-UT-P30', count: 30, mrp: 1260, price: 1134, asin: null },
+      { sku: 'BS-UT-P60', count: 60, mrp: 2520, price: 2268, asin: null },
     ],
   },
 
@@ -158,11 +164,14 @@ export const products = [
     ultraThin: false, // thickness unknown — claim withheld
     safetyNote: null,
     images: {
-      hero: `${IMG}/dark-desire-3pack-box-chocolate-hero.webp`,
+      hero: `${IMG}/dark-desire-3pack-box-foil-white.webp`,
       gallery: [
         `${IMG}/dark-desire-3pack-box-chocolate-hero.webp`,
         `${IMG}/dark-desire-3pack-box-foil-white.webp`,
         `${IMG}/dark-desire-10pack-box-foil-white.webp`,
+        `${IMG}/dark-desire-pack-20.webp`,
+        `${IMG}/dark-desire-pack-30.webp`,
+        `${IMG}/dark-desire-pack-60.webp`,
         `${IMG}/dark-desire-360-texture-diagram-kraft-tan.webp`,
         `${IMG}/dark-desire-box-back-panel.webp`,
       ],
@@ -201,6 +210,9 @@ export const products = [
     variants: [
       { sku: 'BS-DD-P03', count: 3, mrp: 99, price: 99, asin: 'B0H2C1DYV1' },
       { sku: 'BS-DD-P10', count: 10, mrp: 299, price: 299, asin: 'B0H29KFDXG' },
+      { sku: 'BS-DD-P20', count: 20, mrp: 598, price: 538, asin: null },
+      { sku: 'BS-DD-P30', count: 30, mrp: 897, price: 807, asin: null },
+      { sku: 'BS-DD-P60', count: 60, mrp: 1794, price: 1615, asin: null },
     ],
   },
 
@@ -241,11 +253,14 @@ export const products = [
     ultraThin: true,
     safetyNote: null,
     images: {
-      hero: `${IMG}/bubble-bae-3pack-box-gum-flatlay.webp`,
+      hero: `${IMG}/bubble-bae-3pack-box-foil-white.webp`,
       gallery: [
         `${IMG}/bubble-bae-3pack-box-gum-flatlay.webp`,
         `${IMG}/bubble-bae-3pack-box-foil-white.webp`,
         `${IMG}/bubble-bae-10pack-box-foil-white.webp`,
+        `${IMG}/bubble-bae-pack-20.webp`,
+        `${IMG}/bubble-bae-pack-30.webp`,
+        `${IMG}/bubble-bae-pack-60.webp`,
         `${IMG}/bubble-bae-shape-diagram-pink.webp`,
         `${IMG}/bubble-bae-box-back-panel.webp`,
       ],
@@ -285,6 +300,9 @@ export const products = [
     variants: [
       { sku: 'BS-BB-P03', count: 3, mrp: 99, price: 99, asin: 'B0GYQ97N5G' },
       { sku: 'BS-BB-P10', count: 10, mrp: 299, price: 299, asin: 'B0H294VJM1' },
+      { sku: 'BS-BB-P20', count: 20, mrp: 598, price: 538, asin: null },
+      { sku: 'BS-BB-P30', count: 30, mrp: 897, price: 807, asin: null },
+      { sku: 'BS-BB-P60', count: 60, mrp: 1794, price: 1615, asin: null },
     ],
   },
 ];
@@ -466,6 +484,62 @@ export const bundles = [
         `${IMG}/combo-ultrathin-bubblebae-boxes.webp`,
         `${IMG}/combo-dark-desire-bubblebae-boxes.webp`,
       ],
+    },
+  },
+  {
+    id: 'mix-30-combo',
+    handle: 'mix-30-combo',
+    line: 'kit',
+    type: 'bundle',
+    name: 'Mix 30 Combo',
+    subtitle: 'Bubblebae × 10 + Extratime × 10 + Dark Desire × 10',
+    tagline: 'Thirty condoms, three moods.',
+    hero: 'One Box of Each. Ten of Each.',
+    support: null,
+    sku: 'BS-COMBO-10X3',
+    asin: null,
+    /** 299 (Bubblebae x10) + 420 (Extratime x10) + 299 (Dark Desire x10); ~10% off. */
+    mrp: 1018,
+    price: 916,
+    condomCount: 30,
+    contents: [
+      { productId: 'bubblebae', qty: 10, label: 'Bubblebae × 10' },
+      { productId: 'ultrathin-extratime', qty: 10, label: 'Ultrathin – Extratime × 10' },
+      { productId: 'dark-desire', qty: 10, label: 'Dark Desire × 10' },
+    ],
+    pillars: ['Three moods', 'Ten of each', 'Real saving'],
+    mixedRate: false,
+    images: {
+      hero: `${IMG}/range-three-variants-podium-hero.webp`,
+      gallery: [`${IMG}/range-three-variants-podium-hero.webp`],
+    },
+  },
+  {
+    id: 'mix-60-combo',
+    handle: 'mix-60-combo',
+    line: 'kit',
+    type: 'bundle',
+    name: 'Mix 60 Combo',
+    subtitle: 'Bubblebae × 20 + Extratime × 20 + Dark Desire × 20',
+    tagline: 'Sixty condoms, three moods.',
+    hero: 'Stock Up On All Three.',
+    support: null,
+    sku: 'BS-COMBO-20X3',
+    asin: null,
+    /** 598 + 840 + 598; ~10% off. */
+    mrp: 2036,
+    price: 1832,
+    condomCount: 60,
+    contents: [
+      { productId: 'bubblebae', qty: 20, label: 'Bubblebae × 20' },
+      { productId: 'ultrathin-extratime', qty: 20, label: 'Ultrathin – Extratime × 20' },
+      { productId: 'dark-desire', qty: 20, label: 'Dark Desire × 20' },
+    ],
+    pillars: ['Three moods', 'Twenty of each', 'Real saving'],
+    mixedRate: false,
+    images: {
+      hero: `${IMG}/range-three-variants-podium-hero.webp`,
+      gallery: [`${IMG}/range-three-variants-podium-hero.webp`],
     },
   },
 ];
